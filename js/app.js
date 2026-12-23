@@ -93,42 +93,177 @@
   }
 
   // --------------------------------------------------------------------------
-  // Subtle Scroll Reveal + Desktop Hero Spotlight
+  // Branded Opening Loader + Choreographed Item Entry Animations (WAAPI)
   // --------------------------------------------------------------------------
+  const siteLoader = document.getElementById("siteLoader");
+  const loaderBarFill = document.getElementById("loaderBarFill");
+  const canAnimate = typeof Element.prototype.animate === "function";
+
+  function animateEntry(el, { y = 22, scale = 1, duration = 560, delay = 0 } = {}) {
+    if (!el || !canAnimate) {
+      el?.classList.add("is-revealed");
+      return;
+    }
+    const fromTransform = scale !== 1 ? `translateY(${y}px) scale(${scale})` : `translateY(${y}px)`;
+    const anim = el.animate(
+      [
+        { opacity: 0, transform: fromTransform },
+        { opacity: 1, transform: "translateY(0px) scale(1)" },
+      ],
+      {
+        duration,
+        delay,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "both",
+      }
+    );
+    anim.onfinish = () => {
+      el.classList.add("is-revealed");
+      anim.cancel();
+    };
+  }
+
+  function animateHeroSequence() {
+    const header = document.querySelector(".site-header");
+    animateEntry(header, { y: -14, duration: 480, delay: 0 });
+
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const sequence = [
+      { el: hero.querySelector(".hero-logo-wrap"), y: 18, scale: 0.9, duration: 560, delay: 40 },
+      { el: hero.querySelector(".kn"), y: 14, duration: 460, delay: 130 },
+      { el: hero.querySelector(".status-badge:not([hidden])"), y: 12, scale: 0.96, duration: 420, delay: 190 },
+      { el: hero.querySelectorAll(".hero-pillar-row")[0], y: 18, duration: 500, delay: 230 },
+      { el: hero.querySelectorAll(".hero-pillar-row")[1], y: 18, duration: 500, delay: 320 },
+      { el: hero.querySelector(".hero-sub"), y: 14, duration: 480, delay: 400 },
+      { el: hero.querySelector(".hero-actions"), y: 16, duration: 500, delay: 470 },
+    ];
+    sequence.forEach(({ el, ...opts }) => {
+      if (el) animateEntry(el, opts);
+    });
+
+    hero.querySelectorAll(".hero-stat").forEach((stat, i) => {
+      animateEntry(stat, { y: 18, scale: 0.96, duration: 480, delay: 520 + i * 70 });
+    });
+  }
+
+  function animateSectionChildren(container) {
+    if (!container || container.dataset.animated === "1") return;
+    container.dataset.animated = "1";
+
+    // Stagger individual tiles inside grids/lists
+    if (container.matches(".brands")) {
+      container.querySelectorAll("li").forEach((li, i) => {
+        animateEntry(li, { y: 16, scale: 0.94, duration: 440, delay: Math.min(i * 28, 420) });
+      });
+      return;
+    }
+
+    if (container.matches(".pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid")) {
+      const items = Array.from(container.children);
+      items.forEach((item, i) => {
+        animateEntry(item, { y: 22, scale: 0.97, duration: 520, delay: Math.min(i * 60, 480) });
+      });
+      return;
+    }
+
+    animateEntry(container, { y: 22, duration: 560, delay: 0 });
+  }
+
   const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
   let revealObserver = null;
+  let pageReadyForReveals = false;
 
   if ("IntersectionObserver" in window) {
     revealObserver = new IntersectionObserver(
       (entries) => {
+        if (!pageReadyForReveals) return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
+            animateSectionChildren(entry.target);
             revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-revealed"));
   }
 
   function revealVisibleInActivePage() {
+    if (!pageReadyForReveals) return;
     const activePage = document.querySelector(".page.is-active");
     if (!activePage) return;
+    let stagger = 0;
     activePage.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (el.dataset.animated === "1") return;
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.05 || !revealObserver) {
-        el.classList.add("is-revealed");
+      if (rect.top < window.innerHeight * 1.04 || !revealObserver) {
+        if (el.matches(".brands, .pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid")) {
+          animateSectionChildren(el);
+        } else {
+          el.dataset.animated = "1";
+          animateEntry(el, { y: 20, duration: 520, delay: Math.min(stagger, 360) });
+          stagger += 60;
+        }
         revealObserver?.unobserve(el);
+      } else {
+        revealObserver?.observe(el);
       }
     });
   }
 
-  // Initial reveal on first paint
-  requestAnimationFrame(revealVisibleInActivePage);
+  // Run branded opening splash smoothly (~720ms) then launch choreographed entry
+  function finishLoader() {
+    if (siteLoader && !siteLoader.classList.contains("is-hidden")) {
+      if (canAnimate) {
+        const logoWrap = siteLoader.querySelector(".loader-logo-wrap");
+        const exitAnim = siteLoader.animate(
+          [
+            { opacity: 1, transform: "scale(1)" },
+            { opacity: 0, transform: "scale(1.03)" },
+          ],
+          { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        );
+        logoWrap?.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.06)" },
+          ],
+          { duration: 320, easing: "ease-out", fill: "forwards" }
+        );
+        exitAnim.onfinish = () => {
+          siteLoader.classList.add("is-hidden");
+        };
+      } else {
+        siteLoader.classList.add("is-hidden");
+      }
+    }
+
+    pageReadyForReveals = true;
+    animateHeroSequence();
+    requestAnimationFrame(revealVisibleInActivePage);
+  }
+
+  if (siteLoader && canAnimate) {
+    const logoWrap = siteLoader.querySelector(".loader-logo-wrap");
+    logoWrap?.animate(
+      [
+        { opacity: 0, transform: "scale(0.86) translateY(10px)" },
+        { opacity: 1, transform: "scale(1) translateY(0px)" },
+      ],
+      { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+    );
+    loaderBarFill?.animate(
+      [
+        { transform: "scaleX(0)" },
+        { transform: "scaleX(1)" },
+      ],
+      { duration: 680, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+    );
+    setTimeout(finishLoader, 720);
+  } else {
+    finishLoader();
+  }
 
   // Interactive light bloom on hero (mouse hover on desktop + tap/drag on phones)
   const heroEl = document.querySelector(".hero");
