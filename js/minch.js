@@ -28,24 +28,125 @@
   }
 
   // --------------------------------------------------------------------------
-  // Opening Luminaire Loader + Choreographed Hero Reveal
+  // Opening Luminaire Loader → Solo Giant Logo Reveal
   // --------------------------------------------------------------------------
   const loader = document.getElementById("mLoader");
   const loaderMark = document.getElementById("mLoaderMark");
   const loaderLine = document.getElementById("mLoaderLine");
+  const heroScroll = document.getElementById("mHeroScroll");
+  const heroLogo = document.getElementById("mHeroLogo");
+  const heroStack = document.getElementById("mHeroStack");
+  const heroRays = document.getElementById("mHeroRays");
+  const scrollCue = document.getElementById("mScrollCue");
+  const stageItems = Array.from(document.querySelectorAll(".m-stage-item"));
 
-  function revealHero() {
-    const header = document.getElementById("mHeader");
-    animateIn(header, { y: -14, duration: 500, delay: 0 });
-    document.querySelectorAll(".m-hero .m-anim").forEach((el, i) => {
-      const isLogo = el.classList.contains("m-hero-logo-wrap");
-      animateIn(el, {
-        y: isLogo ? 20 : 18,
-        scale: isLogo ? 0.92 : 1,
-        duration: isLogo ? 760 : 580,
-        delay: 70 + i * 95,
-      });
+  const clamp01 = (n) => Math.max(0, Math.min(1, n));
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const rangeP = (p, start, end) => easeOutCubic(clamp01((p - start) / (end - start)));
+
+  function updateHeroScroll() {
+    if (!heroScroll || !heroLogo) return;
+    const totalScroll = Math.max(1, heroScroll.offsetHeight - window.innerHeight);
+    const rect = heroScroll.getBoundingClientRect();
+    const scrolled = Math.max(0, -rect.top);
+    const p = clamp01(scrolled / totalScroll);
+
+    // Phase 1: Logo smoothly shrinks & glides upward from dead center
+    const logoP = easeOutCubic(clamp01(p / 0.68));
+    const isNarrow = window.innerWidth < 640;
+    const startScale = isNarrow ? 0.96 : 1.06;
+    const endScale = isNarrow ? 0.48 : 0.46;
+    const scale = startScale + (endScale - startScale) * logoP;
+    const shiftUpPx = (isNarrow ? 195 : 192) * logoP;
+    heroLogo.style.transform = `translate(-50%, calc(-50% - ${shiftUpPx.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
+
+    // Fade rays gently as text takes focus
+    if (heroRays) {
+      heroRays.style.opacity = (1 - logoP * 0.45).toFixed(3);
+    }
+
+    // Fade scroll cue right as scrolling begins
+    if (scrollCue) {
+      const cueOpacity = 1 - clamp01(p / 0.16);
+      scrollCue.style.opacity = cueOpacity.toFixed(3);
+      scrollCue.style.pointerEvents = cueOpacity > 0.2 ? "auto" : "none";
+    }
+
+    // Phase 2: Reveal eyebrow → headline → subtitle → buttons cleanly one by one
+    const windows = [
+      [0.24, 0.56], // eyebrow
+      [0.34, 0.68], // headline
+      [0.46, 0.80], // subtitle
+      [0.58, 0.92], // buttons
+    ];
+    stageItems.forEach((el, idx) => {
+      const [s, e] = windows[idx] || [0.3, 0.8];
+      const ip = rangeP(p, s, e);
+      el.style.opacity = ip.toFixed(3);
+      el.style.transform = `translateY(${((1 - ip) * 30).toFixed(1)}px)`;
     });
+
+    heroStack?.classList.toggle("is-interactive", p > 0.62);
+  }
+
+  let heroRaf = null;
+  function scheduleHeroUpdate() {
+    if (heroRaf !== null) return;
+    heroRaf = requestAnimationFrame(() => {
+      heroRaf = null;
+      updateHeroScroll();
+    });
+  }
+
+  window.addEventListener("scroll", scheduleHeroUpdate, { passive: true });
+  window.addEventListener("resize", scheduleHeroUpdate, { passive: true });
+  updateHeroScroll();
+
+  scrollCue?.addEventListener("click", () => {
+    if (!heroScroll) return;
+    const totalScroll = Math.max(0, heroScroll.offsetHeight - window.innerHeight);
+    const dest = totalScroll * 0.96;
+    const start = window.scrollY;
+    const dist = dest - start;
+    if (Math.abs(dist) < 4) return;
+    const t0 = performance.now();
+    const dur = 680;
+    function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      try {
+        window.scrollTo({ top: start + dist * e, left: 0, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, start + dist * e);
+      }
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  function revealOpeningLogo() {
+    const header = document.getElementById("mHeader");
+    animateIn(header, { y: -14, duration: 480, delay: 0 });
+    const logoImg = heroLogo?.querySelector("img");
+    if (logoImg && canAnimate) {
+      logoImg.animate(
+        [
+          { opacity: 0, transform: "scale(0.86)", filter: "drop-shadow(0 0 0 rgba(255, 204, 0, 0))" },
+          { opacity: 1, transform: "scale(1)", filter: "drop-shadow(0 22px 60px rgba(255, 204, 0, 0.24))" },
+        ],
+        { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+      );
+    }
+    if (scrollCue && canAnimate) {
+      scrollCue.animate(
+        [
+          { opacity: 0, transform: "translate(-50%, 10px)" },
+          { opacity: 1, transform: "translate(-50%, 0px)" },
+        ],
+        { duration: 600, delay: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+    }
+    updateHeroScroll();
   }
 
   function finishLoader() {
@@ -56,32 +157,33 @@
             { opacity: 1 },
             { opacity: 0 },
           ],
-          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+          { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
         );
         exit.onfinish = () => loader.classList.add("is-hidden");
       } else {
         loader.classList.add("is-hidden");
       }
     }
-    revealHero();
+    revealOpeningLogo();
   }
 
   if (loader && canAnimate) {
     loaderMark?.animate(
       [
-        { opacity: 0, transform: "scale(0.84)" },
+        { opacity: 0, transform: "scale(0.8)" },
+        { opacity: 1, transform: "scale(1.04)" },
         { opacity: 1, transform: "scale(1)" },
       ],
-      { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+      { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
     );
     loaderLine?.animate(
       [
         { transform: "scaleX(0)" },
         { transform: "scaleX(1)" },
       ],
-      { duration: 740, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+      { duration: 580, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
     );
-    setTimeout(finishLoader, 780);
+    setTimeout(finishLoader, 620);
   } else {
     finishLoader();
   }

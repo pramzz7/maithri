@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=1">
-  <script src="js/minch.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/minch.css?v=2">
+  <script src="js/minch.js?v=3" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -51,41 +51,45 @@
   </header>
 
   <main id="top">
-    <!-- ===================== HERO ===================== -->
-    <section class="m-hero" id="mHero">
-      <div class="m-hero-rays" aria-hidden="true"></div>
-      <div class="m-hero-glow" aria-hidden="true"></div>
-      <div class="m-hero-motes" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-
-      <div class="m-container m-hero-content">
-        <p class="m-eyebrow m-anim">
-          <span class="m-eyebrow-kn" lang="kn">ಮಿಂಚ್</span>
-          <span class="m-sep" aria-hidden="true">·</span>
-          <span>A Division of Maithri Electric Co.</span>
-        </p>
-
-        <div class="m-hero-logo-wrap m-anim">
-          <img class="m-hero-logo" src="assets/img/minch/logo-center-dark.png" alt="Minch — The Luminaries">
+    <!-- ===================== SCROLL-REVEAL HERO ===================== -->
+    <section class="m-hero-scroll" id="mHeroScroll">
+      <div class="m-hero" id="mHero">
+        <div class="m-hero-rays" id="mHeroRays" aria-hidden="true"></div>
+        <div class="m-hero-glow" aria-hidden="true"></div>
+        <div class="m-hero-motes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <h1 class="m-hero-title m-anim">Where light becomes <em>architecture</em>.</h1>
+        <div class="m-container m-hero-stage">
+          <div class="m-hero-logo-anchor" id="mHeroLogo">
+            <img class="m-hero-logo" src="assets/img/minch/logo-center-dark.png" alt="Minch — The Luminaries">
+          </div>
 
-        <p class="m-hero-sub m-anim">
-          Curated chandeliers, sculptural pendants, wall sconces &amp; architectural lighting crafted to turn spaces into experiences.
-        </p>
+          <div class="m-hero-reveal-stack" id="mHeroStack">
+            <p class="m-eyebrow m-stage-item" data-stage="0">
+              <span class="m-eyebrow-kn" lang="kn">ಮಿಂಚ್</span>
+              <span class="m-sep" aria-hidden="true">·</span>
+              <span>A Division of Maithri Electric Co.</span>
+            </p>
 
-        <div class="m-hero-actions m-anim">
-          <a class="m-btn m-btn-gold" href="#collections">Explore Collections</a>
-          <a class="m-btn m-btn-outline" href="https://wa.me/919449324436?text=Hello%2C%20I%20would%20like%20a%20decorative%20lighting%20consultation%20with%20Minch%20%E2%80%94%20The%20Luminaries." target="_blank" rel="noopener">Book a Consultation</a>
+            <h1 class="m-hero-title m-stage-item" data-stage="1">Where light becomes <em>architecture</em>.</h1>
+
+            <p class="m-hero-sub m-stage-item" data-stage="2">
+              Curated chandeliers, sculptural pendants, wall sconces &amp; architectural lighting for homes and spaces of every budget.
+            </p>
+
+            <div class="m-hero-actions m-stage-item" data-stage="3">
+              <a class="m-btn m-btn-gold" href="#collections">Explore Collections</a>
+              <a class="m-btn m-btn-outline" href="https://wa.me/919449324436?text=Hello%2C%20I%20would%20like%20a%20decorative%20lighting%20consultation%20with%20Minch%20%E2%80%94%20The%20Luminaries." target="_blank" rel="noopener">Book a Consultation</a>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <a class="m-scroll-cue" href="#ethos" aria-label="Scroll to discover">
-        <span>Discover</span>
-        <i aria-hidden="true"></i>
-      </a>
+        <button type="button" class="m-scroll-cue" id="mScrollCue" aria-label="Scroll to reveal Minch">
+          <span>Scroll to illuminate</span>
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
     </section>
 
     <!-- ===================== ETHOS / MEANING OF MINCH ===================== -->
