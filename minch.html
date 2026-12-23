@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Minch — The Luminaries | Decorative Lighting by Maithri Electric Co.</title>
-  <meta name="description" content="Minch — The Luminaries. Bespoke chandeliers, pendant lights, wall sconces and architectural lighting in Puttur, curated by Maithri Electric Co.">
+  <meta name="description" content="Minch — The Luminaries. Interactive decorative lighting gallery featuring chandeliers, pendants, wall sconces and cove lighting for every budget, by Maithri Electric Co., Puttur.">
   <meta name="theme-color" content="#070605">
   <meta property="og:title" content="Minch — The Luminaries">
   <meta property="og:description" content="Where light becomes architecture. Curated decorative lighting for every home and budget, by Maithri Electric Co., Puttur.">
@@ -13,9 +13,9 @@
   <link rel="icon" href="assets/img/minch/mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=2">
-  <script src="js/minch.js?v=3" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/minch.css?v=3">
+  <script src="js/minch.js?v=4" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -30,15 +30,16 @@
 
   <!-- Header -->
   <header class="m-header" id="mHeader">
+    <div class="m-header-progress" id="mScrollBar" aria-hidden="true"></div>
     <div class="m-header-inner">
       <a class="m-brand" href="#top" aria-label="Minch — The Luminaries home">
         <img src="assets/img/minch/logo-side-dark.png" alt="Minch — The Luminaries">
       </a>
 
       <nav class="m-nav" aria-label="Minch navigation">
-        <a href="#ethos">Story</a>
-        <a href="#collections">Collections</a>
-        <a href="#mood-lab">Mood Lab</a>
+        <a href="#room-studio">Room Studio</a>
+        <a href="#collections">Fixtures</a>
+        <a href="#transform">Before / After</a>
         <a href="#spaces">Spaces</a>
         <a href="#gallery">Visit</a>
       </nav>
@@ -51,7 +52,7 @@
   </header>
 
   <main id="top">
-    <!-- ===================== SCROLL-REVEAL HERO ===================== -->
+    <!-- ===================== 1. SCROLL-REVEAL HERO (KEPT!) ===================== -->
     <section class="m-hero-scroll" id="mHeroScroll">
       <div class="m-hero" id="mHero">
         <div class="m-hero-rays" id="mHeroRays" aria-hidden="true"></div>
@@ -79,8 +80,8 @@
             </p>
 
             <div class="m-hero-actions m-stage-item" data-stage="3">
-              <a class="m-btn m-btn-gold" href="#collections">Explore Collections</a>
-              <a class="m-btn m-btn-outline" href="https://wa.me/919449324436?text=Hello%2C%20I%20would%20like%20a%20decorative%20lighting%20consultation%20with%20Minch%20%E2%80%94%20The%20Luminaries." target="_blank" rel="noopener">Book a Consultation</a>
+              <a class="m-btn m-btn-gold" href="#room-studio">Try the Room Studio</a>
+              <a class="m-btn m-btn-outline" href="#collections">Explore Fixtures</a>
             </div>
           </div>
         </div>
@@ -92,233 +93,410 @@
       </div>
     </section>
 
-    <!-- ===================== ETHOS / MEANING OF MINCH ===================== -->
-    <section class="m-section m-ethos" id="ethos">
-      <div class="m-container">
-        <div class="m-ethos-grid">
-          <div class="m-ethos-copy m-reveal">
-            <span class="m-kicker">The Meaning</span>
-            <h2 class="m-heading"><em>Minch</em> — the spark that wakes a room.</h2>
-            <p class="m-body">
-              In Kannada, <strong class="m-gold">ಮಿಂಚು (Minch)</strong> speaks of lightning — a sudden, unmistakable flash of brilliance. Every fixture in our gallery is chosen to deliver that quiet gasp the moment a space is illuminated.
-            </p>
-          </div>
-
-          <div class="m-pillars" data-stagger>
-            <article class="m-pillar">
-              <span class="m-num">01</span>
-              <h3>Sculpted Forms</h3>
-              <p>Statement pieces that read as art by daylight and radiate warmth after dusk.</p>
-            </article>
-            <article class="m-pillar">
-              <span class="m-num">02</span>
-              <h3>Layered Atmosphere</h3>
-              <p>Ambient, accent, and focal lighting thoughtfully balanced for every ceiling height.</p>
-            </article>
-            <article class="m-pillar">
-              <span class="m-num">03</span>
-              <h3>Trusted Pedigree</h3>
-              <p>Backed by Maithri Electric Co.’s genuine quality and expertise in Puttur since 1997.</p>
-            </article>
-          </div>
-        </div>
+    <!-- ===================== KINETIC MARQUEE RIBBON ===================== -->
+    <div class="m-marquee" aria-hidden="true">
+      <div class="m-marquee-track" id="mMarqueeTrack">
+        <span>Chandeliers</span><i>✦</i>
+        <span>Pendant Drops</span><i>✦</i>
+        <span>Wall Sconces</span><i>✦</i>
+        <span>Cove Profiles</span><i>✦</i>
+        <span>Staircase Features</span><i>✦</i>
+        <span>Pooja Accents</span><i>✦</i>
+        <span>Every Budget</span><i>✦</i>
+        <span>Chandeliers</span><i>✦</i>
+        <span>Pendant Drops</span><i>✦</i>
+        <span>Wall Sconces</span><i>✦</i>
+        <span>Cove Profiles</span><i>✦</i>
+        <span>Staircase Features</span><i>✦</i>
+        <span>Pooja Accents</span><i>✦</i>
+        <span>Every Budget</span><i>✦</i>
       </div>
-    </section>
+    </div>
 
-    <!-- ===================== SIGNATURE COLLECTIONS ===================== -->
-    <section class="m-section m-collections" id="collections">
+    <!-- ===================== 2. INTERACTIVE ROOM STUDIO ===================== -->
+    <section class="m-section" id="room-studio">
       <div class="m-container">
         <div class="m-section-head m-reveal">
-          <span class="m-kicker">Signature Curations</span>
-          <h2 class="m-heading">The Collections</h2>
-          <p class="m-sub">Four expressions of decorative light, tailored for residences, villas &amp; commercial interiors.</p>
+          <span class="m-kicker">Interactive · Tap the Lights</span>
+          <h2 class="m-heading">Play with the <em>Room</em>.</h2>
+          <p class="m-sub">Flip each switch below — or tap right on a fixture inside the room.</p>
         </div>
 
-        <div class="m-collection-grid" data-stagger>
-          <article class="m-card">
-            <div class="m-card-stage">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M60 8v22M26 42c0 24 68 24 68 0M60 30v26M26 42v-8M94 42v-8M42 54v16M78 54v16M60 58v22"/>
-                <circle cx="42" cy="74" r="5"/><circle cx="78" cy="74" r="5"/><circle cx="60" cy="85" r="7"/>
-                <path d="M36 96l-4 8M60 98v9M84 96l4 8" opacity="0.5"/>
-              </svg>
-            </div>
-            <div class="m-card-body">
-              <span class="m-card-tag">Centerpiece</span>
-              <h3>Chandeliers</h3>
-              <p>Crystal cascades, multi-tier rings, and double-height foyers crafted to anchor grand living spaces and staircases.</p>
-              <a class="m-card-link" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20options%20for%20Chandeliers." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+        <div class="m-studio m-reveal" id="mStudio" data-tone="warm">
+          <!-- Interactive Vector Architectural Room -->
+          <div class="m-room-wrap">
+            <svg class="m-room-svg" id="mRoomSvg" viewBox="0 0 800 460" role="img" aria-label="Interactive living and dining room lighting preview">
+              <defs>
+                <radialGradient id="coveGlow" cx="50%" cy="0%" r="75%">
+                  <stop offset="0%" stop-color="var(--r-color)" stop-opacity="0.72"/>
+                  <stop offset="55%" stop-color="var(--r-color)" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="var(--r-color)" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="chandGlow" cx="50%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="var(--r-color)" stop-opacity="0.88"/>
+                  <stop offset="38%" stop-color="var(--r-color)" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="var(--r-color)" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="pendantCone" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="var(--r-color)" stop-opacity="0.65"/>
+                  <stop offset="65%" stop-color="var(--r-color)" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="var(--r-color)" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="sconceWash" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="var(--r-color)" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="var(--r-color)" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="wallBase" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#171410"/>
+                  <stop offset="100%" stop-color="#0d0b08"/>
+                </linearGradient>
+                <linearGradient id="floorBase" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#15120d"/>
+                  <stop offset="100%" stop-color="#090806"/>
+                </linearGradient>
+              </defs>
 
-          <article class="m-card">
-            <div class="m-card-stage">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M34 8v34M60 8v52M86 8v28"/>
-                <path d="M22 52c0-7 5-10 12-10s12 3 12 10zM46 72c0-8 6-12 14-12s14 4 14 12zM74 46c0-7 5-10 12-10s12 3 12 10z"/>
-                <circle cx="34" cy="54" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="86" cy="48" r="3"/>
-                <path d="M26 62l-5 12M42 62l5 12M50 84l-6 14M70 84l6 14" opacity="0.45"/>
-              </svg>
-            </div>
-            <div class="m-card-body">
-              <span class="m-card-tag">Focal Point</span>
-              <h3>Pendant &amp; Hanging</h3>
-              <p>Linear dining pendants, warm alabaster drops, and cluster suspensions designed for intimate conversation and dining tables.</p>
-              <a class="m-card-link" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20options%20for%20Pendant%20%26%20Hanging%20lights." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+              <!-- Room Architecture -->
+              <rect width="800" height="360" fill="url(#wallBase)"/>
+              <polygon points="0,360 800,360 800,460 0,460" fill="url(#floorBase)"/>
+              <line x1="0" y1="360" x2="800" y2="360" stroke="#2c2419" stroke-width="2"/>
+              <!-- Subtle side wall perspective lines -->
+              <polygon points="0,0 72,56 72,360 0,415" fill="#100e0b"/>
+              <polygon points="800,0 728,56 728,360 800,415" fill="#100e0b"/>
+              <!-- Ceiling soffit -->
+              <rect x="72" y="56" width="656" height="12" fill="#211b13"/>
+              <!-- Framed artwork on wall -->
+              <rect x="330" y="168" width="140" height="106" rx="4" fill="#100d0a" stroke="#3a2f1e" stroke-width="3"/>
+              <circle cx="400" cy="218" r="24" fill="none" stroke="var(--r-color)" stroke-width="1.2" opacity="0.28"/>
+              <line x1="358" y1="252" x2="442" y2="252" stroke="#5a492c" stroke-width="1.5" opacity="0.5"/>
+              <!-- Sofa silhouette -->
+              <rect x="260" y="302" width="280" height="58" rx="14" fill="#1b1610" stroke="#2e2519" stroke-width="1.5"/>
+              <rect x="248" y="318" width="24" height="44" rx="8" fill="#18130e" stroke="#2e2519"/>
+              <rect x="528" y="318" width="24" height="44" rx="8" fill="#18130e" stroke="#2e2519"/>
+              <!-- Side table + chair on right (under pendant) -->
+              <rect x="598" y="310" width="96" height="7" rx="3" fill="#2b2216"/>
+              <line x1="612" y1="317" x2="606" y2="364" stroke="#2b2216" stroke-width="4"/>
+              <line x1="680" y1="317" x2="686" y2="364" stroke="#2b2216" stroke-width="4"/>
+              <!-- Left pedestal planter -->
+              <rect x="148" y="330" width="32" height="32" rx="4" fill="#241c13"/>
+              <path d="M164 330c-10-14-18-24-22-36M164 330c8-18 16-28 24-38M164 330v-44" stroke="#362c1c" stroke-width="3" stroke-linecap="round"/>
 
-          <article class="m-card">
-            <div class="m-card-stage">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <rect x="28" y="34" width="12" height="52" rx="4"/>
-                <path d="M40 60h18M58 40h28l10 38H52z"/>
-                <path d="M62 28l-4-10M72 26v-12M82 28l4-10M62 90l-4 12M72 92v12M82 90l4 12" opacity="0.5"/>
-              </svg>
-            </div>
-            <div class="m-card-body">
-              <span class="m-card-tag">Accent Glow</span>
-              <h3>Wall Sconces</h3>
-              <p>Up-down architectural washers, brass vanity lights, and warm bedside sconces that sculpt texture onto stone and plaster.</p>
-              <a class="m-card-link" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20options%20for%20Wall%20Sconces." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+              <!-- ===== LIGHT LAYER 1: COVE STRIP ===== -->
+              <g class="r-layer" data-layer="cove">
+                <rect x="72" y="58" width="656" height="190" fill="url(#coveGlow)"/>
+                <rect x="76" y="64" width="648" height="4" rx="2" fill="var(--r-color)" class="r-bulb"/>
+              </g>
 
-          <article class="m-card">
-            <div class="m-card-stage">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <path d="M16 40h88v12H16z"/>
-                <path d="M26 46h4M42 46h4M58 46h4M74 46h4M90 46h4"/>
-                <path d="M24 58l-8 24M44 58l-4 28M60 58v30M76 58l4 28M96 58l8 24" opacity="0.5"/>
-                <path d="M18 96h84" opacity="0.35"/>
-              </svg>
-            </div>
-            <div class="m-card-body">
-              <span class="m-card-tag">Linear Craft</span>
-              <h3>Cove &amp; Profile Lights</h3>
-              <p>Seamless aluminum profiles, flexible LED strips, and recessed glows that trace ceilings, wardrobes, TV walls, and stairs.</p>
-              <a class="m-card-link" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20options%20for%20Cove%20%26%20Profile%20LED%20lights." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+              <!-- ===== LIGHT LAYER 2: WALL SCONCES ===== -->
+              <g class="r-layer" data-layer="sconce">
+                <ellipse cx="222" cy="192" rx="54" ry="88" fill="url(#sconceWash)"/>
+                <ellipse cx="578" cy="192" rx="54" ry="88" fill="url(#sconceWash)"/>
+              </g>
 
-    <!-- ===================== INTERACTIVE MOOD LAB ===================== -->
-    <section class="m-section m-mood-lab" id="mood-lab">
-      <div class="m-container">
-        <div class="m-section-head m-reveal">
-          <span class="m-kicker">Interactive Preview</span>
-          <h2 class="m-heading">Light Mood Lab</h2>
-          <p class="m-sub">Experience how colour temperature and dimming reshape the character of a room.</p>
-        </div>
+              <!-- ===== LIGHT LAYER 3: CHANDELIER ===== -->
+              <g class="r-layer" data-layer="chandelier">
+                <ellipse cx="400" cy="148" rx="210" ry="145" fill="url(#chandGlow)"/>
+                <ellipse cx="400" cy="366" rx="165" ry="26" fill="var(--r-color)" opacity="0.16"/>
+              </g>
 
-        <div class="m-lab-shell m-reveal" id="mLab" data-scene="candle">
-          <div class="m-lab-stage">
-            <div class="m-lab-rays" id="mLabRays" aria-hidden="true"></div>
-            <img class="m-lab-mark" id="mLabMark" src="assets/img/minch/mark.png" alt="" aria-hidden="true">
-            <div class="m-lab-readout">
-              <strong id="mLabKelvin">2700K</strong>
-              <span id="mLabDimText">75% Intensity</span>
+              <!-- ===== LIGHT LAYER 4: PENDANT ===== -->
+              <g class="r-layer" data-layer="pendant">
+                <polygon points="622,190 670,190 738,365 554,365" fill="url(#pendantCone)"/>
+                <ellipse cx="646" cy="314" rx="54" ry="8" fill="var(--r-color)" opacity="0.35"/>
+              </g>
+
+              <!-- ===== FIXTURE HARDWARE (CLICKABLE!) ===== -->
+              <!-- Cove click bar -->
+              <g class="r-fixture" data-toggle-light="cove" role="button" tabindex="0" aria-label="Toggle cove lighting">
+                <rect x="72" y="48" width="656" height="28" fill="transparent"/>
+              </g>
+
+              <!-- Wall Sconces -->
+              <g class="r-fixture" data-toggle-light="sconce" role="button" tabindex="0" aria-label="Toggle wall sconces">
+                <rect x="214" y="176" width="16" height="32" rx="4" fill="#3a2f1e" stroke="#a47610" stroke-width="1.5"/>
+                <rect x="210" y="174" width="24" height="6" rx="2" fill="var(--r-color)" class="r-sconce-lamp"/>
+                <rect x="210" y="204" width="24" height="6" rx="2" fill="var(--r-color)" class="r-sconce-lamp"/>
+                <rect x="570" y="176" width="16" height="32" rx="4" fill="#3a2f1e" stroke="#a47610" stroke-width="1.5"/>
+                <rect x="566" y="174" width="24" height="6" rx="2" fill="var(--r-color)" class="r-sconce-lamp"/>
+                <rect x="566" y="204" width="24" height="6" rx="2" fill="var(--r-color)" class="r-sconce-lamp"/>
+                <rect x="190" y="156" width="64" height="72" fill="transparent"/>
+                <rect x="546" y="156" width="64" height="72" fill="transparent"/>
+              </g>
+
+              <!-- Center Chandelier -->
+              <g class="r-fixture" data-toggle-light="chandelier" role="button" tabindex="0" aria-label="Toggle chandelier">
+                <line x1="400" y1="68" x2="400" y2="108" stroke="#a47610" stroke-width="2.2"/>
+                <ellipse cx="400" cy="116" rx="64" ry="12" fill="none" stroke="#e6be58" stroke-width="2.5"/>
+                <ellipse cx="400" cy="134" rx="42" ry="9" fill="none" stroke="#e6be58" stroke-width="2"/>
+                <circle cx="352" cy="120" r="5" class="r-chand-bulb"/>
+                <circle cx="400" cy="128" r="6" class="r-chand-bulb"/>
+                <circle cx="448" cy="120" r="5" class="r-chand-bulb"/>
+                <circle cx="378" cy="142" r="5" class="r-chand-bulb"/>
+                <circle cx="422" cy="142" r="5" class="r-chand-bulb"/>
+                <rect x="326" y="70" width="148" height="90" fill="transparent"/>
+              </g>
+
+              <!-- Dining Pendant -->
+              <g class="r-fixture" data-toggle-light="pendant" role="button" tabindex="0" aria-label="Toggle pendant light">
+                <line x1="646" y1="68" x2="646" y2="170" stroke="#a47610" stroke-width="2"/>
+                <path d="M620 190c0-14 11-22 26-22s26 8 26 22z" fill="#2b2216" stroke="#e6be58" stroke-width="2"/>
+                <ellipse cx="646" cy="190" rx="22" ry="5" class="r-pend-bulb"/>
+                <rect x="612" y="156" width="68" height="50" fill="transparent"/>
+              </g>
+            </svg>
+
+            <div class="m-room-hud">
+              <span id="mActiveCount">4 / 4 layers on</span>
+              <span class="m-hud-dot">·</span>
+              <span id="mStudioReadout">3000K · 85%</span>
             </div>
           </div>
 
-          <div class="m-lab-controls">
-            <div class="m-control-group">
-              <span class="m-control-label">Atmosphere</span>
-              <div class="m-scene-btns" role="group" aria-label="Lighting mood scenes">
-                <button type="button" class="m-scene-btn is-active" data-scene-btn="candle">
-                  <strong>Candlelight Gold</strong>
-                  <span>2700K · Intimate</span>
-                </button>
-                <button type="button" class="m-scene-btn" data-scene-btn="gallery">
-                  <strong>Gallery Warm</strong>
-                  <span>3000K · Inviting</span>
-                </button>
-                <button type="button" class="m-scene-btn" data-scene-btn="architect">
-                  <strong>Architectural Neutral</strong>
-                  <span>4000K · Crisp</span>
-                </button>
-              </div>
+          <!-- Controls Panel -->
+          <div class="m-studio-panel">
+            <div class="m-switch-grid" role="group" aria-label="Individual light switches">
+              <button type="button" class="m-switch is-on" data-switch="chandelier" aria-pressed="true">
+                <span class="m-switch-led"></span>
+                <span>Chandelier</span>
+              </button>
+              <button type="button" class="m-switch is-on" data-switch="pendant" aria-pressed="true">
+                <span class="m-switch-led"></span>
+                <span>Pendant</span>
+              </button>
+              <button type="button" class="m-switch is-on" data-switch="sconce" aria-pressed="true">
+                <span class="m-switch-led"></span>
+                <span>Wall Sconces</span>
+              </button>
+              <button type="button" class="m-switch is-on" data-switch="cove" aria-pressed="true">
+                <span class="m-switch-led"></span>
+                <span>Cove Strip</span>
+              </button>
             </div>
 
-            <div class="m-control-group">
+            <div class="m-master-row">
+              <button type="button" class="m-mini-btn" id="mAllOn">All On</button>
+              <button type="button" class="m-mini-btn" id="mLightsOut">Lights Out</button>
+              <button type="button" class="m-mini-btn" id="mEveningMode">Evening Vibe</button>
+            </div>
+
+            <div class="m-tone-row" role="group" aria-label="Light colour temperature">
+              <button type="button" class="m-tone-pill" data-m-tone="candle">2700K Candle</button>
+              <button type="button" class="m-tone-pill is-active" data-m-tone="warm">3000K Warm</button>
+              <button type="button" class="m-tone-pill" data-m-tone="neutral">4000K Neutral</button>
+            </div>
+
+            <div class="m-dim-block">
               <div class="m-slider-head">
-                <label class="m-control-label" for="mDimSlider">Dimmer Intensity</label>
-                <output id="mDimOut" for="mDimSlider">75%</output>
+                <label class="m-control-label" for="mDimSlider">Dimmer</label>
+                <output id="mDimOut" for="mDimSlider">85%</output>
               </div>
-              <input class="m-slider" id="mDimSlider" type="range" min="15" max="100" step="1" value="75">
+              <input class="m-slider" id="mDimSlider" type="range" min="15" max="100" step="1" value="85">
             </div>
 
-            <div class="m-lab-note">
-              <strong id="mLabTitle">Candlelight Gold (2700K)</strong>
-              <p id="mLabDesc">Velvety amber intimacy — ideal for bedrooms, dining rooms, pooja alcoves &amp; evening lounges.</p>
-            </div>
-
-            <a class="m-btn m-btn-gold m-btn-sm" id="mLabWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20I%20like%20the%20Candlelight%20Gold%20(2700K)%20lighting%20mood.%20Please%20suggest%20fixtures." target="_blank" rel="noopener">Request This Mood</a>
+            <a class="m-btn m-btn-gold m-btn-sm" id="mStudioWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20I%20loved%20layering%20Chandelier%2C%20Pendant%2C%20Wall%20Sconces%20%26%20Cove%20Strip%20in%203000K%20Warm.%20Please%20suggest%20options." target="_blank" rel="noopener">Get This Setup on WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SPACES WE ILLUMINATE ===================== -->
-    <section class="m-section m-spaces" id="spaces">
+    <!-- ===================== 3. INTERACTIVE FIXTURE SHOWCASE ===================== -->
+    <section class="m-section" id="collections">
       <div class="m-container">
         <div class="m-section-head m-reveal">
-          <span class="m-kicker">Applications</span>
-          <h2 class="m-heading">Spaces We Illuminate</h2>
+          <span class="m-kicker">Interactive Showcase</span>
+          <h2 class="m-heading">Pick Your <em>Fixture</em>.</h2>
+          <p class="m-sub">Switch categories and preview finishes live — from everyday elegance to grand statements.</p>
         </div>
 
-        <div class="m-spaces-grid" data-stagger>
-          <div class="m-space">
-            <span class="m-space-num">I</span>
-            <h3>Double-Height Foyers</h3>
-            <p>Dramatic vertical presence that greets every guest at the threshold.</p>
+        <div class="m-fixture-tabs" role="tablist" aria-label="Lighting collections">
+          <button type="button" class="m-ftab is-active" role="tab" aria-selected="true" data-fixture="chandelier">Chandeliers</button>
+          <button type="button" class="m-ftab" role="tab" aria-selected="false" data-fixture="pendant">Pendants</button>
+          <button type="button" class="m-ftab" role="tab" aria-selected="false" data-fixture="sconce">Wall Sconces</button>
+          <button type="button" class="m-ftab" role="tab" aria-selected="false" data-fixture="profile">Cove &amp; Profiles</button>
+        </div>
+
+        <div class="m-showcase m-reveal" id="mShowcase" data-finish="gold">
+          <div class="m-showcase-stage">
+            <div class="m-showcase-halo" aria-hidden="true"></div>
+            <div class="m-showcase-svg" id="mFixtureSvg" aria-hidden="true"></div>
+            <span class="m-finish-badge" id="mFinishBadge">Champagne Gold</span>
           </div>
-          <div class="m-space">
-            <span class="m-space-num">II</span>
-            <h3>Living &amp; Lounge</h3>
-            <p>Warm chandeliers layered with subtle ceiling coves and wall washers.</p>
-          </div>
-          <div class="m-space">
-            <span class="m-space-num">III</span>
-            <h3>Dining Tables</h3>
-            <p>Focused pendant glow that brings warmth to every gathering and meal.</p>
-          </div>
-          <div class="m-space">
-            <span class="m-space-num">IV</span>
-            <h3>Master Suites</h3>
-            <p>Soft bedside drops and indirect profiles designed for deep calm.</p>
-          </div>
-          <div class="m-space">
-            <span class="m-space-num">V</span>
-            <h3>Pooja &amp; Heritage</h3>
-            <p>Golden accents that honour brass, carved wood, and serene ritual spaces.</p>
-          </div>
-          <div class="m-space">
-            <span class="m-space-num">VI</span>
-            <h3>Villas, Cafés &amp; Boutiques</h3>
-            <p>Signature installations tailored for architects, builders &amp; designers.</p>
+
+          <div class="m-showcase-info">
+            <div class="m-tag-row" id="mFixtureTags">
+              <span>Double-Height</span>
+              <span>Crystal &amp; Ring</span>
+              <span>Statement</span>
+            </div>
+            <h3 id="mFixtureTitle">Chandeliers</h3>
+            <p id="mFixtureLine">Crystal cascades, minimalist halo rings &amp; tiered silhouettes built to anchor foyers and living rooms.</p>
+
+            <div class="m-finish-picker">
+              <span class="m-control-label">Preview finish</span>
+              <div class="m-swatches" role="group" aria-label="Fixture finish">
+                <button type="button" class="m-swatch is-active" data-finish="gold" aria-label="Champagne Gold">
+                  <i style="background:linear-gradient(135deg,#ffe27a,#b98916)"></i><span>Gold</span>
+                </button>
+                <button type="button" class="m-swatch" data-finish="brass" aria-label="Antique Brass">
+                  <i style="background:linear-gradient(135deg,#d19a47,#7d5110)"></i><span>Brass</span>
+                </button>
+                <button type="button" class="m-swatch" data-finish="black" aria-label="Matte Black">
+                  <i style="background:linear-gradient(135deg,#4f4b46,#181614)"></i><span>Black</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="m-showcase-actions">
+              <a class="m-btn m-btn-gold m-btn-sm" id="mFixtureWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20Chandeliers%20in%20Champagne%20Gold%20finish." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== GALLERY / CONSULTATION CTA ===================== -->
+    <!-- ===================== 4. DRAGGABLE BEFORE / AFTER CURTAIN ===================== -->
+    <section class="m-section" id="transform">
+      <div class="m-container">
+        <div class="m-section-head m-reveal">
+          <span class="m-kicker">Drag to Compare</span>
+          <h2 class="m-heading">Ordinary Light <em>vs.</em> Minch.</h2>
+          <p class="m-sub">Slide the golden bar left &amp; right to feel what layered lighting does to the exact same room.</p>
+        </div>
+
+        <div class="m-compare m-reveal" id="mCompare" style="--split: 50%">
+          <!-- BEFORE: Harsh flat tube light -->
+          <div class="m-compare-layer m-before">
+            <svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="800" height="380" fill="#70757c"/>
+              <rect y="290" width="800" height="90" fill="#595d63"/>
+              <!-- harsh white tube light -->
+              <rect x="290" y="28" width="220" height="10" rx="5" fill="#f3f8ff"/>
+              <rect x="290" y="38" width="220" height="120" fill="#dce9ff" opacity="0.22"/>
+              <!-- flat furniture -->
+              <rect x="330" y="130" width="140" height="96" rx="4" fill="#63686f" stroke="#4f5359" stroke-width="3"/>
+              <rect x="260" y="242" width="280" height="52" rx="12" fill="#4f545b"/>
+              <rect x="598" y="248" width="96" height="8" rx="2" fill="#454a50"/>
+              <rect x="614" y="256" width="6" height="38" fill="#454a50"/>
+              <rect x="674" y="256" width="6" height="38" fill="#454a50"/>
+              <rect x="130" y="150" width="38" height="20" rx="3" fill="#63686f"/>
+              <rect x="632" y="150" width="38" height="20" rx="3" fill="#63686f"/>
+            </svg>
+            <span class="m-compare-label is-left">Single Tube Light</span>
+          </div>
+
+          <!-- AFTER: Minch layered glow -->
+          <div class="m-compare-layer m-after" id="mCompareAfter">
+            <svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="aCove" cx="50%" cy="0%" r="72%">
+                  <stop offset="0%" stop-color="#ffd270" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#ffd270" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="aCenter" cx="50%" cy="28%" r="58%">
+                  <stop offset="0%" stop-color="#ffdc88" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#ffbe40" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="aWall" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.78"/>
+                  <stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="290" fill="#13100b"/>
+              <rect y="290" width="800" height="90" fill="#0b0906"/>
+              <rect width="800" height="200" fill="url(#aCove)"/>
+              <rect x="60" y="28" width="680" height="4" rx="2" fill="#ffe290"/>
+              <!-- wall washes -->
+              <ellipse cx="149" cy="160" rx="68" ry="100" fill="url(#aWall)"/>
+              <ellipse cx="651" cy="160" rx="68" ry="100" fill="url(#aWall)"/>
+              <!-- chandelier glow -->
+              <ellipse cx="400" cy="128" rx="220" ry="140" fill="url(#aCenter)"/>
+              <ellipse cx="400" cy="306" rx="190" ry="26" fill="#ffd270" opacity="0.22"/>
+              <ellipse cx="400" cy="88" rx="64" ry="12" fill="none" stroke="#ffd86e" stroke-width="2.6"/>
+              <line x1="400" y1="30" x2="400" y2="76" stroke="#c8961c" stroke-width="2.4"/>
+              <circle cx="355" cy="92" r="5" fill="#fff3c4"/>
+              <circle cx="400" cy="100" r="6" fill="#fff3c4"/>
+              <circle cx="445" cy="92" r="5" fill="#fff3c4"/>
+              <!-- furniture & warm art -->
+              <rect x="330" y="130" width="140" height="96" rx="4" fill="#17120c" stroke="#c8961c" stroke-width="2"/>
+              <circle cx="400" cy="178" r="24" fill="none" stroke="#ffd270" stroke-width="1.5" opacity="0.65"/>
+              <rect x="260" y="242" width="280" height="52" rx="12" fill="#211910" stroke="#47361e" stroke-width="1.5"/>
+              <rect x="598" y="248" width="96" height="8" rx="2" fill="#3a2c18"/>
+              <rect x="614" y="256" width="6" height="38" fill="#3a2c18"/>
+              <rect x="674" y="256" width="6" height="38" fill="#3a2c18"/>
+              <!-- pendant over side table -->
+              <line x1="646" y1="32" x2="646" y2="128" stroke="#c8961c" stroke-width="2"/>
+              <polygon points="626,144 666,144 714,296 578,296" fill="url(#aCove)" opacity="0.65"/>
+              <path d="M624 144c0-10 9-16 22-16s22 6 22 16z" fill="#2b2113" stroke="#ffd34d" stroke-width="2"/>
+              <!-- sconces -->
+              <rect x="142" y="146" width="14" height="28" rx="3" fill="#ffd86e"/>
+              <rect x="644" y="146" width="14" height="28" rx="3" fill="#ffd86e"/>
+            </svg>
+            <span class="m-compare-label is-right">Minch Layered Glow</span>
+          </div>
+
+          <!-- Draggable handle -->
+          <div class="m-compare-handle" id="mCompareHandle" aria-hidden="true">
+            <span class="m-compare-knob">↔</span>
+          </div>
+          <input class="m-compare-range" id="mCompareRange" type="range" min="4" max="96" value="50" aria-label="Compare single tube light vs Minch layered lighting">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. INTERACTIVE SPACE RECIPE PICKER ===================== -->
+    <section class="m-section" id="spaces">
+      <div class="m-container">
+        <div class="m-section-head m-reveal">
+          <span class="m-kicker">Quick Recipe</span>
+          <h2 class="m-heading">Tap a <em>Space</em>.</h2>
+        </div>
+
+        <div class="m-space-chips" role="tablist" aria-label="Select a space">
+          <button type="button" class="m-schip is-active" data-space="foyer">Foyer</button>
+          <button type="button" class="m-schip" data-space="living">Living</button>
+          <button type="button" class="m-schip" data-space="dining">Dining</button>
+          <button type="button" class="m-schip" data-space="bedroom">Bedroom</button>
+          <button type="button" class="m-schip" data-space="pooja">Pooja</button>
+          <button type="button" class="m-schip" data-space="cafe">Café / Shop</button>
+        </div>
+
+        <div class="m-recipe m-reveal" id="mRecipe">
+          <div class="m-recipe-pills" id="mRecipePills">
+            <div><small>Hero</small><strong>Tiered Chandelier</strong></div>
+            <div><small>Tone</small><strong>3000K Warm</strong></div>
+            <div><small>Layer</small><strong>Wall Washers</strong></div>
+          </div>
+          <p class="m-recipe-tip" id="mRecipeTip">Leave 7 ft clearance under the lowest crystal drop — warm 3000K turns double-height entries into an unforgettable welcome.</p>
+          <a class="m-btn m-btn-outline m-btn-sm" id="mRecipeWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20suggest%20decorative%20lighting%20for%20a%20Foyer%20(Tiered%20Chandelier%20%2B%20Wall%20Washers)." target="_blank" rel="noopener">Ask About This Space →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. PUNCHY MEANING SPARK + SHOWROOM CTA ===================== -->
+    <section class="m-section m-spark-band">
+      <div class="m-container">
+        <div class="m-spark-quote m-reveal">
+          <img src="assets/img/minch/mark.png" alt="" width="56" height="56" aria-hidden="true">
+          <p><strong class="m-gold" lang="kn">ಮಿಂಚು</strong> — the spark that wakes a room.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="m-section m-gallery" id="gallery">
       <div class="m-container">
         <div class="m-cta-card m-reveal">
-          <span class="m-kicker">Private Showroom</span>
-          <h2 class="m-heading">Experience <em>Minch</em> in person.</h2>
-          <p class="m-sub">
-            Visit the decorative lighting gallery inside Maithri Electric Co. on Main Road, Puttur. Bring your floor plan or photos — we’ll help layer every room.
-          </p>
+          <span class="m-kicker">Inside Maithri Electric Co., Puttur</span>
+          <h2 class="m-heading">See <em>Minch</em> lit up in person.</h2>
+          <p class="m-sub">Bring a photo or floor plan — we’ll match statement &amp; everyday pieces to your budget.</p>
+          <div class="m-cta-status" id="mStoreStatus" hidden>
+            <i></i><span></span>
+          </div>
           <div class="m-cta-meta">
             <span>Susha Chambers, Molahalli Shivaraya Road, Main Road, Puttur 574201</span>
             <span>Mon – Sat · 9:30 AM – 7:30 PM &nbsp;|&nbsp; <a href="tel:+919449324436">94493 24436</a></span>
           </div>
           <div class="m-hero-actions">
-            <a class="m-btn m-btn-gold" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20I%20would%20like%20to%20visit%20the%20decorative%20lighting%20gallery%20at%20Maithri%20Electric%20Co.%2C%20Puttur." target="_blank" rel="noopener">Book a WhatsApp Visit</a>
+            <a class="m-btn m-btn-gold" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20I%20would%20like%20to%20visit%20the%20decorative%20lighting%20gallery%20at%20Maithri%20Electric%20Co.%2C%20Puttur." target="_blank" rel="noopener">Book a Visit on WhatsApp</a>
             <a class="m-btn m-btn-outline" href="https://www.google.com/maps/search/?api=1&query=Maithri+Electric+Co&query_place_id=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener">Get Directions</a>
           </div>
         </div>

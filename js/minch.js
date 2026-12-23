@@ -1,6 +1,6 @@
 /* ==========================================================================
    Minch — The Luminaries
-   Opening Ignition, WAAPI Entry Cascades, Spotlight & Mood Lab
+   Interactive Room Studio, Fixture Showcase, Before/After & Space Recipes
    ========================================================================== */
 
 (() => {
@@ -9,7 +9,7 @@
   const WA_NUMBER = "919449324436";
   const canAnimate = typeof Element.prototype.animate === "function";
 
-  function animateIn(el, { y = 24, scale = 1, duration = 640, delay = 0 } = {}) {
+  function animateIn(el, { y = 24, scale = 1, duration = 600, delay = 0 } = {}) {
     if (!el || !canAnimate) return;
     const fromT = scale !== 1 ? `translateY(${y}px) scale(${scale})` : `translateY(${y}px)`;
     const anim = el.animate(
@@ -17,18 +17,13 @@
         { opacity: 0, transform: fromT },
         { opacity: 1, transform: "translateY(0px) scale(1)" },
       ],
-      {
-        duration,
-        delay,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        fill: "both",
-      }
+      { duration, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
     );
     anim.onfinish = () => anim.cancel();
   }
 
   // --------------------------------------------------------------------------
-  // Opening Luminaire Loader → Solo Giant Logo Reveal
+  // 1. Opening Loader + Scroll-Choreographed Solo Logo Hero Reveal
   // --------------------------------------------------------------------------
   const loader = document.getElementById("mLoader");
   const loaderMark = document.getElementById("mLoaderMark");
@@ -38,20 +33,28 @@
   const heroStack = document.getElementById("mHeroStack");
   const heroRays = document.getElementById("mHeroRays");
   const scrollCue = document.getElementById("mScrollCue");
+  const scrollBar = document.getElementById("mScrollBar");
+  const mHeader = document.getElementById("mHeader");
   const stageItems = Array.from(document.querySelectorAll(".m-stage-item"));
 
   const clamp01 = (n) => Math.max(0, Math.min(1, n));
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
   const rangeP = (p, start, end) => easeOutCubic(clamp01((p - start) / (end - start)));
 
-  function updateHeroScroll() {
+  function updateOnScroll() {
+    // Header progress line & background
+    const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const sp = clamp01(window.scrollY / docMax);
+    if (scrollBar) scrollBar.style.transform = `scaleX(${sp.toFixed(4)})`;
+    mHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
+
+    // Hero scroll choreography
     if (!heroScroll || !heroLogo) return;
     const totalScroll = Math.max(1, heroScroll.offsetHeight - window.innerHeight);
     const rect = heroScroll.getBoundingClientRect();
     const scrolled = Math.max(0, -rect.top);
     const p = clamp01(scrolled / totalScroll);
 
-    // Phase 1: Logo smoothly shrinks & glides upward from dead center
     const logoP = easeOutCubic(clamp01(p / 0.68));
     const isNarrow = window.innerWidth < 640;
     const startScale = isNarrow ? 0.96 : 1.06;
@@ -60,24 +63,18 @@
     const shiftUpPx = (isNarrow ? 195 : 192) * logoP;
     heroLogo.style.transform = `translate(-50%, calc(-50% - ${shiftUpPx.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
 
-    // Fade rays gently as text takes focus
-    if (heroRays) {
-      heroRays.style.opacity = (1 - logoP * 0.45).toFixed(3);
-    }
-
-    // Fade scroll cue right as scrolling begins
+    if (heroRays) heroRays.style.opacity = (1 - logoP * 0.45).toFixed(3);
     if (scrollCue) {
       const cueOpacity = 1 - clamp01(p / 0.16);
       scrollCue.style.opacity = cueOpacity.toFixed(3);
       scrollCue.style.pointerEvents = cueOpacity > 0.2 ? "auto" : "none";
     }
 
-    // Phase 2: Reveal eyebrow → headline → subtitle → buttons cleanly one by one
     const windows = [
-      [0.24, 0.56], // eyebrow
-      [0.34, 0.68], // headline
-      [0.46, 0.80], // subtitle
-      [0.58, 0.92], // buttons
+      [0.24, 0.56],
+      [0.34, 0.68],
+      [0.46, 0.80],
+      [0.58, 0.92],
     ];
     stageItems.forEach((el, idx) => {
       const [s, e] = windows[idx] || [0.3, 0.8];
@@ -89,18 +86,19 @@
     heroStack?.classList.toggle("is-interactive", p > 0.62);
   }
 
-  let heroRaf = null;
-  function scheduleHeroUpdate() {
-    if (heroRaf !== null) return;
-    heroRaf = requestAnimationFrame(() => {
-      heroRaf = null;
-      updateHeroScroll();
+  let rafPending = false;
+  function scheduleScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      updateOnScroll();
     });
   }
 
-  window.addEventListener("scroll", scheduleHeroUpdate, { passive: true });
-  window.addEventListener("resize", scheduleHeroUpdate, { passive: true });
-  updateHeroScroll();
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
+  updateOnScroll();
 
   scrollCue?.addEventListener("click", () => {
     if (!heroScroll) return;
@@ -125,8 +123,7 @@
   });
 
   function revealOpeningLogo() {
-    const header = document.getElementById("mHeader");
-    animateIn(header, { y: -14, duration: 480, delay: 0 });
+    animateIn(mHeader, { y: -14, duration: 480, delay: 0 });
     const logoImg = heroLogo?.querySelector("img");
     if (logoImg && canAnimate) {
       logoImg.animate(
@@ -137,28 +134,17 @@
         { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
       );
     }
-    if (scrollCue && canAnimate) {
-      scrollCue.animate(
-        [
-          { opacity: 0, transform: "translate(-50%, 10px)" },
-          { opacity: 1, transform: "translate(-50%, 0px)" },
-        ],
-        { duration: 600, delay: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-      );
-    }
-    updateHeroScroll();
+    updateOnScroll();
   }
 
   function finishLoader() {
     if (loader && !loader.classList.contains("is-hidden")) {
       if (canAnimate) {
-        const exit = loader.animate(
-          [
-            { opacity: 1 },
-            { opacity: 0 },
-          ],
-          { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-        );
+        const exit = loader.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 360,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        });
         exit.onfinish = () => loader.classList.add("is-hidden");
       } else {
         loader.classList.add("is-hidden");
@@ -174,125 +160,358 @@
         { opacity: 1, transform: "scale(1.04)" },
         { opacity: 1, transform: "scale(1)" },
       ],
-      { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+      { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
     );
-    loaderLine?.animate(
-      [
-        { transform: "scaleX(0)" },
-        { transform: "scaleX(1)" },
-      ],
-      { duration: 580, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
-    );
-    setTimeout(finishLoader, 620);
+    loaderLine?.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+      duration: 560,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+      fill: "forwards",
+    });
+    setTimeout(finishLoader, 600);
   } else {
     finishLoader();
   }
 
-  // --------------------------------------------------------------------------
-  // Header scroll state
-  // --------------------------------------------------------------------------
-  const mHeader = document.getElementById("mHeader");
-  const syncHeader = () => mHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
-  window.addEventListener("scroll", syncHeader, { passive: true });
-  syncHeader();
-
-  // --------------------------------------------------------------------------
-  // Interactive Golden Spotlight in Hero
-  // --------------------------------------------------------------------------
+  // Hero golden pointer spotlight
   const hero = document.getElementById("mHero");
   if (hero) {
     const moveGlow = (e) => {
       const r = hero.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * 100;
-      const y = ((e.clientY - r.top) / r.height) * 100;
-      hero.style.setProperty("--mx", `${x.toFixed(1)}%`);
-      hero.style.setProperty("--my", `${y.toFixed(1)}%`);
+      hero.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      hero.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
     };
     hero.addEventListener("pointermove", moveGlow, { passive: true });
     hero.addEventListener("pointerdown", moveGlow, { passive: true });
   }
 
-  // --------------------------------------------------------------------------
-  // Scroll Reveal Cascades (WAAPI — smooth everywhere)
-  // --------------------------------------------------------------------------
-  const revealTargets = Array.from(document.querySelectorAll(".m-reveal, [data-stagger]"));
+  // Kinetic Marquee Ribbon (driven via rAF so it flows smoothly everywhere)
+  const marqueeTrack = document.getElementById("mMarqueeTrack");
+  if (marqueeTrack) {
+    let mx = 0;
+    let lastT = null;
+    function tickMarquee(now) {
+      if (lastT !== null) {
+        const dt = Math.min(now - lastT, 40);
+        const half = marqueeTrack.scrollWidth / 2;
+        if (half > 0) {
+          mx -= dt * 0.045;
+          if (Math.abs(mx) >= half) mx += half;
+          marqueeTrack.style.transform = `translate3d(${mx.toFixed(1)}px, 0, 0)`;
+        }
+      }
+      lastT = now;
+      requestAnimationFrame(tickMarquee);
+    }
+    requestAnimationFrame(tickMarquee);
+  }
+
+  // Scroll reveals for sections below
   if ("IntersectionObserver" in window && canAnimate) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const el = entry.target;
-          if (el.hasAttribute("data-stagger")) {
-            Array.from(el.children).forEach((child, i) => {
-              animateIn(child, { y: 26, scale: 0.97, duration: 580, delay: Math.min(i * 75, 450) });
-            });
-          } else {
-            animateIn(el, { y: 22, duration: 600 });
-          }
-          io.unobserve(el);
+          animateIn(entry.target, { y: 24, duration: 580 });
+          io.unobserve(entry.target);
         });
       },
       { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
     );
-    revealTargets.forEach((el) => io.observe(el));
+    document.querySelectorAll(".m-reveal").forEach((el) => io.observe(el));
   }
 
   // --------------------------------------------------------------------------
-  // Interactive Light Mood Lab (Scene + Dimmer)
+  // 2. Interactive Room Studio (Clickable Lights + Switches + Tone + Dimmer)
   // --------------------------------------------------------------------------
-  const SCENES = {
-    candle: {
-      kelvin: "2700K",
-      title: "Candlelight Gold (2700K)",
-      desc: "Velvety amber intimacy — ideal for bedrooms, dining rooms, pooja alcoves & evening lounges.",
-    },
-    gallery: {
-      kelvin: "3000K",
-      title: "Gallery Warm (3000K)",
-      desc: "Balanced inviting warmth — brings out natural marble, wood & brass tones in living rooms and foyers.",
-    },
-    architect: {
-      kelvin: "4000K",
-      title: "Architectural Neutral (4000K)",
-      desc: "Clean, composed clarity — ideal for kitchens, boutiques, showrooms & contemporary facades.",
-    },
-  };
-
-  const lab = document.getElementById("mLab");
-  const labKelvin = document.getElementById("mLabKelvin");
-  const labDimText = document.getElementById("mLabDimText");
-  const labTitle = document.getElementById("mLabTitle");
-  const labDesc = document.getElementById("mLabDesc");
-  const labWa = document.getElementById("mLabWa");
+  const studio = document.getElementById("mStudio");
+  const activeCountEl = document.getElementById("mActiveCount");
+  const studioReadout = document.getElementById("mStudioReadout");
   const dimSlider = document.getElementById("mDimSlider");
   const dimOut = document.getElementById("mDimOut");
-  let activeScene = "candle";
+  const studioWa = document.getElementById("mStudioWa");
 
-  function updateLab() {
-    if (!lab) return;
-    const s = SCENES[activeScene] || SCENES.candle;
-    const dim = Number(dimSlider?.value) || 75;
-    lab.setAttribute("data-scene", activeScene);
-    lab.style.setProperty("--lab-dim", (dim / 100).toFixed(2));
-    if (labKelvin) labKelvin.textContent = s.kelvin;
-    if (labDimText) labDimText.textContent = `${dim}% Intensity`;
+  const LIGHT_LABELS = {
+    chandelier: "Chandelier",
+    pendant: "Pendant",
+    sconce: "Wall Sconces",
+    cove: "Cove Strip",
+  };
+  const TONE_LABELS = {
+    candle: "2700K Candle",
+    warm: "3000K Warm",
+    neutral: "4000K Neutral",
+  };
+  const lightsOn = { chandelier: true, pendant: true, sconce: true, cove: true };
+  let studioTone = "warm";
+
+  function syncStudio() {
+    if (!studio) return;
+    const dim = Number(dimSlider?.value) || 85;
+    studio.setAttribute("data-tone", studioTone);
+    studio.style.setProperty("--r-dim", (dim / 100).toFixed(2));
     if (dimOut) dimOut.textContent = `${dim}%`;
-    if (labTitle) labTitle.textContent = s.title;
-    if (labDesc) labDesc.textContent = s.desc;
-    if (labWa) {
-      const msg = `Hello Minch, I like the ${s.title} lighting mood (around ${dim}% brightness). Please suggest fixtures.`;
-      labWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    const onNames = [];
+    Object.keys(lightsOn).forEach((key) => {
+      const on = lightsOn[key];
+      if (on) onNames.push(LIGHT_LABELS[key]);
+      document.querySelectorAll(`.r-layer[data-layer="${key}"]`).forEach((g) => g.classList.toggle("is-off", !on));
+      document.querySelectorAll(`[data-toggle-light="${key}"]`).forEach((g) => g.classList.toggle("is-off", !on));
+      document.querySelectorAll(`[data-switch="${key}"]`).forEach((btn) => {
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    });
+
+    document.querySelectorAll("[data-m-tone]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-m-tone") === studioTone);
+    });
+
+    if (activeCountEl) activeCountEl.textContent = `${onNames.length} / 4 layers on`;
+    if (studioReadout) studioReadout.textContent = `${TONE_LABELS[studioTone].split(" ")[0]} · ${dim}%`;
+
+    if (studioWa) {
+      const desc = onNames.length ? onNames.join(", ") : "layered decorative lighting";
+      const msg = `Hello Minch, I loved layering ${desc} in ${TONE_LABELS[studioTone]} (${dim}%). Please suggest options.`;
+      studioWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
   }
 
-  document.querySelectorAll("[data-scene-btn]").forEach((btn) => {
+  document.querySelectorAll("[data-switch]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeScene = btn.getAttribute("data-scene-btn") || "candle";
-      document.querySelectorAll("[data-scene-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      updateLab();
+      const key = btn.getAttribute("data-switch");
+      if (!(key in lightsOn)) return;
+      lightsOn[key] = !lightsOn[key];
+      syncStudio();
     });
   });
 
-  dimSlider?.addEventListener("input", updateLab);
-  updateLab();
+  document.querySelectorAll("[data-toggle-light]").forEach((el) => {
+    const toggle = () => {
+      const key = el.getAttribute("data-toggle-light");
+      if (!(key in lightsOn)) return;
+      lightsOn[key] = !lightsOn[key];
+      syncStudio();
+    };
+    el.addEventListener("click", toggle);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  document.getElementById("mAllOn")?.addEventListener("click", () => {
+    Object.keys(lightsOn).forEach((k) => { lightsOn[k] = true; });
+    if (dimSlider) dimSlider.value = "90";
+    syncStudio();
+  });
+  document.getElementById("mLightsOut")?.addEventListener("click", () => {
+    Object.keys(lightsOn).forEach((k) => { lightsOn[k] = false; });
+    syncStudio();
+  });
+  document.getElementById("mEveningMode")?.addEventListener("click", () => {
+    lightsOn.chandelier = false;
+    lightsOn.pendant = true;
+    lightsOn.sconce = true;
+    lightsOn.cove = true;
+    studioTone = "candle";
+    if (dimSlider) dimSlider.value = "55";
+    syncStudio();
+  });
+
+  document.querySelectorAll("[data-m-tone]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      studioTone = btn.getAttribute("data-m-tone") || "warm";
+      syncStudio();
+    });
+  });
+  dimSlider?.addEventListener("input", syncStudio);
+  syncStudio();
+
+  // --------------------------------------------------------------------------
+  // 3. Interactive Fixture Showcase + Finish Picker
+  // --------------------------------------------------------------------------
+  const FIXTURES = {
+    chandelier: {
+      title: "Chandeliers",
+      line: "Crystal cascades, minimalist halo rings & tiered silhouettes built to anchor foyers and living rooms.",
+      tags: ["Double-Height", "Crystal & Ring", "Statement"],
+      svg: '<svg viewBox="0 0 120 120"><path d="M60 8v22M24 44c0 24 72 24 72 0M60 30v26M24 44v-8M96 44v-8M42 54v16M78 54v16M60 58v22"/><circle cx="42" cy="74" r="5" fill="#fff3c4"/><circle cx="78" cy="74" r="5" fill="#fff3c4"/><circle cx="60" cy="86" r="7" fill="#fff3c4"/><path d="M36 96l-4 8M60 98v9M84 96l4 8" opacity="0.5"/></svg>',
+    },
+    pendant: {
+      title: "Pendants & Hanging",
+      line: "Linear dining pendants, alabaster drops & clusters that frame dining tables and kitchen islands.",
+      tags: ["Dining Focal", "Clusters", "Every Budget"],
+      svg: '<svg viewBox="0 0 120 120"><path d="M32 8v34M60 8v54M88 8v28"/><path d="M20 52c0-8 5-12 12-12s12 4 12 12zM46 72c0-9 6-13 14-13s14 4 14 13zM76 46c0-8 5-12 12-12s12 4 12 12z"/><circle cx="32" cy="54" r="3" fill="#fff3c4"/><circle cx="60" cy="74" r="4" fill="#fff3c4"/><circle cx="88" cy="48" r="3" fill="#fff3c4"/></svg>',
+    },
+    sconce: {
+      title: "Wall Sconces",
+      line: "Up-down architectural washers, bedside glow sconces & mirror accents that sculpt texture onto walls.",
+      tags: ["Up-Down Glow", "Bedside", "Textured Walls"],
+      svg: '<svg viewBox="0 0 120 120"><rect x="28" y="34" width="12" height="52" rx="4"/><path d="M40 60h18M58 40h28l10 38H52z"/><path d="M62 28l-4-10M72 26v-12M82 28l4-10M62 90l-4 12M72 92v12M82 90l4 12" stroke="#ffd86e" opacity="0.65"/></svg>',
+    },
+    profile: {
+      title: "Cove & Profiles",
+      line: "Seamless aluminum profiles, flexible strips & recessed lines for false ceilings, wardrobes, TV walls & stairs.",
+      tags: ["Concealed", "Sleek Lines", "Wardrobe & Cove"],
+      svg: '<svg viewBox="0 0 120 120"><path d="M16 40h88v12H16z"/><path d="M26 46h4M42 46h4M58 46h4M74 46h4M90 46h4" stroke="#fff3c4"/><path d="M24 58l-8 26M44 58l-4 30M60 58v32M76 58l4 30M96 58l8 26" stroke="#ffd86e" opacity="0.55"/></svg>',
+    },
+  };
+  const FINISH_NAMES = {
+    gold: "Champagne Gold",
+    brass: "Antique Brass",
+    black: "Matte Black",
+  };
+
+  const showcase = document.getElementById("mShowcase");
+  const fixtureSvg = document.getElementById("mFixtureSvg");
+  const fixtureTitle = document.getElementById("mFixtureTitle");
+  const fixtureLine = document.getElementById("mFixtureLine");
+  const fixtureTags = document.getElementById("mFixtureTags");
+  const finishBadge = document.getElementById("mFinishBadge");
+  const fixtureWa = document.getElementById("mFixtureWa");
+  let activeFixture = "chandelier";
+  let activeFinish = "gold";
+
+  function syncShowcase({ animate = false } = {}) {
+    const f = FIXTURES[activeFixture] || FIXTURES.chandelier;
+    const fName = FINISH_NAMES[activeFinish] || "Champagne Gold";
+    if (showcase) showcase.setAttribute("data-finish", activeFinish);
+    if (fixtureSvg) {
+      fixtureSvg.innerHTML = f.svg;
+      if (animate) animateIn(fixtureSvg, { y: 12, scale: 0.94, duration: 380 });
+    }
+    if (fixtureTitle) fixtureTitle.textContent = f.title;
+    if (fixtureLine) fixtureLine.textContent = f.line;
+    if (fixtureTags) fixtureTags.innerHTML = f.tags.map((t) => `<span>${t}</span>`).join("");
+    if (finishBadge) finishBadge.textContent = fName;
+    if (fixtureWa) {
+      const msg = `Hello Minch, please share ${f.title} in ${fName} finish.`;
+      fixtureWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  document.querySelectorAll("[data-fixture]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFixture = btn.getAttribute("data-fixture") || "chandelier";
+      document.querySelectorAll("[data-fixture]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      syncShowcase({ animate: true });
+    });
+  });
+
+  document.querySelectorAll(".m-swatch").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFinish = btn.getAttribute("data-finish") || "gold";
+      document.querySelectorAll(".m-swatch").forEach((b) => b.classList.toggle("is-active", b === btn));
+      syncShowcase({ animate: false });
+    });
+  });
+  syncShowcase();
+
+  // --------------------------------------------------------------------------
+  // 4. Draggable Before / After Lighting Curtain
+  // --------------------------------------------------------------------------
+  const compare = document.getElementById("mCompare");
+  const compareRange = document.getElementById("mCompareRange");
+  function syncCompare() {
+    if (!compare || !compareRange) return;
+    compare.style.setProperty("--split", `${compareRange.value}%`);
+  }
+  compareRange?.addEventListener("input", syncCompare);
+  syncCompare();
+
+  // --------------------------------------------------------------------------
+  // 5. Interactive Space Recipe Picker
+  // --------------------------------------------------------------------------
+  const SPACES = {
+    foyer: {
+      name: "Foyer",
+      pills: [["Hero", "Tiered Chandelier"], ["Tone", "3000K Warm"], ["Layer", "Wall Washers"]],
+      tip: "Leave 7 ft clearance under the lowest crystal drop — warm 3000K turns tall entries into a memorable welcome.",
+    },
+    living: {
+      name: "Living Room",
+      pills: [["Hero", "Halo / Ring Light"], ["Tone", "3000K Warm"], ["Layer", "Cove Profile"]],
+      tip: "Pair a dimmable centerpiece with perimeter ceiling coves so movie nights and gatherings both feel right.",
+    },
+    dining: {
+      name: "Dining Table",
+      pills: [["Hero", "Linear Pendant"], ["Tone", "2700K Candle"], ["Height", "28–34 in above"]],
+      tip: "Hanging pendants low over the tabletop creates a cozy pool of light that makes meals and conversation glow.",
+    },
+    bedroom: {
+      name: "Bedroom",
+      pills: [["Hero", "Bedside Drops"], ["Tone", "2700K Candle"], ["Layer", "Hidden Strip"]],
+      tip: "Replace harsh overhead glare with soft bedside pendants and a warm strip tucked under the headboard or wardrobe.",
+    },
+    pooja: {
+      name: "Pooja Room",
+      pills: [["Hero", "Brass Accent"], ["Tone", "2700K Candle"], ["Layer", "Shelf Profile"]],
+      tip: "Warm golden light brings out carved wood, brass diyas and stone textures for a serene morning & evening glow.",
+    },
+    cafe: {
+      name: "Café / Shop",
+      pills: [["Hero", "Cluster Drops"], ["Tone", "3000K–4000K"], ["Layer", "Track / Wash"]],
+      tip: "Mix warm pendant pools over seating with crisp 4000K display accents to make products and interiors stand out.",
+    },
+  };
+
+  const recipe = document.getElementById("mRecipe");
+  const recipePills = document.getElementById("mRecipePills");
+  const recipeTip = document.getElementById("mRecipeTip");
+  const recipeWa = document.getElementById("mRecipeWa");
+
+  document.querySelectorAll("[data-space]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-space") || "foyer";
+      const s = SPACES[key] || SPACES.foyer;
+      document.querySelectorAll("[data-space]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (recipePills) {
+        recipePills.innerHTML = s.pills.map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join("");
+      }
+      if (recipeTip) recipeTip.textContent = s.tip;
+      if (recipeWa) {
+        const msg = `Hello Minch, please suggest decorative lighting for a ${s.name} (${s.pills[0][1]} + ${s.pills[2][1]}).`;
+        recipeWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+      if (recipe) animateIn(recipe, { y: 12, duration: 360 });
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 6. Live Showroom Open/Closed Dot (IST)
+  // --------------------------------------------------------------------------
+  const statusEl = document.getElementById("mStoreStatus");
+  if (statusEl) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      const get = (t) => parts.find((p) => p.type === t)?.value || "";
+      const day = get("weekday");
+      const mins = Number(get("hour")) * 60 + Number(get("minute"));
+      const isOpen = day !== "Sun" && mins >= 570 && mins < 1170;
+      statusEl.classList.toggle("is-open", isOpen);
+      statusEl.querySelector("span").textContent = isOpen
+        ? "Showroom open now · Until 7:30 PM"
+        : day === "Sun"
+          ? "Closed today · Opens Monday 9:30 AM"
+          : mins < 570
+            ? "Closed now · Opens today 9:30 AM"
+            : "Closed now · Opens tomorrow 9:30 AM";
+      statusEl.hidden = false;
+    } catch {
+      statusEl.hidden = true;
+    }
+  }
 })();
