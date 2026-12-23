@@ -3376,6 +3376,13 @@ mark.hl {
   text-align: center;
 }
 
+.footer-tagline {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: rgba(255, 240, 224, 0.92);
+}
+
 .footer-name-kn {
   margin: 0 0 2px;
   font-size: 1.02rem;
@@ -3384,16 +3391,9 @@ mark.hl {
 }
 
 .footer-kn {
-  margin: 4px 0 2px;
+  margin: 2px 0 10px;
   color: #ffe8b5;
   font-weight: 600;
-}
-
-.footer-tagline {
-  margin: 0 0 8px;
-  font-size: 0.86rem;
-  font-style: italic;
-  color: rgba(255, 240, 224, 0.92);
 }
 
 .footer-address-kn {
