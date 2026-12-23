@@ -3848,11 +3848,19 @@ mark.hl {
 
 @media (max-width: 767px) {
   .header-inner {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
     padding: 9px 12px 6px;
-    gap: 7px;
+    gap: 7px 8px;
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
+  .header-actions {
+    justify-self: end;
   }
 
   .header-search-btn {
@@ -3860,9 +3868,197 @@ mark.hl {
   }
 
   .site-nav {
+    grid-column: 1 / -1;
     width: 100%;
     max-width: none;
   }
+}
+
+/* ==========================================================================
+   Minch — The Luminaries Entry Points (Nav Pill, Homepage Teaser, Catalog Strip)
+   ========================================================================== */
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.nav-minch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(145deg, #17130c 0%, #090806 100%);
+  border: 1px solid rgba(230, 190, 88, 0.55);
+  color: #f6e7bd;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(18, 12, 4, 0.2);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-minch img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: none;
+}
+
+.nav-minch:hover {
+  transform: translateY(-1px);
+  color: #ffd85e;
+  border-color: #ffd34d;
+  box-shadow: 0 10px 22px rgba(18, 12, 4, 0.28), 0 0 14px rgba(255, 204, 0, 0.22);
+}
+
+.minch-teaser {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  max-width: 900px;
+  margin: 28px auto 6px;
+  padding: 28px 24px;
+  border-radius: 26px;
+  text-decoration: none;
+  color: #f6f0e2;
+  background:
+    radial-gradient(circle 280px at 14% 50%, rgba(255, 204, 0, 0.16), transparent 68%),
+    linear-gradient(145deg, #15110b 0%, #080705 100%);
+  border: 1px solid rgba(230, 190, 88, 0.36);
+  box-shadow: 0 22px 48px rgba(12, 8, 4, 0.28);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.minch-teaser:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 204, 0, 0.65);
+  box-shadow: 0 26px 54px rgba(12, 8, 4, 0.38), 0 0 30px rgba(255, 204, 0, 0.12);
+}
+
+.minch-teaser-rays {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  left: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255, 204, 0, 0.06) 0deg 8deg, transparent 8deg 22deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.minch-teaser-logo,
+.minch-teaser-copy,
+.minch-teaser-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.minch-teaser-logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.minch-teaser-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.minch-teaser-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e6be58;
+}
+
+.minch-teaser-copy strong {
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  color: #f6f0e2;
+  line-height: 1.25;
+}
+
+.minch-teaser-sub {
+  font-size: 0.84rem;
+  color: #b8ae99;
+}
+
+.minch-teaser-cta {
+  justify-self: start;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3d26b 0%, #c8961c 60%, #a47610 100%);
+  color: #120d04;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .minch-teaser {
+    grid-template-columns: auto 1fr auto;
+    padding: 28px 30px;
+    gap: 24px;
+  }
+
+  .minch-teaser-cta {
+    justify-self: end;
+  }
+}
+
+.minch-strip {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #16120c 0%, #090806 100%);
+  border: 1px solid rgba(230, 190, 88, 0.36);
+  color: #f6f0e2;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.minch-strip:hover {
+  border-color: #ffd34d;
+  transform: translateY(-2px);
+}
+
+.minch-strip img {
+  height: 24px;
+  width: auto;
+  flex: none;
+}
+
+.minch-strip-text {
+  flex: 1;
+  min-width: 180px;
+  font-size: 0.82rem;
+  color: #cbbfa7;
+}
+
+.minch-strip-cta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3d26b;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

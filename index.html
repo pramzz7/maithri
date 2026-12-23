@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/img/logo.jpg">
   <link rel="icon" href="assets/img/logo.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=9">
+  <link rel="stylesheet" href="css/styles.css?v=10">
   <script src="js/app.js?v=7" defer></script>
 </head>
 <body>
@@ -46,11 +46,17 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button type="button" class="header-search-btn" id="quickSearchBtn" aria-label="Quick search products">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-        <span class="hs-label">Search</span>
-        <kbd class="hs-kbd">/</kbd>
-      </button>
+      <div class="header-actions">
+        <a class="nav-minch" href="minch.html" aria-label="Explore Minch — The Luminaries">
+          <img src="assets/img/minch/mark.png" alt="" width="16" height="16">
+          <span>Minch</span>
+        </a>
+        <button type="button" class="header-search-btn" id="quickSearchBtn" aria-label="Quick search products">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <span class="hs-label">Search</span>
+          <kbd class="hs-kbd">/</kbd>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -172,6 +178,19 @@
             <source src="assets/video/shop-tour.mp4" type="video/mp4">
           </video>
         </figure>
+
+        <a class="minch-teaser" href="minch.html" data-reveal aria-label="Explore Minch — The Luminaries decorative lighting gallery">
+          <div class="minch-teaser-rays" aria-hidden="true"></div>
+          <div class="minch-teaser-logo">
+            <img src="assets/img/minch/logo-side-dark.png" alt="Minch — The Luminaries">
+          </div>
+          <div class="minch-teaser-copy">
+            <span class="minch-teaser-kicker"><span lang="kn">ಮಿಂಚು</span> · Luxury Decorative Lighting</span>
+            <strong>Step into our black &amp; gold lighting gallery</strong>
+            <span class="minch-teaser-sub">Chandeliers, sculpted pendants, wall sconces &amp; architectural cove lighting.</span>
+          </div>
+          <span class="minch-teaser-cta">Explore Minch →</span>
+        </a>
 
         <h2 data-reveal>Authorised dealers of:</h2>
           <ul class="brands" id="homeBrands" data-reveal>
@@ -522,6 +541,11 @@
                   </div>
                 </div>
               </div>
+              <a class="minch-strip" href="minch.html">
+                <img src="assets/img/minch/logo-side-dark.png" alt="Minch — The Luminaries">
+                <span class="minch-strip-text">Explore our luxury black &amp; gold decorative lighting division</span>
+                <span class="minch-strip-cta">Visit Minch →</span>
+              </a>
             </div>
           </details>
           <details class="sec" name="sec" data-category-slug="cables">
