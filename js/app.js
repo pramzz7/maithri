@@ -393,13 +393,18 @@
     }
 
     function step(ts) {
-      const dt = lastTs ? Math.min(ts - lastTs, 48) : 16;
-      lastTs = ts;
-      const ease = 1 - Math.exp(-dt * 0.0115);
-      currentY += (targetY - currentY) * ease;
+      const max = getMaxScroll();
+      targetY = Math.max(0, Math.min(max, targetY));
 
-      if (Math.abs(targetY - currentY) < 0.6) {
+      const dt = lastTs ? Math.min(ts - lastTs, 32) : 16;
+      lastTs = ts;
+      const ease = 1 - Math.exp(-dt * 0.015);
+      currentY += (targetY - currentY) * ease;
+      currentY = Math.max(0, Math.min(max, currentY));
+
+      if (Math.abs(targetY - currentY) < 0.8) {
         setScrollTop(targetY);
+        currentY = targetY;
         rafId = null;
         lastTs = 0;
         return;
@@ -412,6 +417,7 @@
       const max = getMaxScroll();
       if (rafId === null) currentY = window.scrollY;
       targetY = Math.max(0, Math.min(max, y));
+      if (Math.abs(targetY - currentY) < 0.8) return;
       if (rafId === null) {
         lastTs = 0;
         rafId = requestAnimationFrame(step);
@@ -429,12 +435,19 @@
       if (Math.abs(deltaY) < 40) return; // keep fine trackpad scrolling native
       if (canScrollChild(e.target, deltaY)) return;
 
+      const max = getMaxScroll();
+      // Let boundary wheels pass naturally if already at top/bottom with no active inertia
+      if (rafId === null && ((deltaY < 0 && window.scrollY <= 0) || (deltaY > 0 && window.scrollY >= max))) return;
+
       e.preventDefault();
       if (rafId === null) {
         currentY = window.scrollY;
         targetY = window.scrollY;
       }
-      smoothScrollTo(targetY + deltaY * 1.05);
+      // Cap runaway momentum during frantic scrolling so it stays silky and controlled
+      const nextTarget = targetY + deltaY;
+      const capped = Math.max(currentY - 680, Math.min(currentY + 680, nextTarget));
+      smoothScrollTo(capped);
     }, { passive: false });
 
     // Cancel inertia immediately if the user drags the scrollbar, clicks, or uses navigation keys

@@ -85,7 +85,6 @@ body {
     radial-gradient(circle 520px at 95% 28%, rgba(245, 166, 35, 0.09), transparent 62%),
     radial-gradient(circle 480px at 4% 68%, rgba(207, 17, 24, 0.05), transparent 60%),
     var(--bg);
-  background-attachment: fixed;
   overflow-x: clip;
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
@@ -261,10 +260,6 @@ h2::after {
 }
 
 /* Scroll reveal helper (animated cleanly via Web Animations API in app.js) */
-[data-reveal] {
-  will-change: transform, opacity;
-}
-
 [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
@@ -298,7 +293,6 @@ h2::after {
   transform: scaleX(var(--scroll-p, 0));
   pointer-events: none;
   opacity: 0.92;
-  transition: transform 0.08s linear;
 }
 
 .site-header.scrolled {
