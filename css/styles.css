@@ -535,11 +535,10 @@ section {
 }
 
 .hero-dot {
-  color: #111;
+  color: #ffe8b5;
   font-size: 0.72em;
   line-height: 1;
-  text-shadow: none;
-  opacity: 1;
+  opacity: 0.92;
 }
 
 .hero p {
