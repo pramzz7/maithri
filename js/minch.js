@@ -142,12 +142,12 @@
     candle: {
       kelvin: "2700K",
       title: "Candlelight Gold (2700K)",
-      desc: "Velvety amber intimacy — ideal for bedrooms, luxury dining, pooja alcoves & evening lounges.",
+      desc: "Velvety amber intimacy — ideal for bedrooms, dining rooms, pooja alcoves & evening lounges.",
     },
     gallery: {
       kelvin: "3000K",
       title: "Gallery Warm (3000K)",
-      desc: "Balanced luxury warmth — brings out natural marble, wood & brass tones in living rooms and foyers.",
+      desc: "Balanced inviting warmth — brings out natural marble, wood & brass tones in living rooms and foyers.",
     },
     architect: {
       kelvin: "4000K",
