@@ -928,20 +928,8 @@
   });
 
   // --------------------------------------------------------------------------
-  // Popular Search Chips & Contact Form Quick Templates
+  // Contact Form Quick Templates
   // --------------------------------------------------------------------------
-  document.querySelectorAll("[data-quick-search]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const q = chip.getAttribute("data-quick-search") || "";
-      if (productSearch) {
-        productSearch.value = q;
-        setActiveFilterPill("all");
-        applyProductFilter();
-        highlightMatches(q);
-      }
-    });
-  });
-
   document.querySelectorAll("[data-template]").forEach((chip) => {
     chip.addEventListener("click", () => {
       const text = chip.getAttribute("data-template") || "";
@@ -1014,7 +1002,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Interactive Quick Electrical Helper (Light tone, Fan size, Pump type)
+  // Interactive Quick Electrical Helper (Light tone & wattage, Fan size, BLDC savings, Decorative lights)
   // --------------------------------------------------------------------------
   const helperTabs = Array.from(document.querySelectorAll("[data-helper-tab]"));
   const helperPanels = Array.from(document.querySelectorAll("[data-helper-panel]"));
@@ -1035,37 +1023,85 @@
     });
   });
 
-  // Live Kelvin Bulb Tone Demo
+  // Live Kelvin Bulb Tone + LED Wattage Brightness Demo
   const TONE_DATA = {
     warm: {
-      title: "Warm White (3000K)",
-      desc: "Cozy golden glow — best for bedrooms, dining rooms, pooja areas & decorative lights.",
-      wa: "Hello, please suggest Warm White (3000K) LED lights.",
+      label: "Warm White (3000K)",
+      short: "3000K",
+      feel: "Cozy golden glow",
     },
     neutral: {
-      title: "Neutral White (4000K)",
-      desc: "Balanced daylight warmth — ideal for living rooms, kitchens, offices & showrooms.",
-      wa: "Hello, please suggest Neutral White (4000K) LED lights.",
+      label: "Neutral White (4000K)",
+      short: "4000K",
+      feel: "Balanced natural light",
     },
     cool: {
-      title: "Cool Daylight (6500K)",
-      desc: "Crisp bright white — great for study rooms, workshops, shops & outdoor flood lights.",
-      wa: "Hello, please suggest Cool Daylight (6500K) LED lights.",
+      label: "Cool Daylight (6500K)",
+      short: "6500K",
+      feel: "Crisp bright white",
+    },
+  };
+
+  const WATT_DATA = {
+    night: {
+      watt: "3–5W",
+      lumens: "~250–450 lumens",
+      rooms: "night lamps, corridors, shelves & mood lighting.",
+      roomLabel: "night / mood lighting",
+    },
+    bedroom: {
+      watt: "9–12W",
+      lumens: "~900–1200 lumens",
+      rooms: "bedrooms, bathrooms & pooja rooms.",
+      roomLabel: "a bedroom/bathroom",
+    },
+    living: {
+      watt: "18–20W",
+      lumens: "~1800–2200 lumens",
+      rooms: "living rooms, kitchens, dining areas & shops.",
+      roomLabel: "a living room/kitchen",
+    },
+    outdoor: {
+      watt: "30W+",
+      lumens: "3000+ lumens",
+      rooms: "outdoor gates, compounds, parking & flood lighting.",
+      roomLabel: "outdoor / compound lighting",
     },
   };
 
   const bulbDemo = document.getElementById("bulbDemo");
   const bulbResult = document.getElementById("bulbResult");
+  const bulbStageTag = document.getElementById("bulbStageTag");
+  const bulbWaLink = document.getElementById("bulbWaLink");
+  let activeTone = "warm";
+  let activeWatt = "bedroom";
+
+  function updateBulbHelper() {
+    if (!bulbDemo || !bulbResult) return;
+    const t = TONE_DATA[activeTone] || TONE_DATA.warm;
+    const w = WATT_DATA[activeWatt] || WATT_DATA.bedroom;
+    bulbDemo.setAttribute("data-tone", activeTone);
+    bulbDemo.setAttribute("data-brightness", activeWatt);
+    if (bulbStageTag) bulbStageTag.textContent = `${t.short} · ${w.watt}`;
+    bulbResult.querySelector("strong").textContent = `${t.label} · ${w.watt} LED`;
+    bulbResult.querySelector("span").textContent = `${t.feel} · ${w.lumens} — great for ${w.rooms}`;
+    const msg = `Hello, please suggest ${t.label} ${w.watt} LED lights for ${w.roomLabel}.`;
+    if (bulbWaLink) bulbWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+
   document.querySelectorAll("[data-tone-btn]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const tone = btn.getAttribute("data-tone-btn") || "warm";
-      const data = TONE_DATA[tone];
-      if (!data || !bulbDemo || !bulbResult) return;
-      bulbDemo.setAttribute("data-tone", tone);
+      activeTone = btn.getAttribute("data-tone-btn") || "warm";
       document.querySelectorAll("[data-tone-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      bulbResult.querySelector("strong").textContent = data.title;
-      bulbResult.querySelector("span").textContent = data.desc;
-      document.getElementById("bulbWaLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+      updateBulbHelper();
+    });
+  });
+
+  document.querySelectorAll("[data-watt-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeWatt = btn.getAttribute("data-watt-btn") || "bedroom";
+      document.querySelectorAll("[data-watt-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      updateBulbHelper();
     });
   });
 
@@ -1106,40 +1142,86 @@
     });
   });
 
-  // Pump Selector
-  const PUMP_DATA = {
-    overhead: {
-      title: "Recommended: Domestic water pump",
-      desc: "Self-priming monoblock or centrifugal pumps for smooth everyday tank filling.",
-      wa: "Hello, please suggest a domestic water pump for my home tank.",
+  // BLDC vs Regular Fan Savings Calculator (75W regular vs 28W BLDC, avg 8 hrs/day & ₹8/unit)
+  const bldcFansInput = document.getElementById("bldcFans");
+  const bldcFansOut = document.getElementById("bldcFansOut");
+  const bldcYearSave = document.getElementById("bldcYearSave");
+  const bldcMonthSave = document.getElementById("bldcMonthSave");
+  const bldcUnitsSave = document.getElementById("bldcUnitsSave");
+  const bldcWaLink = document.getElementById("bldcWaLink");
+  const BLDC_AVG_HOURS = 8;
+  const BLDC_AVG_RATE = 8;
+
+  function formatINR(amount) {
+    return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+  }
+
+  function updateBldcSavings() {
+    if (!bldcFansInput) return;
+    const fans = Number(bldcFansInput.value) || 1;
+    const savedKwPerFan = (75 - 28) / 1000; // 0.047 kW
+    const unitsPerMonth = fans * BLDC_AVG_HOURS * 30 * savedKwPerFan;
+    const unitsPerYear = fans * BLDC_AVG_HOURS * 365 * savedKwPerFan;
+    const monthRupees = unitsPerMonth * BLDC_AVG_RATE;
+    const yearRupees = unitsPerYear * BLDC_AVG_RATE;
+
+    if (bldcFansOut) bldcFansOut.textContent = `${fans} ${fans === 1 ? "fan" : "fans"}`;
+    if (bldcYearSave) bldcYearSave.textContent = `Save ~${formatINR(yearRupees)} / year`;
+    if (bldcMonthSave) bldcMonthSave.textContent = `~${formatINR(monthRupees)}`;
+    if (bldcUnitsSave) bldcUnitsSave.textContent = `~${Math.round(unitsPerYear).toLocaleString("en-IN")}`;
+
+    if (bldcWaLink) {
+      const fanWord = fans === 1 ? "fan" : "fans";
+      const msg = `Hello, I am looking for energy-saving BLDC ceiling fans for ${fans} ${fanWord}.`;
+      bldcWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  bldcFansInput?.addEventListener("input", updateBldcSavings);
+  updateBldcSavings();
+  updateBulbHelper();
+
+  // Decorative Light Picker
+  const DECOR_DATA = {
+    dining: {
+      title: "Recommended: Hanging lights",
+      desc: 'Hang pendants in Warm White (3000K) about 28–34" above the table for a cozy, inviting dining mood.',
+      wa: "Hello, please suggest hanging lights for a dining table.",
+      svg: '<svg viewBox="0 0 64 64"><path d="M32 4v18M20 34c0-7 5-12 12-12s12 5 12 12zM18 34h28M27 38a5 5 0 0 0 10 0M20 48l-2 4M32 49v5M44 48l2 4"/></svg>',
     },
-    borewell: {
-      title: "Recommended: Submersible pump",
-      desc: "Quiet, submerged pumping engineered for deep borewells and open wells.",
-      wa: "Hello, please suggest a submersible pump for my well/borewell.",
+    foyer: {
+      title: "Recommended: Chandeliers",
+      desc: "Multi-tier chandeliers create a welcoming focal point in living rooms, tall staircases & grand halls.",
+      wa: "Hello, please suggest chandeliers for a living room or staircase.",
+      svg: '<svg viewBox="0 0 64 64"><path d="M32 4v16M14 24c0 16 36 16 36 0M32 20v16M14 24v-6M50 24v-6M22 34v8M42 34v8M32 36v10"/><circle cx="22" cy="47" r="3"/><circle cx="42" cy="47" r="3"/><circle cx="32" cy="52" r="4"/></svg>',
     },
-    pressure: {
-      title: "Recommended: Pressure booster pump",
-      desc: "Steady, strong water flow for showers, top-floor bathrooms & solar heaters.",
-      wa: "Hello, please suggest a pressure booster pump for my home.",
+    wall: {
+      title: "Recommended: Wall lights",
+      desc: "Pair matching warm sconces beside beds, mirrors, pooja rooms, or corridors for soft layered lighting.",
+      wa: "Hello, please suggest decorative wall lights for a bedroom or hall.",
+      svg: '<svg viewBox="0 0 64 64"><rect x="10" y="16" width="10" height="32" rx="3"/><path d="M20 32h10M30 22h18l6 18H24zM35 46l-2 5M43 46l2 5"/></svg>',
     },
-    farm: {
-      title: "Recommended: Slurry / Agricultural pump",
-      desc: "Rugged pumps built for farms, irrigation, plantations & heavy-duty industrial use.",
-      wa: "Hello, please suggest a farm/agricultural or slurry pump.",
+    ceiling: {
+      title: "Recommended: Strip lights",
+      desc: "Tuck flexible LED strip lights into false-ceiling coves, shelves, or behind TV units for a clean ambient glow.",
+      wa: "Hello, please suggest LED strip lights for a false ceiling or TV unit.",
+      svg: '<svg viewBox="0 0 64 64"><path d="M8 22h48v10H8zM16 27h2M26 27h2M36 27h2M46 27h2M14 40l-4 8M26 40l-2 9M38 40l2 9M50 40l4 8"/></svg>',
     },
   };
 
-  const pumpResult = document.getElementById("pumpResult");
-  document.querySelectorAll("[data-pump-use]").forEach((btn) => {
+  const decorResult = document.getElementById("decorResult");
+  const decorIcon = document.getElementById("decorIcon");
+  const decorWaLink = document.getElementById("decorWaLink");
+  document.querySelectorAll("[data-decor-spot]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-pump-use") || "overhead";
-      const data = PUMP_DATA[key];
-      if (!data || !pumpResult) return;
-      document.querySelectorAll("[data-pump-use]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      pumpResult.querySelector("strong").textContent = data.title;
-      pumpResult.querySelector("span").textContent = data.desc;
-      document.getElementById("pumpWaLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+      const key = btn.getAttribute("data-decor-spot") || "dining";
+      const data = DECOR_DATA[key];
+      if (!data || !decorResult) return;
+      document.querySelectorAll("[data-decor-spot]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (decorIcon) decorIcon.innerHTML = data.svg;
+      decorResult.querySelector("strong").textContent = data.title;
+      decorResult.querySelector("span:not(.decor-icon)").textContent = data.desc;
+      if (decorWaLink) decorWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
     });
   });
 
@@ -1164,4 +1246,261 @@
       copyText(`${shareData.text}\n${shareData.url}`, "Shop details");
     });
   });
+
+  // --------------------------------------------------------------------------
+  // Homepage Shop Tour Video (always silent autoplay loop, pauses off #home)
+  // --------------------------------------------------------------------------
+  const shopVideo = document.getElementById("shopVideo");
+  if (shopVideo) {
+    shopVideo.muted = true;
+    shopVideo.defaultMuted = true;
+    shopVideo.loop = true;
+    shopVideo.playsInline = true;
+
+    const tryPlayShopVideo = () => {
+      const homeActive = document.getElementById("home")?.classList.contains("is-active");
+      if (!homeActive) {
+        shopVideo.pause();
+        return;
+      }
+      shopVideo.muted = true;
+      const p = shopVideo.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    shopVideo.addEventListener("canplay", tryPlayShopVideo, { once: true });
+    window.addEventListener("hashchange", tryPlayShopVideo);
+    window.addEventListener("pageshow", tryPlayShopVideo);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tryPlayShopVideo();
+    });
+    // Fallback if a browser blocks autoplay until the first tap/click
+    document.addEventListener("pointerdown", () => {
+      if (shopVideo.paused) tryPlayShopVideo();
+    }, { once: true, passive: true });
+
+    tryPlayShopVideo();
+  }
+
+  // --------------------------------------------------------------------------
+  // Auto-Rotating Google Reviews Spotlight (cycles one by one, pauses on hover/tap)
+  // --------------------------------------------------------------------------
+  const GOOGLE_REVIEWS = [
+    {
+      name: "DR. ANILA DIPAK SHETTY",
+      meta: "2 months ago",
+      quote: "Excellent experience with Maitri Electric Co., Puttur. Good range of electrical and solar products, transparent billing and professional service. The invoice was detailed with proper product, discount and GST breakup. Reliable and trustworthy. Highly recommended.",
+    },
+    {
+      name: "Chandini Kinila Ram",
+      meta: "4 months ago",
+      quote: "Excellent service, courteous staff and in depth information given to all our queries. One stop shop for all requirement.",
+    },
+    {
+      name: "sharathkumar bengre",
+      meta: "3 months ago",
+      quote: "Nice ambience and people are well behaved . One word to say it's best shop for electrical good purchase",
+    },
+    {
+      name: "AKASH Dsouza A",
+      meta: "Local Guide · 2 months ago",
+      quote: "They explain everything very well and show us whatever we need.",
+    },
+    {
+      name: "SUNDAR K",
+      meta: "2 months ago",
+      quote: "Maithri electronics stafs given a good nice service...worth it for electric and electronic items...",
+    },
+    {
+      name: "Ajay Shetty",
+      meta: "4 months ago",
+      quote: "Quality products, and friendly staff",
+    },
+    {
+      name: "krishna kumara y",
+      meta: "a year ago",
+      quote: "Customer service is ultimate . Cheap and best quality materials available . Most recommended",
+    },
+    {
+      name: "Karthikeya Mullunja Ramakrishna",
+      meta: "Local Guide · 8 months ago",
+      quote: "Good collection on atomberg ceiling fans. Competitive price matching. Good after sale service",
+    },
+    {
+      name: "Geetha Kongot",
+      meta: "a year ago",
+      quote: "Recently brought high speed wall fan from here...perfect match for our requirements, they advised the best model for our hall size...it was nice experience there...",
+    },
+    {
+      name: "Shravan Saliyan",
+      meta: "a year ago",
+      quote: "Good service and best quality product",
+    },
+    {
+      name: "Amogha M",
+      meta: "Local Guide · 2 years ago",
+      quote: "The best electronics shop in Puttur. Shop has a lot of collections in everything from switches, BLDC fans, lights, holders to fancy show lights and everything in between! Items from alll the major brands are available at very competitive…",
+    },
+    {
+      name: "Issac Luker",
+      meta: "a year ago",
+      quote: "Very good service and good product range of all good brands",
+    },
+  ];
+
+  const reviewCard = document.getElementById("reviewSpotlight");
+  const reviewBody = document.getElementById("reviewBody");
+  const reviewQuote = document.getElementById("reviewQuote");
+  const reviewAvatar = document.getElementById("reviewAvatar");
+  const reviewName = document.getElementById("reviewName");
+  const reviewTime = document.getElementById("reviewTime");
+  const reviewProgressBar = document.getElementById("reviewProgressBar");
+  const reviewPrev = document.getElementById("reviewPrev");
+  const reviewNext = document.getElementById("reviewNext");
+
+  if (reviewCard && reviewBody && reviewQuote && GOOGLE_REVIEWS.length > 0) {
+    const REVIEW_MS = 8500;
+
+    let reviewIdx = 0;
+    let activeAnim = null;
+    let isHovered = false;
+    let isSliding = false;
+    let touchStartX = null;
+    let elapsedMs = 0;
+    let lastFrameTime = null;
+
+    const getInitial = (name) => {
+      const cleaned = name.replace(/^(DR\.?|MR\.?|MRS\.?|MS\.?)\s+/i, "").trim();
+      return (cleaned[0] || name[0] || "G").toUpperCase();
+    };
+
+    function setProgress(ratio) {
+      if (!reviewProgressBar) return;
+      const clamped = Math.max(0, Math.min(1, ratio));
+      reviewProgressBar.style.transform = `scaleX(${clamped})`;
+    }
+
+    function canTick() {
+      const homeActive = document.getElementById("home")?.classList.contains("is-active");
+      return !isHovered && !isSliding && !document.hidden && Boolean(homeActive);
+    }
+
+    function renderReview(idx) {
+      const r = GOOGLE_REVIEWS[idx];
+      reviewQuote.textContent = `“${r.quote}”`;
+      if (reviewAvatar) reviewAvatar.textContent = getInitial(r.name);
+      if (reviewName) reviewName.textContent = r.name;
+      if (reviewTime) reviewTime.textContent = r.meta;
+    }
+
+    function goToReview(targetIdx, { dir = 1, animate = true } = {}) {
+      const next = (targetIdx + GOOGLE_REVIEWS.length) % GOOGLE_REVIEWS.length;
+      reviewIdx = next;
+      elapsedMs = 0;
+      lastFrameTime = null;
+      setProgress(0);
+
+      if (activeAnim) {
+        activeAnim.cancel();
+        activeAnim = null;
+      }
+
+      if (!animate || typeof reviewBody.animate !== "function") {
+        isSliding = false;
+        reviewBody.style.transform = "";
+        reviewBody.style.opacity = "";
+        renderReview(reviewIdx);
+        return;
+      }
+
+      isSliding = true;
+      const exitX = dir >= 0 ? -56 : 56;
+      const enterX = dir >= 0 ? 56 : -56;
+
+      // Next (dir = 1): slide out left, enter smoothly from right. Prev (dir = -1): vice versa.
+      const exitAnim = reviewBody.animate(
+        [
+          { transform: "translateX(0px)", opacity: 1 },
+          { transform: `translateX(${exitX}px)`, opacity: 0 },
+        ],
+        { duration: 280, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
+      );
+      activeAnim = exitAnim;
+
+      exitAnim.onfinish = () => {
+        if (activeAnim !== exitAnim) return;
+        renderReview(reviewIdx);
+        const enterAnim = reviewBody.animate(
+          [
+            { transform: `translateX(${enterX}px)`, opacity: 0 },
+            { transform: "translateX(0px)", opacity: 1 },
+          ],
+          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        );
+        activeAnim = enterAnim;
+        enterAnim.onfinish = () => {
+          if (activeAnim !== enterAnim) return;
+          enterAnim.cancel();
+          activeAnim = null;
+          reviewBody.style.transform = "";
+          reviewBody.style.opacity = "";
+          isSliding = false;
+          lastFrameTime = null;
+        };
+      };
+    }
+
+    function tick(now) {
+      if (canTick()) {
+        if (lastFrameTime !== null) {
+          elapsedMs += Math.min(now - lastFrameTime, 100);
+          setProgress(elapsedMs / REVIEW_MS);
+          if (elapsedMs >= REVIEW_MS) {
+            goToReview(reviewIdx + 1, { dir: 1 });
+          }
+        }
+        lastFrameTime = now;
+      } else {
+        lastFrameTime = null;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    reviewPrev?.addEventListener("click", () => goToReview(reviewIdx - 1, { dir: -1 }));
+    reviewNext?.addEventListener("click", () => goToReview(reviewIdx + 1, { dir: 1 }));
+
+    reviewCard.addEventListener("mouseenter", () => {
+      isHovered = true;
+      lastFrameTime = null;
+    });
+    reviewCard.addEventListener("mouseleave", () => {
+      isHovered = false;
+      lastFrameTime = null;
+    });
+    reviewCard.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    reviewCard.addEventListener("touchend", (e) => {
+      if (touchStartX === null) return;
+      const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) {
+        const dir = dx < 0 ? 1 : -1;
+        goToReview(reviewIdx + dir, { dir });
+      }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      lastFrameTime = null;
+    });
+    window.addEventListener("hashchange", () => {
+      elapsedMs = 0;
+      lastFrameTime = null;
+      setProgress(0);
+    });
+
+    renderReview(0);
+    setProgress(0);
+    requestAnimationFrame(tick);
+  }
 })();

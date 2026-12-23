@@ -112,6 +112,52 @@
           </div>
         </div>
 
+        <div class="review-spotlight" id="reviewSpotlight" role="region" aria-roledescription="carousel" aria-label="Customer Google reviews" data-reveal>
+          <div class="review-progress" aria-hidden="true">
+            <span class="review-progress-bar" id="reviewProgressBar"></span>
+          </div>
+          <div class="review-top">
+            <div class="review-stars-wrap">
+              <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="review-source">Google review</span>
+            </div>
+            <div class="review-nav-pair">
+              <button type="button" class="review-nav-btn" id="reviewPrev" aria-label="Previous review">‹</button>
+              <button type="button" class="review-nav-btn" id="reviewNext" aria-label="Next review">›</button>
+            </div>
+          </div>
+
+          <blockquote class="review-body" id="reviewBody" aria-live="off">
+            <p class="review-quote" id="reviewQuote">“Excellent experience with Maitri Electric Co., Puttur. Good range of electrical and solar products, transparent billing and professional service. The invoice was detailed with proper product, discount and GST breakup. Reliable and trustworthy. Highly recommended.”</p>
+            <div class="review-author">
+              <span class="review-avatar" id="reviewAvatar" aria-hidden="true">A</span>
+              <div class="review-author-meta">
+                <strong id="reviewName">DR. ANILA DIPAK SHETTY</strong>
+                <span id="reviewTime">2 months ago</span>
+              </div>
+            </div>
+          </blockquote>
+        </div>
+
+        <h2 data-reveal>Our shop</h2>
+        <figure class="shop-figure" data-reveal>
+          <video
+            class="shop-video"
+            id="shopVideo"
+            poster="assets/img/shop-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            controlslist="nodownload"
+            preload="auto"
+            aria-label="Tour inside Maithri Electric Co., showcasing fans, air conditioners, switchgear, lighting and appliances"
+          >
+            <source src="assets/video/shop-tour.mp4" type="video/mp4">
+          </video>
+        </figure>
+
         <h2 data-reveal>Authorised dealers of:</h2>
           <ul class="brands" id="homeBrands" data-reveal>
             <li><a href="https://havells.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/havells.jpg" alt="Havells"></a></li>
@@ -236,16 +282,6 @@
             <button type="button" class="btn ghost sm" data-open-drawer>
               Enquiry list <span class="badge-count" data-list-count>0</span>
             </button>
-          </div>
-
-          <div class="quick-chips" aria-label="Popular searches">
-            <span class="quick-label">Popular:</span>
-            <button type="button" class="chip" data-quick-search="Ceiling fans">Ceiling fans</button>
-            <button type="button" class="chip" data-quick-search="Submersible">Submersible</button>
-            <button type="button" class="chip" data-quick-search="LED">LED</button>
-            <button type="button" class="chip" data-quick-search="Modular">Switches</button>
-            <button type="button" class="chip" data-quick-search="Geyser">Geysers</button>
-            <button type="button" class="chip" data-quick-search="Mixer">Mixers</button>
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter by category">
@@ -736,32 +772,46 @@
           <div class="helper-head">
             <span class="shop-eyebrow">Interactive Guide</span>
             <h2>Not sure what to pick?</h2>
-            <p class="section-sub">Test lighting colour temperatures, estimate fan size, or find the right pump in seconds.</p>
+            <p class="section-sub">Preview light tone &amp; brightness, pick fan size, check BLDC savings, or choose decorative lights in seconds.</p>
           </div>
 
           <div class="helper-tabs" role="tablist" aria-label="Helper tools">
-            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="bulb">Light tone</button>
+            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="bulb">Light tone &amp; wattage</button>
             <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="fan">Fan size</button>
-            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="pump">Pump type</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="bldc">BLDC savings</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="decor">Decorative lights</button>
           </div>
 
           <div class="helper-panel is-active" data-helper-panel="bulb">
-            <div class="bulb-demo" id="bulbDemo" data-tone="warm">
+            <div class="bulb-demo" id="bulbDemo" data-tone="warm" data-brightness="bedroom">
               <div class="bulb-stage">
                 <div class="bulb-orb" aria-hidden="true">
                   <svg viewBox="0 0 64 64"><path d="M22 40C8 24 18 6 32 6s24 18 10 34zM24 46h16M24 52h16M28 58h8"/></svg>
                 </div>
+                <span class="bulb-stage-tag" id="bulbStageTag">3000K · 9–12W</span>
               </div>
               <div class="bulb-controls">
-                <div class="tone-btns">
-                  <button type="button" class="tone-btn is-active" data-tone-btn="warm">Warm · 3000K</button>
-                  <button type="button" class="tone-btn" data-tone-btn="neutral">Neutral · 4000K</button>
-                  <button type="button" class="tone-btn" data-tone-btn="cool">Cool · 6500K</button>
+                <div class="control-block">
+                  <span class="control-label">Colour tone</span>
+                  <div class="tone-btns">
+                    <button type="button" class="tone-btn is-active" data-tone-btn="warm">Warm · 3000K</button>
+                    <button type="button" class="tone-btn" data-tone-btn="neutral">Neutral · 4000K</button>
+                    <button type="button" class="tone-btn" data-tone-btn="cool">Cool · 6500K</button>
+                  </div>
+                </div>
+                <div class="control-block">
+                  <span class="control-label">Room / Brightness (LED wattage)</span>
+                  <div class="watt-btns" role="group" aria-label="LED wattage brightness">
+                    <button type="button" class="watt-btn" data-watt-btn="night"><strong>Night / Mood</strong><span>3–5W</span></button>
+                    <button type="button" class="watt-btn is-active" data-watt-btn="bedroom"><strong>Bedroom / Bath</strong><span>9–12W</span></button>
+                    <button type="button" class="watt-btn" data-watt-btn="living"><strong>Living / Kitchen</strong><span>18–20W</span></button>
+                    <button type="button" class="watt-btn" data-watt-btn="outdoor"><strong>Outdoor / Gate</strong><span>30W+</span></button>
+                  </div>
                 </div>
                 <div class="helper-result" id="bulbResult">
-                  <strong>Warm White (3000K)</strong>
-                  <span>Cozy golden glow — best for bedrooms, dining rooms, pooja areas &amp; decorative lights.</span>
-                  <a class="btn wa sm" id="bulbWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20Warm%20White%20(3000K)%20LED%20lights." target="_blank" rel="noopener">Ask about these lights</a>
+                  <strong>Warm White (3000K) · 9–12W LED</strong>
+                  <span>Cozy golden glow · ~900–1200 lumens — great for bedrooms, bathrooms &amp; pooja rooms.</span>
+                  <a class="btn wa sm" id="bulbWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20Warm%20White%20(3000K)%209%E2%80%9312W%20LED%20lights%20for%20a%20bedroom%2Fbathroom." target="_blank" rel="noopener">Ask about these lights</a>
                 </div>
               </div>
             </div>
@@ -783,18 +833,72 @@
             </div>
           </div>
 
-          <div class="helper-panel" data-helper-panel="pump" hidden>
-            <div class="helper-grid">
-              <div class="choice-group" role="group" aria-label="Pump need">
-                <button type="button" class="choice-card is-active" data-pump-use="overhead"><strong>Home tank</strong><span>Sump to roof tank</span></button>
-                <button type="button" class="choice-card" data-pump-use="borewell"><strong>Borewell / Open well</strong><span>Deep water lifting</span></button>
-                <button type="button" class="choice-card" data-pump-use="pressure"><strong>Shower pressure</strong><span>Low tap flow</span></button>
-                <button type="button" class="choice-card" data-pump-use="farm"><strong>Farm / Heavy duty</strong><span>Irrigation &amp; slurry</span></button>
+          <div class="helper-panel" data-helper-panel="bldc" hidden>
+            <div class="helper-grid bldc-grid">
+              <div class="bldc-controls">
+                <div class="slider-field">
+                  <div class="slider-top">
+                    <label for="bldcFans">Number of fans</label>
+                    <output id="bldcFansOut" for="bldcFans">3 fans</output>
+                  </div>
+                  <input type="range" id="bldcFans" min="1" max="10" step="1" value="3">
+                </div>
+
+                <div class="power-compare" aria-label="Power comparison between regular and BLDC fan">
+                  <div class="power-row">
+                    <span class="power-label">Regular fan</span>
+                    <div class="power-track"><div class="power-fill is-regular" style="width: 100%"></div></div>
+                    <strong class="power-val">75W</strong>
+                  </div>
+                  <div class="power-row">
+                    <span class="power-label">BLDC fan</span>
+                    <div class="power-track"><div class="power-fill is-bldc" style="width: 37%"></div></div>
+                    <strong class="power-val is-bldc">28W</strong>
+                  </div>
+                </div>
               </div>
-              <div class="helper-result" id="pumpResult">
-                <strong>Recommended: Domestic water pump</strong>
-                <span>Self-priming monoblock or centrifugal pumps for smooth everyday tank filling.</span>
-                <a class="btn wa sm" id="pumpWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20a%20domestic%20water%20pump%20for%20my%20home%20tank." target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+              <div class="helper-result bldc-result" id="bldcResult">
+                <span class="bldc-eyebrow">Estimated yearly savings</span>
+                <strong class="bldc-big" id="bldcYearSave">Save ~₹3,294 / year</strong>
+                <div class="bldc-stats">
+                  <div class="bldc-stat">
+                    <strong id="bldcMonthSave">~₹271</strong>
+                    <span>per month</span>
+                  </div>
+                  <div class="bldc-stat">
+                    <strong id="bldcUnitsSave">~412</strong>
+                    <span>units/yr saved</span>
+                  </div>
+                  <div class="bldc-stat">
+                    <strong>63%</strong>
+                    <span>less power</span>
+                  </div>
+                </div>
+                <a class="btn wa sm" id="bldcWaLink" href="https://wa.me/919449324436?text=Hello%2C%20I%20am%20looking%20for%20energy-saving%20BLDC%20ceiling%20fans%20for%203%20fans." target="_blank" rel="noopener">Ask about BLDC fans</a>
+              </div>
+            </div>
+            <p class="bldc-disclaimer">Note: Figures such as hours used per day (~8 hrs), electricity rate (~₹8/unit), and fan wattage (75W regular vs 28W BLDC) are taken as averages; actual savings may vary.</p>
+          </div>
+
+          <div class="helper-panel" data-helper-panel="decor" hidden>
+            <div class="helper-grid">
+              <div class="choice-group" role="group" aria-label="Where you want decorative lighting">
+                <button type="button" class="choice-card is-active" data-decor-spot="dining"><strong>Dining table</strong><span>Warm focal lighting</span></button>
+                <button type="button" class="choice-card" data-decor-spot="foyer"><strong>Living room / Staircase</strong><span>Entry &amp; tall ceilings</span></button>
+                <button type="button" class="choice-card" data-decor-spot="wall"><strong>Bedroom / Hall wall</strong><span>Accent &amp; soft glow</span></button>
+                <button type="button" class="choice-card" data-decor-spot="ceiling"><strong>TV / False ceiling</strong><span>Hidden cove glow</span></button>
+              </div>
+              <div class="helper-result decor-result" id="decorResult">
+                <span class="decor-icon" id="decorIcon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M32 4v18M20 34c0-7 5-12 12-12s12 5 12 12zM18 34h28M27 38a5 5 0 0 0 10 0M20 48l-2 4M32 49v5M44 48l2 4"/></svg>
+                </span>
+                <strong>Recommended: Hanging lights</strong>
+                <span>Hang pendants in Warm White (3000K) about 28–34" above the table for a cozy, inviting dining mood.</span>
+                <div class="decor-actions">
+                  <a class="btn wa sm" id="decorWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20hanging%20lights%20for%20a%20dining%20table." target="_blank" rel="noopener">Ask on WhatsApp</a>
+                  <a class="btn ghost sm" href="#products/decorative-lights">Browse all →</a>
+                </div>
               </div>
             </div>
           </div>
@@ -868,7 +972,7 @@
       <section>
         <h1>About us</h1>
         <div class="about-hero-card" data-reveal>
-          <p class="center-copy" style="margin:0">Maithri Electric Co. has been serving Puttur, Karnataka since 1997, selling electrical and lighting goods both wholesale and retail.</p>
+          <p class="center-copy" style="margin:0">Powering Puttur since 1997 — providing electrical, lighting and pumping solutions, wholesale and retail.</p>
         </div>
 
         <h2 data-reveal>Our journey</h2>
@@ -1039,7 +1143,9 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <strong>Maithri Electric Co.</strong>
+        <p class="footer-name-kn" lang="kn">ಮೈತ್ರಿ ಇಲೆಕ್ಟ್ರಿಕ್ ಕಂ.</p>
         <p class="footer-kn" lang="kn">ಬಾಳು ಬೆಳಗುವ ಬಾಂಧವ್ಯ...</p>
+        <p class="footer-tagline">Link to a Brighter Life...</p>
         <p class="footer-note">Complete electrical, lighting &amp; pumping solutions in Puttur since 1997.</p>
       </div>
       <div class="footer-links">
@@ -1054,6 +1160,7 @@
         <span class="footer-label">Visit Us</span>
         Susha Chambers, Molahalli Shivaraya Road,<br>
         Main Road, Puttur, Karnataka 574201<br>
+        <span class="footer-address-kn" lang="kn">ಸುಶಾ ಚೇಂಬರ್ಸ್, ಮೊಳಹಳ್ಳಿ ಶಿವರಾಯ ರಸ್ತೆ,<br>ಮೈನ್ ರೋಡ್, ಪುತ್ತೂರು, ಕರ್ನಾಟಕ 574201</span>
         Mon–Sat: 9:30 AM – 7:30 PM · Sun: closed<br>
         <a href="tel:+919449324436">94493 24436</a> · <a href="mailto:mecputtur@gmail.com">mecputtur@gmail.com</a>
       </div>
