@@ -1786,31 +1786,146 @@ details.sec>div.body {
    Contact Split Layout
    ========================================================================== */
 
+/* Contact Page — Flagship Showroom Layout */
+.contact-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: 34px 20px 28px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(circle 280px at 50% 0%, rgba(255, 214, 128, 0.28), transparent 68%),
+    linear-gradient(155deg, rgba(214, 22, 30, 0.78) 0%, rgba(154, 10, 16, 0.84) 55%, rgba(92, 5, 9, 0.92) 100%),
+    url("../assets/img/hero-pattern.svg") center / cover;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #ffe8b5;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 232, 181, 0.34);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.contact-hero h1 {
+  color: #fff;
+  margin: 0 auto 8px;
+  text-shadow: 0 3px 18px rgba(65, 0, 0, 0.28);
+}
+
+.contact-hero-sub {
+  margin: 0 auto 12px;
+  max-width: 560px;
+  font-size: clamp(0.92rem, 2vw, 1.02rem);
+  color: rgba(255, 246, 242, 0.92);
+}
+
+.contact-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.contact-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contact-quick-pill:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.contact-quick-pill.is-wa {
+  background: #fff;
+  color: var(--wa-dark);
+  border-color: #fff;
+  box-shadow: 0 10px 22px rgba(40, 0, 0, 0.2);
+}
+
+.contact-quick-pill.is-wa:hover {
+  background: #f2fff8;
+  color: var(--wa-dark);
+}
+
 .contact-layout {
   display: grid;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-card,
 .enquiry-form {
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #ffffff 0%, #fffaf4 100%);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 24px 22px;
+  padding: 26px 22px 24px;
   box-shadow: var(--shadow-md);
 }
 
-.panel-title {
-  margin: 0 0 12px;
-  color: var(--brand-dark);
-  font-size: 1.18rem;
+.contact-card::before,
+.enquiry-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
 }
 
-.panel-title.center {
-  text-align: center;
-  margin-top: 24px;
+.contact-card::before {
+  background: linear-gradient(90deg, var(--brand), var(--amber));
+}
+
+.enquiry-form::before {
+  background: linear-gradient(90deg, var(--wa), #10b981, var(--amber));
+}
+
+.panel-head {
   margin-bottom: 10px;
+}
+
+.panel-title {
+  margin: 0 0 4px;
+  color: var(--brand-dark);
+  font-size: 1.24rem;
+}
+
+.enquiry-form .panel-title {
+  color: var(--wa-dark);
+}
+
+.panel-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-subtle);
 }
 
 .contact-row {
@@ -1819,8 +1934,34 @@ details.sec>div.body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 0;
+  padding: 14px 12px;
+  margin: 0 -12px;
+  border-radius: 14px;
   border-bottom: 1px solid var(--border-soft);
+  transition: background 0.18s ease;
+}
+
+.contact-row:hover {
+  background: rgba(255, 245, 236, 0.72);
+}
+
+.contact-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 30% 25%, #fff5f5, #fde1e2 80%);
+  border: 1px solid rgba(207, 17, 24, 0.15);
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 2px;
+}
+
+.contact-ic svg {
+  width: 18px;
+  height: 18px;
 }
 
 .contact-row>div {
@@ -1833,13 +1974,176 @@ details.sec>div.body {
 }
 
 .contact-row-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-subtle);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   display: block;
   margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+a.contact-value:hover {
+  color: var(--brand);
+}
+
+.contact-addr-kn {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-subtle);
+}
+
+.contact-closed {
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.contact-social-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+  text-align: center;
+}
+
+.contact-divider-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+}
+
+.contact-social-block .social {
+  margin-top: 10px;
+}
+
+.enquiry-form {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 100%;
+}
+
+.form-row-2 {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .form-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.template-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+
+.template-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+
+.enquiry-form label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 12px 14px;
+  border: 1px solid #dfd0c8;
+  border-radius: 14px;
+  background: #fff;
+  width: 100%;
+  box-shadow: inset 0 1px 2px rgba(70, 22, 16, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+  outline: none;
+  border-color: var(--wa);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(11, 110, 79, 0.12);
+}
+
+.form-footnote {
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+  margin-top: -2px;
+}
+
+.contact-rate-banner {
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fffaf0 0%, #fff2df 100%);
+  border: 1px solid rgba(245, 166, 35, 0.34);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-rate-info p {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.contact-rate-banner .rate {
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .contact-hero {
+    padding: 44px 36px 34px;
+  }
+
+  .contact-card,
+  .enquiry-form {
+    padding: 30px 28px 28px;
+  }
+
+  .contact-rate-banner {
+    grid-template-columns: 1.15fr 0.85fr;
+    text-align: left;
+    padding: 24px 30px;
+  }
 }
 
 .copy-btn {
@@ -1865,48 +2169,6 @@ details.sec>div.body {
   background: var(--wa);
   border-color: var(--wa);
   color: #fff;
-}
-
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.enquiry-form {
-  display: grid;
-  gap: 14px;
-  width: 100%;
-}
-
-.enquiry-form label {
-  display: grid;
-  gap: 5px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
-}
-
-.enquiry-form input,
-.enquiry-form select,
-.enquiry-form textarea {
-  font: inherit;
-  padding: 12px 14px;
-  border: 1px solid #d4c4bc;
-  border-radius: 14px;
-  background: var(--surface-warm);
-  width: 100%;
-  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
-}
-
-.enquiry-form input:focus,
-.enquiry-form select:focus,
-.enquiry-form textarea:focus {
-  outline: none;
-  border-color: var(--brand);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(207, 17, 24, 0.12);
 }
 
 .form-error {

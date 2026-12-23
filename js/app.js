@@ -159,7 +159,7 @@
       return;
     }
 
-    if (container.matches(".pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid")) {
+    if (container.matches(".pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid, .contact-layout")) {
       const items = Array.from(container.children);
       items.forEach((item, i) => {
         animateEntry(item, { y: 22, scale: 0.97, duration: 520, delay: Math.min(i * 60, 480) });
@@ -198,7 +198,7 @@
       if (el.dataset.animated === "1") return;
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 1.04 || !revealObserver) {
-        if (el.matches(".brands, .pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid")) {
+        if (el.matches(".brands, .pillars-grid, .grid, .timeline, .serve-grid, .achievements-grid, .contact-layout")) {
           animateSectionChildren(el);
         } else {
           el.dataset.animated = "1";
