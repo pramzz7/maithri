@@ -342,8 +342,109 @@
 
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (typeof window.__maithriScrollTo === "function") {
+        window.__maithriScrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     });
+  }
+
+  // Smooth Inertia Scrolling for Desktop Mouse Wheels (leaves mobile/touchpad native)
+  if (window.matchMedia("(pointer: fine)").matches) {
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let rafId = null;
+    let lastTs = 0;
+
+    const getMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    function canScrollChild(el, deltaY) {
+      let node = el;
+      while (node && node !== document.body && node !== document.documentElement) {
+        if (node.tagName === "TEXTAREA" || node.tagName === "SELECT") return true;
+        const style = getComputedStyle(node);
+        const oy = style.overflowY;
+        if ((oy === "auto" || oy === "scroll") && node.scrollHeight > node.clientHeight + 1) {
+          if (deltaY < 0 && node.scrollTop > 0) return true;
+          if (deltaY > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1) return true;
+        }
+        node = node.parentElement;
+      }
+      return false;
+    }
+
+    function stopSmooth() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+      lastTs = 0;
+    }
+
+    function setScrollTop(y) {
+      try {
+        window.scrollTo({ top: y, left: 0, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, y);
+      }
+    }
+
+    function step(ts) {
+      const dt = lastTs ? Math.min(ts - lastTs, 48) : 16;
+      lastTs = ts;
+      const ease = 1 - Math.exp(-dt * 0.0115);
+      currentY += (targetY - currentY) * ease;
+
+      if (Math.abs(targetY - currentY) < 0.6) {
+        setScrollTop(targetY);
+        rafId = null;
+        lastTs = 0;
+        return;
+      }
+      setScrollTop(currentY);
+      rafId = requestAnimationFrame(step);
+    }
+
+    function smoothScrollTo(y) {
+      const max = getMaxScroll();
+      if (rafId === null) currentY = window.scrollY;
+      targetY = Math.max(0, Math.min(max, y));
+      if (rafId === null) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(step);
+      }
+    }
+
+    window.__maithriScrollTo = smoothScrollTo;
+
+    window.addEventListener("wheel", (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (document.body.classList.contains("drawer-open") || document.getElementById("lightbox")?.classList.contains("is-open")) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      const deltaY = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight * 0.85 : e.deltaY;
+      if (Math.abs(deltaY) < 40) return; // keep fine trackpad scrolling native
+      if (canScrollChild(e.target, deltaY)) return;
+
+      e.preventDefault();
+      if (rafId === null) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+      smoothScrollTo(targetY + deltaY * 1.05);
+    }, { passive: false });
+
+    // Cancel inertia immediately if the user drags the scrollbar, clicks, or uses navigation keys
+    window.addEventListener("pointerdown", stopSmooth, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+        stopSmooth();
+      }
+    }, { passive: true });
+    window.addEventListener("hashchange", stopSmooth, { passive: true });
   }
 
   // --------------------------------------------------------------------------
