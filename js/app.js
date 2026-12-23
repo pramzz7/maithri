@@ -84,6 +84,83 @@
     } else if (scroll) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    // Trigger reveals & glide active nav indicator
+    revealVisibleInActivePage();
+    if (typeof updateNavIndicator === "function") {
+      requestAnimationFrame(updateNavIndicator);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Subtle Scroll Reveal + Desktop Hero Spotlight
+  // --------------------------------------------------------------------------
+  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  let revealObserver = null;
+
+  if ("IntersectionObserver" in window) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-revealed"));
+  }
+
+  function revealVisibleInActivePage() {
+    const activePage = document.querySelector(".page.is-active");
+    if (!activePage) return;
+    activePage.querySelectorAll("[data-reveal]").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.05 || !revealObserver) {
+        el.classList.add("is-revealed");
+        revealObserver?.unobserve(el);
+      }
+    });
+  }
+
+  // Initial reveal on first paint
+  requestAnimationFrame(revealVisibleInActivePage);
+
+  // Interactive light bloom on hero (mouse hover on desktop + tap/drag on phones)
+  const heroEl = document.querySelector(".hero");
+  if (heroEl) {
+    const moveHeroGlow = (e) => {
+      const r = heroEl.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      heroEl.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      heroEl.style.setProperty("--my", `${y.toFixed(1)}%`);
+    };
+    heroEl.addEventListener("pointermove", moveHeroGlow, { passive: true });
+    heroEl.addEventListener("pointerdown", moveHeroGlow, { passive: true });
+  }
+
+  // Luminous tap ripple across interactive elements (great tactile feel on phones)
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rippleTargets = ".btn, .pill, .site-nav a, a.card, .app-card, .serve-card, .brands li, summary, .copy-btn";
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest(rippleTargets);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "tap-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    }, { passive: true });
   }
 
   window.addEventListener("hashchange", () => {
@@ -116,7 +193,12 @@
 
   function onScroll() {
     const y = window.scrollY;
-    if (header) header.classList.toggle("scrolled", y > 16);
+    if (header) {
+      header.classList.toggle("scrolled", y > 16);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, y / maxScroll));
+      header.style.setProperty("--scroll-p", progress.toFixed(4));
+    }
     if (scrollTopBtn) scrollTopBtn.classList.toggle("is-visible", y > 360);
   }
 
@@ -216,6 +298,7 @@
     // Reset filters so the target category is guaranteed visible
     if (productSearch && productSearch.value) {
       productSearch.value = "";
+      highlightMatches("");
     }
     setActiveFilterPill("all");
     applyProductFilter();
@@ -401,11 +484,16 @@
     return `Hello Maithri Electric Co.,\nPlease share price and availability for:\n${lines.join("\n")}`;
   }
 
-  function syncQuoteUI() {
+  function syncQuoteUI({ animate = false } = {}) {
     const totalItems = quoteList.reduce((sum, item) => sum + item.qty, 0);
 
     document.querySelectorAll("[data-list-count]").forEach((el) => {
       el.textContent = String(totalItems);
+      if (animate) {
+        el.classList.remove("badge-bump");
+        void el.offsetWidth;
+        el.classList.add("badge-bump");
+      }
     });
 
     // Update product card toggle buttons
@@ -495,7 +583,7 @@
       showToast(`Added ${name} to enquiry list`);
     }
     saveQuoteList();
-    syncQuoteUI();
+    syncQuoteUI({ animate: true });
   }
 
   function updateQty(name, delta) {
@@ -503,13 +591,13 @@
       .map((i) => (i.name === name ? { ...i, qty: i.qty + delta } : i))
       .filter((i) => i.qty > 0);
     saveQuoteList();
-    syncQuoteUI();
+    syncQuoteUI({ animate: true });
   }
 
   function removeItem(name) {
     quoteList = quoteList.filter((i) => i.name !== name);
     saveQuoteList();
-    syncQuoteUI();
+    syncQuoteUI({ animate: true });
   }
 
   // Bind add-to-list buttons
@@ -782,4 +870,298 @@
         // Silently keep static fallback content
       });
   }
+
+  // --------------------------------------------------------------------------
+  // Sliding Active Nav Indicator (smooth native-app pill glide)
+  // --------------------------------------------------------------------------
+  const siteNav = document.querySelector(".site-nav");
+  const navIndicator = siteNav?.querySelector(".nav-indicator");
+
+  function updateNavIndicator() {
+    if (!siteNav || !navIndicator) return;
+    const active = siteNav.querySelector("a.is-active");
+    if (!active) return;
+    const navRect = siteNav.getBoundingClientRect();
+    const actRect = active.getBoundingClientRect();
+    if (!actRect.width) return;
+    const left = actRect.left - navRect.left;
+    siteNav.classList.add("has-indicator");
+    navIndicator.style.width = `${actRect.width}px`;
+    navIndicator.style.transform = `translateX(${left}px)`;
+  }
+
+  window.addEventListener("resize", updateNavIndicator, { passive: true });
+  window.addEventListener("hashchange", () => requestAnimationFrame(updateNavIndicator));
+  navLinks.forEach((a) => a.addEventListener("click", () => setTimeout(updateNavIndicator, 20)));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNavIndicator);
+  }
+  requestAnimationFrame(updateNavIndicator);
+
+  // --------------------------------------------------------------------------
+  // Header Quick Search Button & Keyboard Shortcuts ( / or Ctrl+K )
+  // --------------------------------------------------------------------------
+  function focusProductSearch() {
+    if (location.hash !== "#products") {
+      location.hash = "#products";
+    } else {
+      showPage("products", { scroll: true });
+    }
+    setTimeout(() => {
+      productSearch?.scrollIntoView({ behavior: "smooth", block: "center" });
+      productSearch?.focus({ preventScroll: true });
+    }, 120);
+  }
+
+  document.getElementById("quickSearchBtn")?.addEventListener("click", focusProductSearch);
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select";
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      focusProductSearch();
+    } else if (e.key === "/" && !typing) {
+      e.preventDefault();
+      focusProductSearch();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // Popular Search Chips & Contact Form Quick Templates
+  // --------------------------------------------------------------------------
+  document.querySelectorAll("[data-quick-search]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const q = chip.getAttribute("data-quick-search") || "";
+      if (productSearch) {
+        productSearch.value = q;
+        setActiveFilterPill("all");
+        applyProductFilter();
+        highlightMatches(q);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-template]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const text = chip.getAttribute("data-template") || "";
+      const field = document.querySelector("#form textarea[name='text']");
+      if (field) {
+        field.value = text;
+        field.dispatchEvent(new Event("input"));
+        field.focus();
+      }
+    });
+  });
+
+  // Safe DOM-based search term highlighting inside product titles
+  function highlightMatches(query) {
+    const q = (query || "").trim();
+    const qLow = q.toLowerCase();
+    document.querySelectorAll("[data-product-card]").forEach((card) => {
+      const labelEl = card.querySelector("h3") || card.querySelector(".app-link span");
+      const rawName = card.getAttribute("data-product") || "";
+      if (!labelEl) return;
+      if (!qLow) {
+        labelEl.textContent = rawName;
+        return;
+      }
+      const idx = rawName.toLowerCase().indexOf(qLow);
+      if (idx === -1) {
+        labelEl.textContent = rawName;
+        return;
+      }
+      labelEl.textContent = "";
+      const before = document.createTextNode(rawName.slice(0, idx));
+      const mark = document.createElement("mark");
+      mark.className = "hl";
+      mark.textContent = rawName.slice(idx, idx + q.length);
+      const after = document.createTextNode(rawName.slice(idx + q.length));
+      labelEl.append(before, mark, after);
+    });
+  }
+
+  productSearch?.addEventListener("input", () => highlightMatches(productSearch.value));
+  clearSearchBtn?.addEventListener("click", () => highlightMatches(""));
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // Hero Trust Strip Count-Up (once on load)
+  // --------------------------------------------------------------------------
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const target = parseFloat(el.getAttribute("data-count") || "0");
+      const start = parseFloat(el.getAttribute("data-start") || "0");
+      const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      const prefix = el.getAttribute("data-prefix") || "";
+      const suffix = el.getAttribute("data-suffix") || "";
+      const duration = 900;
+      const t0 = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = start + (target - start) * eased;
+        el.textContent = `${prefix}${val.toFixed(decimals)}${suffix}`;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Interactive Quick Electrical Helper (Light tone, Fan size, Pump type)
+  // --------------------------------------------------------------------------
+  const helperTabs = Array.from(document.querySelectorAll("[data-helper-tab]"));
+  const helperPanels = Array.from(document.querySelectorAll("[data-helper-panel]"));
+
+  helperTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-helper-tab");
+      helperTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      helperPanels.forEach((p) => {
+        const match = p.getAttribute("data-helper-panel") === key;
+        p.hidden = !match;
+        p.classList.toggle("is-active", match);
+      });
+    });
+  });
+
+  // Live Kelvin Bulb Tone Demo
+  const TONE_DATA = {
+    warm: {
+      title: "Warm White (3000K)",
+      desc: "Cozy golden glow — best for bedrooms, dining rooms, pooja areas & decorative lights.",
+      wa: "Hello, please suggest Warm White (3000K) LED lights.",
+    },
+    neutral: {
+      title: "Neutral White (4000K)",
+      desc: "Balanced daylight warmth — ideal for living rooms, kitchens, offices & showrooms.",
+      wa: "Hello, please suggest Neutral White (4000K) LED lights.",
+    },
+    cool: {
+      title: "Cool Daylight (6500K)",
+      desc: "Crisp bright white — great for study rooms, workshops, shops & outdoor flood lights.",
+      wa: "Hello, please suggest Cool Daylight (6500K) LED lights.",
+    },
+  };
+
+  const bulbDemo = document.getElementById("bulbDemo");
+  const bulbResult = document.getElementById("bulbResult");
+  document.querySelectorAll("[data-tone-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tone = btn.getAttribute("data-tone-btn") || "warm";
+      const data = TONE_DATA[tone];
+      if (!data || !bulbDemo || !bulbResult) return;
+      bulbDemo.setAttribute("data-tone", tone);
+      document.querySelectorAll("[data-tone-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      bulbResult.querySelector("strong").textContent = data.title;
+      bulbResult.querySelector("span").textContent = data.desc;
+      document.getElementById("bulbWaLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+    });
+  });
+
+  // Room Fan Size Recommender
+  const FAN_DATA = {
+    small: {
+      title: 'Recommended: 900–1050 mm (36"–42")',
+      desc: "Ideal for kitchens, study rooms, and compact bedrooms. Ask about energy-saving BLDC options.",
+      wa: "Hello, please suggest a 900-1050mm ceiling fan for a small room.",
+    },
+    medium: {
+      title: 'Recommended: 1200 mm (48")',
+      desc: "India's standard size for bedrooms and living rooms — wide airflow & best brand variety.",
+      wa: "Hello, please suggest a 1200mm ceiling fan for a standard room.",
+    },
+    large: {
+      title: 'Recommended: 1400 mm (56") or twin fans',
+      desc: "For spacious halls and dining areas — pair with high-air-delivery or BLDC models.",
+      wa: "Hello, please suggest a 1400mm ceiling fan for a large hall.",
+    },
+    commercial: {
+      title: "Recommended: HVLS or Industrial Wall Fans",
+      desc: "Heavy-duty air circulation for shops, halls, churches, workshops & warehouses.",
+      wa: "Hello, please suggest HVLS or commercial fans for a large space.",
+    },
+  };
+
+  const fanResult = document.getElementById("fanResult");
+  document.querySelectorAll("[data-fan-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-fan-size") || "medium";
+      const data = FAN_DATA[key];
+      if (!data || !fanResult) return;
+      document.querySelectorAll("[data-fan-size]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      fanResult.querySelector("strong").textContent = data.title;
+      fanResult.querySelector("span").textContent = data.desc;
+      document.getElementById("fanWaLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+    });
+  });
+
+  // Pump Selector
+  const PUMP_DATA = {
+    overhead: {
+      title: "Recommended: Domestic water pump",
+      desc: "Self-priming monoblock or centrifugal pumps for smooth everyday tank filling.",
+      wa: "Hello, please suggest a domestic water pump for my home tank.",
+    },
+    borewell: {
+      title: "Recommended: Submersible pump",
+      desc: "Quiet, submerged pumping engineered for deep borewells and open wells.",
+      wa: "Hello, please suggest a submersible pump for my well/borewell.",
+    },
+    pressure: {
+      title: "Recommended: Pressure booster pump",
+      desc: "Steady, strong water flow for showers, top-floor bathrooms & solar heaters.",
+      wa: "Hello, please suggest a pressure booster pump for my home.",
+    },
+    farm: {
+      title: "Recommended: Slurry / Agricultural pump",
+      desc: "Rugged pumps built for farms, irrigation, plantations & heavy-duty industrial use.",
+      wa: "Hello, please suggest a farm/agricultural or slurry pump.",
+    },
+  };
+
+  const pumpResult = document.getElementById("pumpResult");
+  document.querySelectorAll("[data-pump-use]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-pump-use") || "overhead";
+      const data = PUMP_DATA[key];
+      if (!data || !pumpResult) return;
+      document.querySelectorAll("[data-pump-use]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      pumpResult.querySelector("strong").textContent = data.title;
+      pumpResult.querySelector("span").textContent = data.desc;
+      document.getElementById("pumpWaLink").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // Native Share Button (Web Share API on mobile + Copy fallback on desktop)
+  // --------------------------------------------------------------------------
+  document.querySelectorAll("[data-share]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const shareData = {
+        title: "Maithri Electric Co., Puttur",
+        text: "Maithri Electric Co. — Complete electrical, lighting & pumping solutions in Puttur. Main Road, Puttur (Mon–Sat 9:30 AM – 7:30 PM). Ph: 94493 24436",
+        url: location.href.split("#")[0],
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      copyText(`${shareData.text}\n${shareData.url}`, "Shop details");
+    });
+  });
 })();

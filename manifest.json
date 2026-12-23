@@ -1,0 +1,16 @@
+{
+  "name": "Maithri Electric Co., Puttur",
+  "short_name": "Maithri Electric",
+  "description": "Complete electrical, lighting and pumping solutions in Puttur, Karnataka. Wholesale and retail since 1997.",
+  "start_url": "./#home",
+  "display": "standalone",
+  "background_color": "#faf5ef",
+  "theme_color": "#cf1118",
+  "icons": [
+    {
+      "src": "assets/img/logo.jpg",
+      "sizes": "418x400",
+      "type": "image/jpeg"
+    }
+  ]
+}

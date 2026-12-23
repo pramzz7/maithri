@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Maithri Electric Co., Puttur</title>
-  <meta name="description" content="Maithri Electric Co., wholesale and retail electrical and lighting supplies in Puttur, Karnataka.">
-  <meta name="theme-color" content="#d51218">
+  <meta name="description" content="Complete electrical, lighting and pumping solutions in Puttur, Karnataka. Wholesale and retail since 1997.">
+  <meta name="theme-color" content="#cf1118">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Maithri Electric">
+  <meta property="og:title" content="Maithri Electric Co., Puttur">
+  <meta property="og:description" content="Complete electrical, lighting and pumping solutions in Puttur, Karnataka. Wholesale & retail since 1997.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo.jpg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/img/logo.jpg">
   <link rel="icon" href="assets/img/logo.jpg">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/app.js" defer></script>
@@ -18,12 +27,18 @@
         <span>Maithri Electric Co.</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#home">Home</a>
         <a href="#products">Products</a>
         <a href="#updates">Updates</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button type="button" class="header-search-btn" id="quickSearchBtn" aria-label="Quick search products">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+        <span class="hs-label">Search</span>
+        <kbd class="hs-kbd">/</kbd>
+      </button>
     </div>
   </header>
 
@@ -31,59 +46,87 @@
     <!-- ===================== HOME ===================== -->
     <div class="page is-active" id="home">
       <section class="hero">
-        <img class="biglogo" src="assets/img/logo.jpg" alt="Maithri, since 1997">
+        <div class="hero-sparks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-logo-wrap">
+          <img class="biglogo" src="assets/img/logo.jpg" alt="Maithri, since 1997">
+        </div>
         <p class="kn" lang="kn">ಬಾಳು ಬೆಳಗುವ ಬಾಂಧವ್ಯ...</p>
         <div class="status-badge" data-store-status hidden>
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text"></span>
         </div>
         <h1>Complete electrical, lighting and pumping solutions in Puttur</h1>
-        <p>Wholesale and retail, for homes, shops, electricians and contractors.</p>
+        <p class="hero-sub">Wholesale and retail, for homes, shops, electricians and contractors.</p>
         <div class="hero-actions">
-          <a class="btn" href="#products">View products</a>
+          <a class="btn btn-shine" href="#products">View products</a>
           <a class="btn alt" href="#contact">Send an enquiry</a>
+          <button type="button" class="btn alt share-btn" data-share aria-label="Share Maithri Electric Co. website">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Share
+          </button>
+        </div>
+        <div class="hero-stats" aria-label="Store highlights">
+          <div class="hero-stat">
+            <strong data-count="1997" data-prefix="Since " data-start="1980">Since 1997</strong>
+            <span>Serving Puttur</span>
+          </div>
+          <div class="hero-stat">
+            <strong data-count="4.9" data-decimals="1" data-suffix=" ★" data-start="3.5">4.9 ★</strong>
+            <span>362 Google ratings</span>
+          </div>
+          <div class="hero-stat">
+            <strong data-count="18" data-suffix=" Brands" data-start="1">18 Brands</strong>
+            <span>Authorised dealer</span>
+          </div>
+          <div class="hero-stat">
+            <strong data-count="50" data-suffix="+ Items" data-start="10">50+ Items</strong>
+            <span>8 categories</span>
+          </div>
         </div>
       </section>
 
       <section>
-        <div class="rate">
-          <strong>Rate us on Google</strong>
-          <div class="rate-stars">
-            <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (5 star)">★</a>
-            <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (4 star)">★</a>
-            <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (3 star)">★</a>
-            <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (2 star)">★</a>
-            <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (1 star)">★</a>
+        <div class="rating-panel" data-reveal>
+          <div>
+            <div class="rating-badge">
+              <strong>★ 4.9 / 5</strong>
+              <span>on Google Reviews</span>
+            </div>
+            <p class="rating-summary-copy">
+              Trusted by customers with <strong>362 ratings</strong> (December 2026).<br>
+              <a href="https://search.google.com/local/reviews?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener">Read our Google reviews →</a>
+            </p>
           </div>
-          <small>Tap a star, then choose your rating on Google.</small>
+          <div class="rate">
+            <strong>Rate us on Google</strong>
+            <div class="rate-stars">
+              <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (5 star)">★</a>
+              <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (4 star)">★</a>
+              <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (3 star)">★</a>
+              <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (2 star)">★</a>
+              <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (1 star)">★</a>
+            </div>
+            <small>Tap a star, then choose your rating on Google.</small>
+          </div>
         </div>
 
-        <p class="rating-summary">
-          <strong>★ 4.9 on Google</strong> from 362 ratings (December 2026).
-          <a href="https://search.google.com/local/reviews?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener">Read our Google reviews</a>
-        </p>
-
-        <h2>Our shop</h2>
-        <figure class="shop-figure">
-          <img class="shop" src="assets/img/shop.jpg" alt="Inside Maithri Electric Co., with fans, pumps and appliances on display" data-lightbox tabindex="0" role="button" aria-label="Enlarge shop photo">
-          <span class="zoom-hint" aria-hidden="true">Tap to zoom</span>
-        </figure>
-
-        <h2>Authorised dealers of:</h2>
-          <ul class="brands" id="homeBrands">
-            <li><a href="https://www.se.com/in/en/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/schneider-electric.jpg" alt="Schneider Electric"></a></li>
+        <h2 data-reveal>Authorised dealers of:</h2>
+          <ul class="brands" id="homeBrands" data-reveal>
             <li><a href="https://havells.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/havells.jpg" alt="Havells"></a></li>
-            <li><a href="https://www.legrand.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/legrand.jpg" alt="Legrand"></a></li>
-            <li><a href="https://www.crompton.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/crompton.jpg" alt="Crompton"></a></li>
-            <li><a href="https://www.kei-ind.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/kei.jpg" alt="KEI"></a></li>
-            <li><a href="https://www.lk-ea.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lauritz-knudsen.jpg" alt="Lauritz Knudsen"></a></li>
-            <li><a href="https://www.vguard.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/v-guard.jpg" alt="V-Guard"></a></li>
             <li><a href="https://finolex.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/finolex.jpg" alt="Finolex"></a></li>
+            <li><a href="https://www.gmmodular.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/gm.jpg" alt="GM"></a></li>
+            <li><a href="https://atomberg.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/atomberg.jpg" alt="Atomberg"></a></li>
+            <li><a href="https://www.kei-ind.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/kei.jpg" alt="KEI"></a></li>
+            <li><a href="https://www.vguard.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/v-guard.jpg" alt="V-Guard"></a></li>
             <li><a href="https://www.ashirvad.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/ashirvad.jpg" alt="Ashirvad"></a></li>
             <li><a href="https://www.orientelectric.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/orient.jpg" alt="Orient"></a></li>
-            <li><a href="https://atomberg.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/atomberg.jpg" alt="Atomberg"></a></li>
-            <li><a href="https://www.gmmodular.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/gm.jpg" alt="GM"></a></li>
             <li><a href="https://lubipumps.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lubi.jpg" alt="Lubi"></a></li>
+            <li><a href="https://www.se.com/in/en/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/schneider-electric.jpg" alt="Schneider Electric"></a></li>
+            <li><a href="https://www.legrand.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/legrand.jpg" alt="Legrand"></a></li>
+            <li><a href="https://www.lk-ea.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lauritz-knudsen.jpg" alt="Lauritz Knudsen"></a></li>
+            <li><a href="https://www.crompton.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/crompton.jpg" alt="Crompton"></a></li>
             <li><a href="https://www.great-white.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/greatwhite.jpg" alt="GreatWhite"></a></li>
             <li><a href="https://www.remigroup.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/remi.jpg" alt="Remi"></a></li>
             <li><a href="https://www.lukerindia.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/luker.jpg" alt="Luker"></a></li>
@@ -91,47 +134,88 @@
             <li><img loading="lazy" src="assets/img/brands/millborn.jpg" alt="Millborn"></li>
           </ul>
 
-        <h2>What we supply</h2>
-        <div class="grid">
+        <h2 data-reveal>Why Puttur chooses Maithri</h2>
+        <div class="pillars-grid" data-reveal>
+          <div class="pillar-card">
+            <span class="pillar-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <h3>100% Genuine Stock</h3>
+            <p>Authorised dealership products with official manufacturer warranties.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            </span>
+            <h3>Wholesale &amp; Retail</h3>
+            <p>Fair pricing for single-home buyers, farms, electricians &amp; bulk orders.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>Trusted Since 1997</h3>
+            <p>Nearly three decades serving Puttur with dependable advice &amp; service.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </span>
+            <h3>Fast WhatsApp Quotes</h3>
+            <p>Build a product list in seconds and get quick pricing straight on WhatsApp.</p>
+          </div>
+        </div>
+
+        <h2 data-reveal>What we supply</h2>
+        <p class="section-sub" data-reveal>Tap any category to explore our full range and send quick WhatsApp enquiries.</p>
+        <div class="grid" data-reveal>
             <a class="card" href="#products/fans" data-jump-category="fans">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="5"/><path d="M32 27C24 20 26 7 33 7s8 13-1 20M37 34c10-3 20 6 16 12s-16-1-16-12M27 34c-2 10-14 16-18 9s8-13 18-9"/></svg>
               <h3>Fans</h3>
               <span>Ceiling fans, Exhaust fans, Table and wall fans, HVLS fans</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/pumps" data-jump-category="pumps">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="36" r="14"/><circle cx="24" cy="36" r="5"/><path d="M24 22V10h10M38 29h18v18H38M45 29v18M50 29v18M12 54h42"/></svg>
               <h3>Pumps</h3>
               <span>Domestic water pumps, Submersible pumps, Pressure boosters, Slurry pumps, Industrial grade pumps</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/lights" data-jump-category="lights">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 41c0-6-9-9-9-20a17 17 0 0 1 34 0c0 11-9 14-9 20zM25 48h14M27 55h10M26 22l6 8 6-8"/></svg>
               <h3>Lights</h3>
               <span>LED bulbs, Tube lights, Panel and downlights, Outdoor and flood lights, Solar lights</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/switches" data-jump-category="switches">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6"/><rect x="23" y="18" width="18" height="28" rx="3"/><path d="M23 32h18M29 25h6"/></svg>
               <h3>Switches</h3>
               <span>Modular switches, Sockets and plates, Extension boards</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/decorative-lights" data-jump-category="decorative-lights">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v16M14 24c0 16 36 16 36 0M32 20v16M14 24v-6M50 24v-6M22 34v8M42 34v8M32 36v10"/><circle cx="22" cy="47" r="3"/><circle cx="42" cy="47" r="3"/><circle cx="32" cy="52" r="4"/></svg>
               <h3>Decorative lights</h3>
               <span>Chandeliers, Hanging lights, Wall lights, Strip lights</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/cables" data-jump-category="cables">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="30" r="20"/><circle cx="28" cy="30" r="12"/><circle cx="28" cy="30" r="4"/><path d="M28 50h16c8 0 8 8 14 6"/></svg>
               <h3>Cables</h3>
               <span>House wiring cables, Flexible cables, Flat cables</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/pipes" data-jump-category="pipes">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h24a18 18 0 0 1 18 18v24H36V32a4 4 0 0 0-4-4H8zM14 10v22M32 50h22"/></svg>
               <h3>Pipes</h3>
               <span>PVC pipes, Pipe fittings</span>
+              <span class="card-explore">Explore →</span>
             </a>
             <a class="card" href="#products/electrical-home-appliances" data-jump-category="electrical-home-appliances">
               <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h26a12 12 0 0 1 0 24H10zM4 19h6M4 33h6M22 38l4 18h10l-4-18"/><circle cx="36" cy="26" r="5"/></svg>
               <h3>Electrical home appliances</h3>
               <span>Hair dryers, Induction heaters, Chimneys, Air conditioners and more</span>
+              <span class="card-explore">Explore →</span>
             </a>
         </div>
       </section>
@@ -152,6 +236,16 @@
             <button type="button" class="btn ghost sm" data-open-drawer>
               Enquiry list <span class="badge-count" data-list-count>0</span>
             </button>
+          </div>
+
+          <div class="quick-chips" aria-label="Popular searches">
+            <span class="quick-label">Popular:</span>
+            <button type="button" class="chip" data-quick-search="Ceiling fans">Ceiling fans</button>
+            <button type="button" class="chip" data-quick-search="Submersible">Submersible</button>
+            <button type="button" class="chip" data-quick-search="LED">LED</button>
+            <button type="button" class="chip" data-quick-search="Modular">Switches</button>
+            <button type="button" class="chip" data-quick-search="Geyser">Geysers</button>
+            <button type="button" class="chip" data-quick-search="Mixer">Mixers</button>
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter by category">
@@ -637,21 +731,90 @@
           <a class="btn wa" id="emptyWaBtn" href="https://wa.me/919449324436" target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
 
+        <!-- Interactive Quick Electrical Helper -->
+        <section class="helper-box" aria-label="Quick electrical guide">
+          <div class="helper-head">
+            <span class="shop-eyebrow">Interactive Guide</span>
+            <h2>Not sure what to pick?</h2>
+            <p class="section-sub">Test lighting colour temperatures, estimate fan size, or find the right pump in seconds.</p>
+          </div>
+
+          <div class="helper-tabs" role="tablist" aria-label="Helper tools">
+            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="bulb">Light tone</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="fan">Fan size</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="pump">Pump type</button>
+          </div>
+
+          <div class="helper-panel is-active" data-helper-panel="bulb">
+            <div class="bulb-demo" id="bulbDemo" data-tone="warm">
+              <div class="bulb-stage">
+                <div class="bulb-orb" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><path d="M22 40C8 24 18 6 32 6s24 18 10 34zM24 46h16M24 52h16M28 58h8"/></svg>
+                </div>
+              </div>
+              <div class="bulb-controls">
+                <div class="tone-btns">
+                  <button type="button" class="tone-btn is-active" data-tone-btn="warm">Warm · 3000K</button>
+                  <button type="button" class="tone-btn" data-tone-btn="neutral">Neutral · 4000K</button>
+                  <button type="button" class="tone-btn" data-tone-btn="cool">Cool · 6500K</button>
+                </div>
+                <div class="helper-result" id="bulbResult">
+                  <strong>Warm White (3000K)</strong>
+                  <span>Cozy golden glow — best for bedrooms, dining rooms, pooja areas &amp; decorative lights.</span>
+                  <a class="btn wa sm" id="bulbWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20Warm%20White%20(3000K)%20LED%20lights." target="_blank" rel="noopener">Ask about these lights</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="helper-panel" data-helper-panel="fan" hidden>
+            <div class="helper-grid">
+              <div class="choice-group" role="group" aria-label="Room size">
+                <button type="button" class="choice-card is-active" data-fan-size="small"><strong>Small room</strong><span>Under 100 sq ft</span></button>
+                <button type="button" class="choice-card" data-fan-size="medium"><strong>Standard room</strong><span>100–160 sq ft</span></button>
+                <button type="button" class="choice-card" data-fan-size="large"><strong>Large hall</strong><span>160–250+ sq ft</span></button>
+                <button type="button" class="choice-card" data-fan-size="commercial"><strong>Shop / Warehouse</strong><span>High ceiling</span></button>
+              </div>
+              <div class="helper-result" id="fanResult">
+                <strong>Recommended: 900–1050 mm (36"–42")</strong>
+                <span>Ideal for kitchens, study rooms, and compact bedrooms. Ask about energy-saving BLDC options.</span>
+                <a class="btn wa sm" id="fanWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20a%20900-1050mm%20ceiling%20fan%20for%20a%20small%20room." target="_blank" rel="noopener">Ask on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="helper-panel" data-helper-panel="pump" hidden>
+            <div class="helper-grid">
+              <div class="choice-group" role="group" aria-label="Pump need">
+                <button type="button" class="choice-card is-active" data-pump-use="overhead"><strong>Home tank</strong><span>Sump to roof tank</span></button>
+                <button type="button" class="choice-card" data-pump-use="borewell"><strong>Borewell / Open well</strong><span>Deep water lifting</span></button>
+                <button type="button" class="choice-card" data-pump-use="pressure"><strong>Shower pressure</strong><span>Low tap flow</span></button>
+                <button type="button" class="choice-card" data-pump-use="farm"><strong>Farm / Heavy duty</strong><span>Irrigation &amp; slurry</span></button>
+              </div>
+              <div class="helper-result" id="pumpResult">
+                <strong>Recommended: Domestic water pump</strong>
+                <span>Self-priming monoblock or centrifugal pumps for smooth everyday tank filling.</span>
+                <a class="btn wa sm" id="pumpWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20a%20domestic%20water%20pump%20for%20my%20home%20tank." target="_blank" rel="noopener">Ask on WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <h2>Authorised dealers of:</h2>
           <ul class="brands" id="productsBrands">
-            <li><a href="https://www.se.com/in/en/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/schneider-electric.jpg" alt="Schneider Electric"></a></li>
             <li><a href="https://havells.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/havells.jpg" alt="Havells"></a></li>
-            <li><a href="https://www.legrand.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/legrand.jpg" alt="Legrand"></a></li>
-            <li><a href="https://www.crompton.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/crompton.jpg" alt="Crompton"></a></li>
-            <li><a href="https://www.kei-ind.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/kei.jpg" alt="KEI"></a></li>
-            <li><a href="https://www.lk-ea.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lauritz-knudsen.jpg" alt="Lauritz Knudsen"></a></li>
-            <li><a href="https://www.vguard.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/v-guard.jpg" alt="V-Guard"></a></li>
             <li><a href="https://finolex.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/finolex.jpg" alt="Finolex"></a></li>
+            <li><a href="https://www.gmmodular.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/gm.jpg" alt="GM"></a></li>
+            <li><a href="https://atomberg.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/atomberg.jpg" alt="Atomberg"></a></li>
+            <li><a href="https://www.kei-ind.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/kei.jpg" alt="KEI"></a></li>
+            <li><a href="https://www.vguard.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/v-guard.jpg" alt="V-Guard"></a></li>
             <li><a href="https://www.ashirvad.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/ashirvad.jpg" alt="Ashirvad"></a></li>
             <li><a href="https://www.orientelectric.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/orient.jpg" alt="Orient"></a></li>
-            <li><a href="https://atomberg.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/atomberg.jpg" alt="Atomberg"></a></li>
-            <li><a href="https://www.gmmodular.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/gm.jpg" alt="GM"></a></li>
             <li><a href="https://lubipumps.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lubi.jpg" alt="Lubi"></a></li>
+            <li><a href="https://www.se.com/in/en/" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/schneider-electric.jpg" alt="Schneider Electric"></a></li>
+            <li><a href="https://www.legrand.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/legrand.jpg" alt="Legrand"></a></li>
+            <li><a href="https://www.lk-ea.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/lauritz-knudsen.jpg" alt="Lauritz Knudsen"></a></li>
+            <li><a href="https://www.crompton.co.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/crompton.jpg" alt="Crompton"></a></li>
             <li><a href="https://www.great-white.in" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/greatwhite.jpg" alt="GreatWhite"></a></li>
             <li><a href="https://www.remigroup.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/remi.jpg" alt="Remi"></a></li>
             <li><a href="https://www.lukerindia.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/brands/luker.jpg" alt="Luker"></a></li>
@@ -672,15 +835,20 @@
         </div>
 
         <h2>Achievements</h2>
-        <div class="news">
-          <article>
+        <div class="news achievements-grid">
+          <article class="award-featured">
             <img src="assets/img/achievement-atomberg.jpg" alt="Framed Atomberg Gold Member jersey with the Maithri Electric Co name, being held in front of the Maithri sign" loading="lazy" data-lightbox tabindex="0" role="button" aria-label="Enlarge Atomberg Gold Member photo">
-            <small>Atomberg</small>
-            <h3>Gold Member</h3>
+            <div class="award-meta">
+              <small>Atomberg</small>
+              <h3>Gold Member</h3>
+            </div>
           </article>
-          <article>
-            <small>GM</small>
-            <h3>Brand Loyalty Award</h3>
+          <article class="award-tile">
+            <div class="award-medal" aria-hidden="true">★</div>
+            <div class="award-meta">
+              <small>GM</small>
+              <h3>Brand Loyalty Award</h3>
+            </div>
           </article>
         </div>
 
@@ -699,17 +867,55 @@
     <div class="page" id="about">
       <section>
         <h1>About us</h1>
-        <p class="center-copy">Maithri Electric Co. has been serving Puttur, Karnataka since 1997, selling electrical and lighting goods both wholesale and retail.</p>
+        <div class="about-hero-card" data-reveal>
+          <p class="center-copy" style="margin:0">Maithri Electric Co. has been serving Puttur, Karnataka since 1997, selling electrical and lighting goods both wholesale and retail.</p>
+        </div>
 
-        <h2>Who we serve</h2>
-        <ul class="about-list">
-          <li>Agriculturists and farmers</li>
-          <li>Households buying for repairs, renovation or a new home</li>
-          <li>Electricians and contractors</li>
-          <li>Shops and businesses ordering in quantity</li>
+        <h2 data-reveal>Our journey</h2>
+        <ol class="timeline" data-reveal>
+          <li>
+            <span class="tl-year">1997</span>
+            <strong>Founded in Puttur</strong>
+            <span>Opened on Main Road to serve homes and electricians across town.</span>
+          </li>
+          <li>
+            <span class="tl-year">18+</span>
+            <strong>Authorised brand partnerships</strong>
+            <span>Direct dealership with Havells, Finolex, GM, Atomberg &amp; more.</span>
+          </li>
+          <li>
+            <span class="tl-year">4.9 ★</span>
+            <strong>Trusted by 362 reviewers</strong>
+            <span>Rated 4.9 / 5 on Google (December 2026) for genuine stock &amp; service.</span>
+          </li>
+          <li>
+            <span class="tl-year">Today</span>
+            <strong>Complete solutions under one roof</strong>
+            <span>Electrical, lighting, pumping &amp; home appliances — wholesale &amp; retail.</span>
+          </li>
+        </ol>
+
+        <h2 data-reveal>Who we serve</h2>
+        <ul class="serve-grid" data-reveal>
+          <li class="serve-card">
+            <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54V26M32 40c-12 0-18-10-18-20 10 0 18 8 18 20zM32 32c12 0 18-10 18-20-10 0-18 8-18 20zM20 54h24"/></svg>
+            <strong>Agriculturists and farmers</strong>
+          </li>
+          <li class="serve-card">
+            <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30L32 10l22 20M16 26v28h32V26M26 54V38h12v16"/></svg>
+            <strong>Households buying for repairs, renovation or a new home</strong>
+          </li>
+          <li class="serve-card">
+            <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M36 6L16 34h16l-4 24 20-28H32z"/></svg>
+            <strong>Electricians and contractors</strong>
+          </li>
+          <li class="serve-card">
+            <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22l4-12h40l4 12M10 22v32h44V22M8 22c0 6 12 6 12 0 0 6 12 6 12 0 0 6 12 6 12 0 0 6 12 6 12 0M24 54V36h16v18"/></svg>
+            <strong>Shops and businesses ordering in quantity</strong>
+          </li>
         </ul>
 
-        <div class="center-copy">
+        <div class="center-copy" data-reveal>
           <a class="btn" href="#contact">Send an enquiry</a>
         </div>
       </section>
@@ -726,9 +932,9 @@
           </div>
         </div>
 
-        <div class="contact-layout">
+        <div class="contact-layout" data-reveal>
           <div class="contact-card">
-            <h3 style="margin-bottom:8px;color:var(--brand-dark)">Visit or reach us</h3>
+            <h3 class="panel-title">Visit or reach us</h3>
 
             <div class="contact-row">
               <div>
@@ -764,9 +970,10 @@
             <div class="contact-actions">
               <a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=Maithri+Electric+Co&query_place_id=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener">Find us on Google Maps</a>
               <a class="btn wa sm" href="https://wa.me/919449324436" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <button type="button" class="btn ghost sm" data-share>Share shop info</button>
             </div>
 
-            <h3 style="margin:22px 0 8px;color:var(--brand-dark);text-align:center">Follow us</h3>
+            <h3 class="panel-title center">Follow us</h3>
           <p class="social">
             <a href="https://www.instagram.com/maithrielectric/" target="_blank" rel="noopener"><img src="assets/img/social/instagram.png" alt="">Instagram</a>
             <a href="https://www.facebook.com/maithrielectric" target="_blank" rel="noopener"><img src="assets/img/social/facebook.png" alt="">Facebook</a>
@@ -775,7 +982,7 @@
           </div>
 
           <form id="form" class="enquiry-form" action="https://wa.me/919449324436" novalidate>
-            <h3 style="margin:0;color:var(--brand-dark)">Send an enquiry</h3>
+            <h3 class="panel-title">Send an enquiry</h3>
             <label>Name
               <input name="n" required autocomplete="name" placeholder="Your name">
             </label>
@@ -795,7 +1002,13 @@
               </select>
             </label>
             <label>What do you need?
-              <textarea name="text" rows="4" required placeholder="List items, brands, or quantities..."></textarea>
+              <div class="template-chips" role="group" aria-label="Quick message templates">
+                <button type="button" class="chip" data-template="New home wiring: need quotes for cables, switches and lighting.">New home</button>
+                <button type="button" class="chip" data-template="Farm / borewell pump requirement: please suggest options and price.">Farm pump</button>
+                <button type="button" class="chip" data-template="Looking for LED lights and decorative fixtures for my space.">Lighting</button>
+                <button type="button" class="chip" data-template="Bulk / contractor order enquiry for electrical supplies.">Bulk order</button>
+              </div>
+              <textarea name="text" rows="4" required placeholder="List items, brands, or requirements..."></textarea>
             </label>
             <p class="form-error" id="formError" role="alert" hidden></p>
             <div class="msg-preview" id="msgPreview" hidden></div>
@@ -807,7 +1020,7 @@
           </form>
         </div>
 
-        <div class="rate" style="margin-top:26px">
+        <div class="rate" data-reveal>
           <strong>Rate us on Google</strong>
           <div class="rate-stars">
             <a href="https://search.google.com/local/writereview?placeid=ChIJJUy0BXi9pDsRPur4Q_JYMuk" target="_blank" rel="noopener" aria-label="Write a Google review (5 star)">★</a>
@@ -823,15 +1036,34 @@
   </main>
 
   <footer>
-    Maithri Electric Co., Susha Chambers, Molahalli Shivaraya Road, Main Road, Puttur, Karnataka 574201<br>
-    Monday to Saturday: 9:30 AM to 7:30 PM<br>
-    Sunday: closed<br>
-    <a href="mailto:mecputtur@gmail.com">mecputtur@gmail.com</a>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>Maithri Electric Co.</strong>
+        <p class="footer-kn" lang="kn">ಬಾಳು ಬೆಳಗುವ ಬಾಂಧವ್ಯ...</p>
+        <p class="footer-note">Complete electrical, lighting &amp; pumping solutions in Puttur since 1997.</p>
+      </div>
+      <div class="footer-links">
+        <span class="footer-label">Explore</span>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#updates">Updates</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-visit">
+        <span class="footer-label">Visit Us</span>
+        Susha Chambers, Molahalli Shivaraya Road,<br>
+        Main Road, Puttur, Karnataka 574201<br>
+        Mon–Sat: 9:30 AM – 7:30 PM · Sun: closed<br>
+        <a href="tel:+919449324436">94493 24436</a> · <a href="mailto:mecputtur@gmail.com">mecputtur@gmail.com</a>
+      </div>
+    </div>
           <p class="social">
             <a href="https://www.instagram.com/maithrielectric/" target="_blank" rel="noopener"><img src="assets/img/social/instagram.png" alt="">Instagram</a>
             <a href="https://www.facebook.com/maithrielectric" target="_blank" rel="noopener"><img src="assets/img/social/facebook.png" alt="">Facebook</a>
             <a href="https://www.justdial.com/Puttur/Maithri-Electric-Co-Mainroad-Ujirpade/9999P8251-8251-100904161245-K5A1_BZDET" target="_blank" rel="noopener"><img class="jd" src="assets/img/social/justdial.png" alt="Justdial"></a>
           </p>
+    <p class="footer-copy">© 2026 Maithri Electric Co., Puttur</p>
   </footer>
 
   <!-- Floating Quick Action Bar -->
