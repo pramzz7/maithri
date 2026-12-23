@@ -518,6 +518,29 @@ section {
   margin: 6px auto 12px;
 }
 
+.hero-pillars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-pillar-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(10px, 2.6vw, 18px);
+  white-space: nowrap;
+}
+
+.hero-dot {
+  color: #ffe8b5;
+  font-size: 0.72em;
+  line-height: 1;
+  opacity: 0.92;
+}
+
 .hero p {
   max-width: 620px;
   margin-left: auto;
