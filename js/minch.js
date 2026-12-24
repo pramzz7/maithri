@@ -282,19 +282,287 @@
     requestAnimationFrame(tickMarquee);
   }
 
-  // Scroll reveals for sections below
+  // --------------------------------------------------------------------------
+  // Bespoke Per-Slide Cinematic Entrances (WAAPI — smooth on desktop & mobile)
+  // --------------------------------------------------------------------------
+  function runAnim(el, keyframes, opts) {
+    if (!el || !canAnimate) return null;
+    const anim = el.animate(keyframes, {
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      fill: "both",
+      ...opts,
+    });
+    anim.onfinish = () => anim.cancel();
+    return anim;
+  }
+
+  function blurFocusHeading(section) {
+    const kicker = section.querySelector(".m-kicker");
+    const heading = section.querySelector(".m-heading");
+    const sub = section.querySelector(".m-sub");
+    if (kicker) {
+      runAnim(
+        kicker,
+        [
+          { opacity: 0, letterSpacing: "0.52em", transform: "scale(0.92)" },
+          { opacity: 1, letterSpacing: "0.28em", transform: "scale(1)" },
+        ],
+        { duration: 640 }
+      );
+    }
+    if (heading) {
+      runAnim(
+        heading,
+        [
+          { opacity: 0, filter: "blur(12px)", transform: "scale(1.06)" },
+          { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+        ],
+        { duration: 760, delay: 90 }
+      );
+    }
+    if (sub) {
+      runAnim(
+        sub,
+        [
+          { opacity: 0, filter: "blur(6px)", transform: "translateX(-18px)" },
+          { opacity: 1, filter: "blur(0px)", transform: "translateX(0px)" },
+        ],
+        { duration: 640, delay: 190 }
+      );
+    }
+  }
+
+  let compareSweepRaf = null;
+  function autoSweepCompare() {
+    const comp = document.getElementById("mCompare");
+    const rng = document.getElementById("mCompareRange");
+    if (!comp || !rng) return;
+    if (compareSweepRaf) cancelAnimationFrame(compareSweepRaf);
+
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    rng.addEventListener("pointerdown", cancel, { once: true });
+
+    const stops = [
+      { t: 0, v: 88 },
+      { t: 0.42, v: 14 },
+      { t: 0.78, v: 58 },
+      { t: 1, v: 50 },
+    ];
+    const t0 = performance.now();
+    const dur = 1550;
+
+    function easeInOut(x) {
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    }
+
+    function step(now) {
+      if (cancelled) return;
+      const p = Math.min(1, (now - t0) / dur);
+      let val = 50;
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (p >= stops[i].t && p <= stops[i + 1].t) {
+          const local = (p - stops[i].t) / (stops[i + 1].t - stops[i].t);
+          val = stops[i].v + (stops[i + 1].v - stops[i].v) * easeInOut(local);
+          break;
+        }
+      }
+      rng.value = String(Math.round(val));
+      comp.style.setProperty("--split", `${val.toFixed(1)}%`);
+      if (p < 1) {
+        compareSweepRaf = requestAnimationFrame(step);
+      } else {
+        compareSweepRaf = null;
+      }
+    }
+    compareSweepRaf = requestAnimationFrame(step);
+  }
+
+  let roomPowerTimers = [];
+  function playRoomIgnition() {
+    roomPowerTimers.forEach(clearTimeout);
+    roomPowerTimers = [];
+    const order = ["cove", "sconce", "chandelier", "pendant"];
+    order.forEach((key) => {
+      document.querySelectorAll(`.r-layer[data-layer="${key}"]`).forEach((g) => g.classList.add("is-off"));
+    });
+    order.forEach((key, i) => {
+      roomPowerTimers.push(
+        setTimeout(() => {
+          const shouldBeOn = lightsOn[key];
+          document.querySelectorAll(`.r-layer[data-layer="${key}"]`).forEach((g) => g.classList.toggle("is-off", !shouldBeOn));
+        }, 280 + i * 170)
+      );
+    });
+  }
+
+  const lastPlayedSlide = new Map();
+  function playSlideChoreography(section) {
+    if (!section || !canAnimate) return;
+    const id = section.id;
+    const now = performance.now();
+    // Avoid double-triggering within 700ms of the same entry
+    if (now - (lastPlayedSlide.get(id) || -9999) < 700) return;
+    lastPlayedSlide.set(id, now);
+
+    blurFocusHeading(section);
+
+    if (id === "room-studio") {
+      const roomWrap = section.querySelector(".m-room-wrap");
+      runAnim(
+        roomWrap,
+        [
+          { opacity: 0.15, clipPath: "inset(14% 18% 14% 18% round 34px)", transform: "scale(0.92)" },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 18px)", transform: "scale(1)" },
+        ],
+        { duration: 780, delay: 80 }
+      );
+      section.querySelectorAll(".m-switch").forEach((sw, i) => {
+        runAnim(
+          sw,
+          [
+            { opacity: 0, transform: "perspective(700px) rotateY(-28deg) translateX(30px)" },
+            { opacity: 1, transform: "perspective(700px) rotateY(0deg) translateX(0px)" },
+          ],
+          { duration: 540, delay: 220 + i * 75 }
+        );
+      });
+      section.querySelectorAll(".m-master-row, .m-tone-row, .m-dim-block, #mStudioWa").forEach((el, i) => {
+        runAnim(
+          el,
+          [
+            { opacity: 0, filter: "blur(6px)", transform: "translateX(22px)" },
+            { opacity: 1, filter: "blur(0px)", transform: "translateX(0px)" },
+          ],
+          { duration: 520, delay: 420 + i * 65 }
+        );
+      });
+      playRoomIgnition();
+    } else if (id === "collections") {
+      section.querySelectorAll(".m-ftab").forEach((tab, i) => {
+        const offset = (i - 1.5) * 26;
+        runAnim(
+          tab,
+          [
+            { opacity: 0, transform: `translateX(${offset}px) scale(0.84)` },
+            { opacity: 1, transform: "translateX(0px) scale(1)" },
+          ],
+          { duration: 520, delay: 140 + Math.abs(i - 1.5) * 55 }
+        );
+      });
+      const stage = section.querySelector(".m-showcase-stage");
+      runAnim(
+        stage,
+        [
+          { opacity: 0, clipPath: "circle(10% at 50% 45%)", transform: "scale(0.95)" },
+          { opacity: 1, clipPath: "circle(85% at 50% 45%)", transform: "scale(1)" },
+        ],
+        { duration: 860, delay: 180 }
+      );
+      const svgBox = section.querySelector(".m-showcase-svg");
+      runAnim(
+        svgBox,
+        [
+          { opacity: 0, transform: "scale(0.72) rotate(-10deg)", filter: "blur(8px)" },
+          { opacity: 1, transform: "scale(1) rotate(0deg)", filter: "blur(0px)" },
+        ],
+        { duration: 760, delay: 280 }
+      );
+      const info = section.querySelector(".m-showcase-info");
+      runAnim(
+        info,
+        [
+          { opacity: 0, transform: "translateX(46px)", filter: "blur(8px)" },
+          { opacity: 1, transform: "translateX(0px)", filter: "blur(0px)" },
+        ],
+        { duration: 680, delay: 260 }
+      );
+    } else if (id === "transform") {
+      const comp = section.querySelector(".m-compare");
+      runAnim(
+        comp,
+        [
+          { opacity: 0, clipPath: "inset(0% 50% 0% 50% round 24px)", transform: "scale(0.96)" },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 24px)", transform: "scale(1)" },
+        ],
+        { duration: 780, delay: 140 }
+      );
+      setTimeout(autoSweepCompare, 560);
+    } else if (id === "spaces") {
+      section.querySelectorAll(".m-schip").forEach((chip, i) => {
+        runAnim(
+          chip,
+          [
+            { opacity: 0, transform: "scale(0.68) rotate(-6deg)", filter: "blur(5px)" },
+            { opacity: 1, transform: "scale(1) rotate(0deg)", filter: "blur(0px)" },
+          ],
+          { duration: 480, delay: 120 + i * 55 }
+        );
+      });
+      const rec = section.querySelector(".m-recipe");
+      runAnim(
+        rec,
+        [
+          { opacity: 0, transform: "perspective(1000px) rotateX(18deg) scale(0.94)" },
+          { opacity: 1, transform: "perspective(1000px) rotateX(0deg) scale(1)" },
+        ],
+        { duration: 680, delay: 220 }
+      );
+      section.querySelectorAll(".m-recipe-pills > div").forEach((pill, i) => {
+        runAnim(
+          pill,
+          [
+            { opacity: 0, transform: "perspective(900px) rotateX(-68deg)" },
+            { opacity: 1, transform: "perspective(900px) rotateX(0deg)" },
+          ],
+          { duration: 580, delay: 340 + i * 110 }
+        );
+      });
+      const sparkMark = section.querySelector(".m-spark-inline img");
+      runAnim(
+        sparkMark,
+        [
+          { opacity: 0, transform: "scale(0.4) rotate(-32deg)", filter: "drop-shadow(0 0 0px rgba(255, 204, 0, 0))" },
+          { opacity: 1, transform: "scale(1.18) rotate(6deg)", filter: "drop-shadow(0 0 34px rgba(255, 224, 90, 0.95))", offset: 0.6 },
+          { opacity: 1, transform: "scale(1) rotate(0deg)", filter: "drop-shadow(0 0 16px rgba(255, 204, 0, 0.42))" },
+        ],
+        { duration: 900, delay: 560 }
+      );
+    } else if (id === "gallery") {
+      const card = section.querySelector(".m-cta-card");
+      runAnim(
+        card,
+        [
+          { opacity: 0, transform: "scale(0.9) perspective(900px) rotateX(10deg)", filter: "blur(10px)" },
+          { opacity: 1, transform: "scale(1) perspective(900px) rotateX(0deg)", filter: "blur(0px)" },
+        ],
+        { duration: 820, delay: 60 }
+      );
+      const foot = section.querySelector(".m-footer");
+      runAnim(
+        foot,
+        [
+          { opacity: 0, filter: "blur(4px)" },
+          { opacity: 1, filter: "blur(0px)" },
+        ],
+        { duration: 700, delay: 340 }
+      );
+    }
+  }
+
+  // Trigger bespoke choreography every time a slide comes into view
   if ("IntersectionObserver" in window && canAnimate) {
-    const io = new IntersectionObserver(
+    const slideIO = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          animateIn(entry.target, { y: 24, duration: 580 });
-          io.unobserve(entry.target);
+          if (entry.isIntersecting) {
+            playSlideChoreography(entry.target);
+          }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.32 }
     );
-    document.querySelectorAll(".m-reveal").forEach((el) => io.observe(el));
+    document.querySelectorAll(".m-slide").forEach((el) => slideIO.observe(el));
   }
 
   // --------------------------------------------------------------------------

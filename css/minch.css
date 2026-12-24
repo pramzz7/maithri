@@ -298,8 +298,24 @@ a {
   text-align: center;
 }
 
+.m-slide-head-fx {
+  will-change: transform, opacity, filter;
+}
+
+.m-showcase-stage,
+.m-room-wrap,
+.m-compare,
+.m-cta-card {
+  will-change: clip-path, transform, opacity;
+}
+
+.m-recipe-pills > div {
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
 .m-spark-inline img {
-  filter: drop-shadow(0 0 16px rgba(255, 204, 0, 0.42));
+  will-change: transform, filter;
 }
 
 .m-spark-inline p {
