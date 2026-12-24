@@ -796,62 +796,251 @@
   syncCompare();
 
   // --------------------------------------------------------------------------
-  // 5. Interactive Space Recipe Picker
+  // 5. Interactive Space Recipe Picker (with custom scene illustration per space)
   // --------------------------------------------------------------------------
   const SPACES = {
     foyer: {
       name: "Foyer",
       pills: [["Hero", "Tiered Chandelier"], ["Tone", "3000K Warm"], ["Layer", "Wall Washers"]],
       tip: "Leave 7 ft clearance under the lowest crystal drop — warm 3000K turns tall entries into a memorable welcome.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Foyer lighting diagram">
+        <defs>
+          <radialGradient id="rfGlow" cx="50%" cy="28%" r="55%"><stop offset="0%" stop-color="#ffd980" stop-opacity="0.72"/><stop offset="100%" stop-color="#ffd980" stop-opacity="0"/></radialGradient>
+          <radialGradient id="rfWall" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffbe55" stop-opacity="0.65"/><stop offset="100%" stop-color="#ffbe55" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100d09"/>
+        <rect y="182" width="360" height="38" fill="#18130d"/>
+        <line x1="0" y1="182" x2="360" y2="182" stroke="#2d2418" stroke-width="1.5"/>
+        <!-- Arched tall doorway -->
+        <path d="M132 182V112a48 48 0 0 1 96 0v70" fill="#0b0907" stroke="#3d301d" stroke-width="2"/>
+        <line x1="180" y1="64" x2="180" y2="182" stroke="#2a2114" stroke-width="1.2"/>
+        <!-- Staircase hint on right -->
+        <path d="M276 182h20v-18h20v-18h20v-18h24" fill="none" stroke="#2f2518" stroke-width="2"/>
+        <!-- Glow layers -->
+        <ellipse cx="180" cy="64" rx="115" ry="70" fill="url(#rfGlow)"/>
+        <ellipse cx="88" cy="118" rx="34" ry="48" fill="url(#rfWall)"/>
+        <ellipse cx="272" cy="118" rx="34" ry="48" fill="url(#rfWall)"/>
+        <!-- Tiered chandelier -->
+        <line x1="180" y1="0" x2="180" y2="30" stroke="#e6be58" stroke-width="1.8"/>
+        <ellipse cx="180" cy="36" rx="36" ry="7" fill="none" stroke="#ffd86e" stroke-width="2"/>
+        <ellipse cx="180" cy="52" rx="25" ry="5.5" fill="none" stroke="#ffd86e" stroke-width="1.8"/>
+        <ellipse cx="180" cy="66" rx="14" ry="4" fill="none" stroke="#ffd86e" stroke-width="1.5"/>
+        <circle cx="152" cy="40" r="2.6" fill="#fff3c4"/><circle cx="180" cy="43" r="3" fill="#fff3c4"/><circle cx="208" cy="40" r="2.6" fill="#fff3c4"/>
+        <circle cx="164" cy="56" r="2.4" fill="#fff3c4"/><circle cx="196" cy="56" r="2.4" fill="#fff3c4"/><circle cx="180" cy="70" r="2.8" fill="#fff3c4"/>
+        <!-- Wall washer sconces -->
+        <rect x="82" y="108" width="12" height="20" rx="3" fill="#2d2316" stroke="#e6be58" stroke-width="1.3"/>
+        <rect x="80" y="106" width="16" height="4" rx="1.5" fill="#fff0b8"/>
+        <rect x="80" y="126" width="16" height="4" rx="1.5" fill="#fff0b8"/>
+        <rect x="266" y="108" width="12" height="20" rx="3" fill="#2d2316" stroke="#e6be58" stroke-width="1.3"/>
+        <rect x="264" y="106" width="16" height="4" rx="1.5" fill="#fff0b8"/>
+        <rect x="264" y="126" width="16" height="4" rx="1.5" fill="#fff0b8"/>
+        <!-- Floor pool + subtle 7 ft marker -->
+        <ellipse cx="180" cy="184" rx="68" ry="10" fill="#ffd980" opacity="0.18"/>
+        <line x1="230" y1="74" x2="230" y2="180" stroke="#e6be58" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+        <text x="236" y="132" fill="#e6be58" font-size="9" font-family="Montserrat,sans-serif" letter-spacing="0.06em" opacity="0.85">7 ft min</text>
+      </svg>`,
     },
     living: {
       name: "Living Room",
       pills: [["Hero", "Halo / Ring Light"], ["Tone", "3000K Warm"], ["Layer", "Cove Profile"]],
       tip: "Pair a dimmable centerpiece with perimeter ceiling coves so movie nights and gatherings both feel right.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Living room lighting diagram">
+        <defs>
+          <radialGradient id="rlCove" cx="50%" cy="0%" r="75%"><stop offset="0%" stop-color="#ffd578" stop-opacity="0.62"/><stop offset="100%" stop-color="#ffd578" stop-opacity="0"/></radialGradient>
+          <radialGradient id="rlHalo" cx="50%" cy="32%" r="58%"><stop offset="0%" stop-color="#ffe194" stop-opacity="0.72"/><stop offset="100%" stop-color="#ffe194" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100d09"/>
+        <rect y="180" width="360" height="40" fill="#17120c"/>
+        <line x1="0" y1="180" x2="360" y2="180" stroke="#2d2418" stroke-width="1.5"/>
+        <!-- Ceiling cove strip -->
+        <rect x="26" y="16" width="308" height="10" fill="#211910"/>
+        <rect x="26" y="20" width="308" height="110" fill="url(#rlCove)"/>
+        <rect x="30" y="24" width="300" height="3.5" rx="2" fill="#ffe79e"/>
+        <!-- Wall art -->
+        <rect x="132" y="96" width="96" height="50" rx="3" fill="#0d0a07" stroke="#3c2f1c" stroke-width="2"/>
+        <circle cx="180" cy="121" r="14" fill="none" stroke="#e6be58" stroke-width="1.1" opacity="0.5"/>
+        <!-- Halo ring light glow -->
+        <ellipse cx="180" cy="70" rx="110" ry="62" fill="url(#rlHalo)"/>
+        <line x1="158" y1="27" x2="158" y2="54" stroke="#b98916" stroke-width="1.2"/>
+        <line x1="202" y1="27" x2="202" y2="54" stroke="#b98916" stroke-width="1.2"/>
+        <ellipse cx="180" cy="58" rx="46" ry="8" fill="none" stroke="#fff3c4" stroke-width="3.2"/>
+        <ellipse cx="180" cy="68" rx="30" ry="5.5" fill="none" stroke="#ffd86e" stroke-width="2.4"/>
+        <!-- Sofa & coffee table -->
+        <rect x="86" y="150" width="188" height="32" rx="8" fill="#1d1710" stroke="#362b1c" stroke-width="1.4"/>
+        <rect x="78" y="158" width="14" height="26" rx="5" fill="#18130d" stroke="#362b1c"/>
+        <rect x="268" y="158" width="14" height="26" rx="5" fill="#18130d" stroke="#362b1c"/>
+        <rect x="144" y="175" width="72" height="5" rx="2" fill="#3a2d1b"/>
+        <!-- Subtle floor pool -->
+        <ellipse cx="180" cy="186" rx="92" ry="12" fill="#ffd980" opacity="0.16"/>
+        <text x="34" y="42" fill="#e6be58" font-size="8.5" font-family="Montserrat,sans-serif" letter-spacing="0.06em" opacity="0.8">COVE STRIP</text>
+      </svg>`,
     },
     dining: {
       name: "Dining Table",
       pills: [["Hero", "Linear Pendant"], ["Tone", "2700K Candle"], ["Height", "28–34 in above"]],
       tip: "Hanging pendants low over the tabletop creates a cozy pool of light that makes meals and conversation glow.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Dining table lighting diagram">
+        <defs>
+          <linearGradient id="rdCone" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffbe52" stop-opacity="0.65"/><stop offset="70%" stop-color="#ffbe52" stop-opacity="0.16"/><stop offset="100%" stop-color="#ffbe52" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100d09"/>
+        <rect y="182" width="360" height="38" fill="#17120c"/>
+        <line x1="0" y1="182" x2="360" y2="182" stroke="#2d2418" stroke-width="1.5"/>
+        <!-- Warm cone over table -->
+        <polygon points="104,88 256,88 308,184 52,184" fill="url(#rdCone)"/>
+        <!-- Hanging cords & linear pendant bar -->
+        <line x1="130" y1="0" x2="130" y2="76" stroke="#b98916" stroke-width="1.6"/>
+        <line x1="230" y1="0" x2="230" y2="76" stroke="#b98916" stroke-width="1.6"/>
+        <rect x="98" y="76" width="164" height="11" rx="5.5" fill="#2b2113" stroke="#e6be58" stroke-width="1.6"/>
+        <rect x="106" y="84" width="148" height="4" rx="2" fill="#ffe79e"/>
+        <!-- Dining chairs silhouettes -->
+        <rect x="108" y="136" width="26" height="46" rx="4" fill="#1a140d" stroke="#2e2417"/>
+        <rect x="167" y="136" width="26" height="46" rx="4" fill="#1a140d" stroke="#2e2417"/>
+        <rect x="226" y="136" width="26" height="46" rx="4" fill="#1a140d" stroke="#2e2417"/>
+        <!-- Tabletop -->
+        <rect x="76" y="148" width="208" height="8" rx="3" fill="#3a2c19" stroke="#5b4527" stroke-width="1"/>
+        <line x1="94" y1="156" x2="90" y2="184" stroke="#3a2c19" stroke-width="5"/>
+        <line x1="266" y1="156" x2="270" y2="184" stroke="#3a2c19" stroke-width="5"/>
+        <!-- Warm pool on tabletop -->
+        <ellipse cx="180" cy="149" rx="76" ry="5" fill="#ffd26a" opacity="0.48"/>
+        <!-- Height marker -->
+        <line x1="296" y1="88" x2="296" y2="147" stroke="#e6be58" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+        <text x="302" y="120" fill="#e6be58" font-size="8.5" font-family="Montserrat,sans-serif" opacity="0.88">28–34"</text>
+      </svg>`,
     },
     bedroom: {
       name: "Bedroom",
       pills: [["Hero", "Bedside Drops"], ["Tone", "2700K Candle"], ["Layer", "Hidden Strip"]],
       tip: "Replace harsh overhead glare with soft bedside pendants and a warm strip tucked under the headboard or wardrobe.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Bedroom lighting diagram">
+        <defs>
+          <radialGradient id="rbHead" cx="50%" cy="65%" r="55%"><stop offset="0%" stop-color="#ffb84d" stop-opacity="0.62"/><stop offset="100%" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rbDrop" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffc966" stop-opacity="0.68"/><stop offset="100%" stop-color="#ffc966" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100d09"/>
+        <rect y="182" width="360" height="38" fill="#17120c"/>
+        <line x1="0" y1="182" x2="360" y2="182" stroke="#2d2418" stroke-width="1.5"/>
+        <!-- Backlit headboard halo -->
+        <ellipse cx="180" cy="112" rx="108" ry="52" fill="url(#rbHead)"/>
+        <rect x="96" y="102" width="168" height="4" rx="2" fill="#ffd980" opacity="0.88"/>
+        <!-- Bedside pendant light cones -->
+        <polygon points="74,98 90,98 110,168 54,168" fill="url(#rbDrop)"/>
+        <polygon points="270,98 286,98 306,168 250,168" fill="url(#rbDrop)"/>
+        <!-- Cords & hanging glass drops -->
+        <line x1="82" y1="0" x2="82" y2="82" stroke="#b98916" stroke-width="1.4"/>
+        <line x1="278" y1="0" x2="278" y2="82" stroke="#b98916" stroke-width="1.4"/>
+        <path d="M72 98c0-10 4-16 10-16s10 6 10 16z" fill="#2b2113" stroke="#ffd34d" stroke-width="1.6"/>
+        <path d="M268 98c0-10 4-16 10-16s10 6 10 16z" fill="#2b2113" stroke="#ffd34d" stroke-width="1.6"/>
+        <circle cx="82" cy="98" r="3" fill="#fff3c4"/><circle cx="278" cy="98" r="3" fill="#fff3c4"/>
+        <!-- Bed -->
+        <rect x="104" y="106" width="152" height="54" rx="8" fill="#1b150e" stroke="#362a1a" stroke-width="1.5"/>
+        <rect x="116" y="132" width="54" height="16" rx="5" fill="#2a2115"/>
+        <rect x="190" y="132" width="54" height="16" rx="5" fill="#2a2115"/>
+        <rect x="96" y="148" width="168" height="36" rx="6" fill="#211910" stroke="#3d301d" stroke-width="1.4"/>
+        <!-- Side tables -->
+        <rect x="56" y="156" width="32" height="28" rx="4" fill="#1b140d" stroke="#342818"/>
+        <rect x="272" y="156" width="32" height="28" rx="4" fill="#1b140d" stroke="#342818"/>
+        <text x="128" y="94" fill="#e6be58" font-size="8.2" font-family="Montserrat,sans-serif" letter-spacing="0.06em" opacity="0.85">BACKLIT STRIP</text>
+      </svg>`,
     },
     pooja: {
       name: "Pooja Room",
       pills: [["Hero", "Brass Accent"], ["Tone", "2700K Candle"], ["Layer", "Shelf Profile"]],
       tip: "Warm golden light brings out carved wood, brass diyas and stone textures for a serene morning & evening glow.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Pooja room lighting diagram">
+        <defs>
+          <radialGradient id="rpHalo" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#ffc048" stop-opacity="0.78"/><stop offset="100%" stop-color="#ffc048" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100c07"/>
+        <rect y="182" width="360" height="38" fill="#18120a"/>
+        <!-- Mandir arch niche -->
+        <path d="M108 182V96Q108 42 180 28Q252 42 252 96V182Z" fill="#140f08" stroke="#a47610" stroke-width="2.2"/>
+        <ellipse cx="180" cy="108" rx="88" ry="66" fill="url(#rpHalo)"/>
+        <!-- Hidden arch / shelf LED strips -->
+        <path d="M118 100Q118 52 180 40Q242 52 242 100" fill="none" stroke="#ffe599" stroke-width="2.5" opacity="0.82"/>
+        <rect x="122" y="136" width="116" height="3.2" rx="1.5" fill="#ffd970"/>
+        <!-- Twin brass hanging bells -->
+        <line x1="142" y1="54" x2="142" y2="86" stroke="#e6be58" stroke-width="1.3"/>
+        <path d="M136 96h12l-2-10h-8z" fill="#c8961c" stroke="#ffe27a" stroke-width="1"/>
+        <line x1="218" y1="54" x2="218" y2="86" stroke="#e6be58" stroke-width="1.3"/>
+        <path d="M212 96h12l-2-10h-8z" fill="#c8961c" stroke="#ffe27a" stroke-width="1"/>
+        <!-- Center altar silhouette & glowing diyas -->
+        <rect x="116" y="140" width="128" height="42" rx="4" fill="#21180e" stroke="#47351e"/>
+        <circle cx="180" cy="112" r="14" fill="none" stroke="#ffd86e" stroke-width="1.4" opacity="0.75"/>
+        <path d="M148 134q4-10 8 0z" fill="#fff2b5"/><path d="M204 134q4-10 8 0z" fill="#fff2b5"/>
+        <circle cx="152" cy="129" r="9" fill="#ffb84d" opacity="0.32"/><circle cx="208" cy="129" r="9" fill="#ffb84d" opacity="0.32"/>
+      </svg>`,
     },
     cafe: {
       name: "Café / Shop",
       pills: [["Hero", "Cluster Drops"], ["Tone", "3000K–4000K"], ["Layer", "Track / Wash"]],
       tip: "Mix warm pendant pools over seating with crisp 4000K display accents to make products and interiors stand out.",
+      svg: `<svg viewBox="0 0 360 220" role="img" aria-label="Café and boutique lighting diagram">
+        <defs>
+          <linearGradient id="rcWarm" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffc966" stop-opacity="0.62"/><stop offset="100%" stop-color="#ffc966" stop-opacity="0"/></linearGradient>
+          <linearGradient id="rcCool" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#fff4d6" stop-opacity="0.58"/><stop offset="100%" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="360" height="220" fill="#100d09"/>
+        <rect y="182" width="360" height="38" fill="#18130d"/>
+        <!-- Overhead track rail on right (display wall) -->
+        <rect x="200" y="22" width="134" height="6" rx="2" fill="#2e261c" stroke="#a47610" stroke-width="1"/>
+        <polygon points="228,42 240,42 262,150 206,150" fill="url(#rcCool)"/>
+        <polygon points="292,42 304,42 326,150 270,150" fill="url(#rcCool)"/>
+        <rect x="228" y="30" width="12" height="14" rx="2" fill="#4f4230" stroke="#e6be58"/>
+        <rect x="292" y="30" width="12" height="14" rx="2" fill="#4f4230" stroke="#e6be58"/>
+        <!-- Display shelves -->
+        <rect x="206" y="96" width="122" height="4" rx="2" fill="#3a2d1b"/>
+        <rect x="206" y="132" width="122" height="4" rx="2" fill="#3a2d1b"/>
+        <rect x="220" y="76" width="16" height="20" rx="2" fill="#2b2216"/><rect x="260" y="80" width="18" height="16" rx="2" fill="#2b2216"/><rect x="298" y="74" width="14" height="22" rx="2" fill="#2b2216"/>
+        <!-- Staggered cluster pendants on left (seating) -->
+        <polygon points="56,74 76,74 102,182 30,182" fill="url(#rcWarm)"/>
+        <polygon points="94,96 114,96 138,182 70,182" fill="url(#rcWarm)"/>
+        <polygon points="132,64 152,64 176,182 108,182" fill="url(#rcWarm)"/>
+        <line x1="66" y1="0" x2="66" y2="62" stroke="#b98916" stroke-width="1.3"/>
+        <line x1="104" y1="0" x2="104" y2="84" stroke="#b98916" stroke-width="1.3"/>
+        <line x1="142" y1="0" x2="142" y2="52" stroke="#b98916" stroke-width="1.3"/>
+        <path d="M54 74c0-9 5-14 12-14s12 5 12 14z" fill="#2b2113" stroke="#ffd34d" stroke-width="1.5"/>
+        <path d="M92 96c0-9 5-14 12-14s12 5 12 14z" fill="#2b2113" stroke="#ffd34d" stroke-width="1.5"/>
+        <path d="M130 64c0-9 5-14 12-14s12 5 12 14z" fill="#2b2113" stroke="#ffd34d" stroke-width="1.5"/>
+        <!-- Café table silhouette -->
+        <rect x="64" y="148" width="84" height="6" rx="2" fill="#3a2c19"/>
+        <line x1="106" y1="154" x2="106" y2="182" stroke="#3a2c19" stroke-width="4"/>
+        <rect x="82" y="179" width="48" height="4" rx="2" fill="#3a2c19"/>
+        <text x="208" y="166" fill="#e6be58" font-size="8" font-family="Montserrat,sans-serif" letter-spacing="0.06em" opacity="0.82">TRACK · 4000K</text>
+        <text x="48" y="199" fill="#e6be58" font-size="8" font-family="Montserrat,sans-serif" letter-spacing="0.06em" opacity="0.82">CLUSTERS · 3000K</text>
+      </svg>`,
     },
   };
 
   const recipe = document.getElementById("mRecipe");
+  const recipeVisual = document.getElementById("mRecipeVisual");
   const recipePills = document.getElementById("mRecipePills");
   const recipeTip = document.getElementById("mRecipeTip");
   const recipeWa = document.getElementById("mRecipeWa");
 
+  function renderSpace(key, { animate = false } = {}) {
+    const s = SPACES[key] || SPACES.foyer;
+    if (recipeVisual) recipeVisual.innerHTML = s.svg;
+    if (recipePills) {
+      recipePills.innerHTML = s.pills.map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join("");
+    }
+    if (recipeTip) recipeTip.textContent = s.tip;
+    if (recipeWa) {
+      const msg = `Hello Minch, please suggest decorative lighting for a ${s.name} (${s.pills[0][1]} + ${s.pills[2][1]}).`;
+      recipeWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+    if (animate && recipeVisual) animateIn(recipeVisual, { y: 10, scale: 0.96, duration: 420 });
+    if (animate && recipe) animateIn(recipe, { y: 8, duration: 360 });
+  }
+
   document.querySelectorAll("[data-space]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-space") || "foyer";
-      const s = SPACES[key] || SPACES.foyer;
       document.querySelectorAll("[data-space]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (recipePills) {
-        recipePills.innerHTML = s.pills.map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join("");
-      }
-      if (recipeTip) recipeTip.textContent = s.tip;
-      if (recipeWa) {
-        const msg = `Hello Minch, please suggest decorative lighting for a ${s.name} (${s.pills[0][1]} + ${s.pills[2][1]}).`;
-        recipeWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-      }
-      if (recipe) animateIn(recipe, { y: 12, duration: 360 });
+      renderSpace(key, { animate: true });
     });
   });
+  renderSpace("foyer", { animate: false });
 
   // --------------------------------------------------------------------------
   // 6. Live Showroom Open/Closed Dot (IST)
