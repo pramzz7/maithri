@@ -1658,33 +1658,40 @@ a {
   }
 }
 
-/* Phones only: keep desktop & laptop full-screen mandatory snap completely untouched */
+/* Phones only: strict 1-swipe = 1-slide snap (every slide fits inside 100svh) */
 @media (max-width: 767px) {
   html {
-    scroll-snap-type: y proximity;
+    scroll-snap-type: y mandatory;
   }
 
   .m-snap-anchor,
   .m-slide {
-    scroll-snap-stop: normal;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .m-slide {
-    min-height: auto;
-    padding: 72px 0 38px;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 62px 0 18px;
   }
 
   #room-studio {
-    padding-top: 56px;
-    padding-bottom: 32px;
+    padding-top: 52px;
+    padding-bottom: 14px;
+    justify-content: space-between;
   }
 
   #room-studio > .m-container {
-    padding-top: 16px;
-    padding-bottom: 8px;
+    padding-top: 10px;
+    padding-bottom: 6px;
   }
 
   .m-gallery-slide {
+    justify-content: space-between;
     padding-bottom: 0;
   }
 
