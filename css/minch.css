@@ -1548,8 +1548,8 @@ a {
   }
 }
 
-/* Mobile & short-screen safety: never bounce/clip tall interactive slides */
-@media (max-width: 859px), (max-height: 700px) {
+/* Phones only: keep desktop & laptop full-screen mandatory snap completely untouched */
+@media (max-width: 767px) {
   html {
     scroll-snap-type: y proximity;
   }
@@ -1955,8 +1955,8 @@ a {
   }
 }
 
-/* Landscape phones */
-@media (max-height: 520px) and (orientation: landscape) {
+/* Landscape phones only */
+@media (max-width: 920px) and (max-height: 520px) and (orientation: landscape) {
   .m-hero-scroll {
     height: 170svh;
   }
