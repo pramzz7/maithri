@@ -787,22 +787,18 @@ a {
 }
 
 .m-room-hud {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(7, 6, 5, 0.72);
-  border: 1px solid rgba(230, 190, 88, 0.24);
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(12, 10, 7, 0.96);
+  border-top: 1px solid rgba(230, 190, 88, 0.18);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--m-gold-bright);
-  backdrop-filter: blur(8px);
 }
 
 .m-hud-dot {
