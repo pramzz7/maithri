@@ -16,8 +16,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/img/logo.jpg">
   <link rel="icon" href="assets/img/logo.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=14">
-  <script src="js/app.js?v=9" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=15">
+  <script src="js/app.js?v=10" defer></script>
 </head>
 <body>
   <!-- Branded Opening Loader -->
@@ -822,51 +822,15 @@
           <div class="helper-head">
             <span class="shop-eyebrow">Interactive Guide</span>
             <h2>Not sure what to pick?</h2>
-            <p class="section-sub">Preview light tone &amp; brightness, pick fan size, or check BLDC savings in seconds.</p>
+            <p class="section-sub">Pick the right fan size or estimate BLDC energy savings in seconds.</p>
           </div>
 
           <div class="helper-tabs" role="tablist" aria-label="Helper tools">
-            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="bulb">Light tone &amp; wattage</button>
-            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="fan">Fan size</button>
+            <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="fan">Fan size</button>
             <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="bldc">BLDC savings</button>
           </div>
 
-          <div class="helper-panel is-active" data-helper-panel="bulb">
-            <div class="bulb-demo" id="bulbDemo" data-tone="warm" data-brightness="bedroom">
-              <div class="bulb-stage">
-                <div class="bulb-orb" aria-hidden="true">
-                  <svg viewBox="0 0 64 64"><path d="M22 40C8 24 18 6 32 6s24 18 10 34zM24 46h16M24 52h16M28 58h8"/></svg>
-                </div>
-                <span class="bulb-stage-tag" id="bulbStageTag">3000K · 9–12W</span>
-              </div>
-              <div class="bulb-controls">
-                <div class="control-block">
-                  <span class="control-label">Colour tone</span>
-                  <div class="tone-btns">
-                    <button type="button" class="tone-btn is-active" data-tone-btn="warm">Warm · 3000K</button>
-                    <button type="button" class="tone-btn" data-tone-btn="neutral">Neutral · 4000K</button>
-                    <button type="button" class="tone-btn" data-tone-btn="cool">Cool · 6500K</button>
-                  </div>
-                </div>
-                <div class="control-block">
-                  <span class="control-label">Room / Brightness (LED wattage)</span>
-                  <div class="watt-btns" role="group" aria-label="LED wattage brightness">
-                    <button type="button" class="watt-btn" data-watt-btn="night"><strong>Night / Mood</strong><span>3–5W</span></button>
-                    <button type="button" class="watt-btn is-active" data-watt-btn="bedroom"><strong>Bedroom / Bath</strong><span>9–12W</span></button>
-                    <button type="button" class="watt-btn" data-watt-btn="living"><strong>Living / Kitchen</strong><span>18–20W</span></button>
-                    <button type="button" class="watt-btn" data-watt-btn="outdoor"><strong>Outdoor / Gate</strong><span>30W+</span></button>
-                  </div>
-                </div>
-                <div class="helper-result" id="bulbResult">
-                  <strong>Warm White (3000K) · 9–12W LED</strong>
-                  <span>Cozy golden glow · ~900–1200 lumens — great for bedrooms, bathrooms &amp; pooja rooms.</span>
-                  <a class="btn wa sm" id="bulbWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20Warm%20White%20(3000K)%209%E2%80%9312W%20LED%20lights%20for%20a%20bedroom%2Fbathroom." target="_blank" rel="noopener">Ask about these lights</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="helper-panel" data-helper-panel="fan" hidden>
+          <div class="helper-panel is-active" data-helper-panel="fan">
             <div class="helper-grid">
               <div class="choice-group" role="group" aria-label="Room size">
                 <button type="button" class="choice-card is-active" data-fan-size="small"><strong>Small room</strong><span>Under 100 sq ft</span></button>

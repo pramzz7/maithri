@@ -1208,88 +1208,6 @@
     });
   });
 
-  // Live Kelvin Bulb Tone + LED Wattage Brightness Demo
-  const TONE_DATA = {
-    warm: {
-      label: "Warm White (3000K)",
-      short: "3000K",
-      feel: "Cozy golden glow",
-    },
-    neutral: {
-      label: "Neutral White (4000K)",
-      short: "4000K",
-      feel: "Balanced natural light",
-    },
-    cool: {
-      label: "Cool Daylight (6500K)",
-      short: "6500K",
-      feel: "Crisp bright white",
-    },
-  };
-
-  const WATT_DATA = {
-    night: {
-      watt: "3–5W",
-      lumens: "~250–450 lumens",
-      rooms: "night lamps, corridors, shelves & mood lighting.",
-      roomLabel: "night / mood lighting",
-    },
-    bedroom: {
-      watt: "9–12W",
-      lumens: "~900–1200 lumens",
-      rooms: "bedrooms, bathrooms & pooja rooms.",
-      roomLabel: "a bedroom/bathroom",
-    },
-    living: {
-      watt: "18–20W",
-      lumens: "~1800–2200 lumens",
-      rooms: "living rooms, kitchens, dining areas & shops.",
-      roomLabel: "a living room/kitchen",
-    },
-    outdoor: {
-      watt: "30W+",
-      lumens: "3000+ lumens",
-      rooms: "outdoor gates, compounds, parking & flood lighting.",
-      roomLabel: "outdoor / compound lighting",
-    },
-  };
-
-  const bulbDemo = document.getElementById("bulbDemo");
-  const bulbResult = document.getElementById("bulbResult");
-  const bulbStageTag = document.getElementById("bulbStageTag");
-  const bulbWaLink = document.getElementById("bulbWaLink");
-  let activeTone = "warm";
-  let activeWatt = "bedroom";
-
-  function updateBulbHelper() {
-    if (!bulbDemo || !bulbResult) return;
-    const t = TONE_DATA[activeTone] || TONE_DATA.warm;
-    const w = WATT_DATA[activeWatt] || WATT_DATA.bedroom;
-    bulbDemo.setAttribute("data-tone", activeTone);
-    bulbDemo.setAttribute("data-brightness", activeWatt);
-    if (bulbStageTag) bulbStageTag.textContent = `${t.short} · ${w.watt}`;
-    bulbResult.querySelector("strong").textContent = `${t.label} · ${w.watt} LED`;
-    bulbResult.querySelector("span").textContent = `${t.feel} · ${w.lumens} — great for ${w.rooms}`;
-    const msg = `Hello, please suggest ${t.label} ${w.watt} LED lights for ${w.roomLabel}.`;
-    if (bulbWaLink) bulbWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
-  }
-
-  document.querySelectorAll("[data-tone-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeTone = btn.getAttribute("data-tone-btn") || "warm";
-      document.querySelectorAll("[data-tone-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      updateBulbHelper();
-    });
-  });
-
-  document.querySelectorAll("[data-watt-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeWatt = btn.getAttribute("data-watt-btn") || "bedroom";
-      document.querySelectorAll("[data-watt-btn]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      updateBulbHelper();
-    });
-  });
-
   // Room Fan Size Recommender
   const FAN_DATA = {
     small: {
@@ -1364,7 +1282,6 @@
 
   bldcFansInput?.addEventListener("input", updateBldcSavings);
   updateBldcSavings();
-  updateBulbHelper();
 
   // --------------------------------------------------------------------------
   // Native Share Button (Web Share API on mobile + Copy fallback on desktop)
