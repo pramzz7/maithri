@@ -16,8 +16,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/img/logo.jpg">
   <link rel="icon" href="assets/img/logo.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=13">
-  <script src="js/app.js?v=8" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <script src="js/app.js?v=9" defer></script>
 </head>
 <body>
   <!-- Branded Opening Loader -->
@@ -822,14 +822,13 @@
           <div class="helper-head">
             <span class="shop-eyebrow">Interactive Guide</span>
             <h2>Not sure what to pick?</h2>
-            <p class="section-sub">Preview light tone &amp; brightness, pick fan size, check BLDC savings, or choose decorative lights in seconds.</p>
+            <p class="section-sub">Preview light tone &amp; brightness, pick fan size, or check BLDC savings in seconds.</p>
           </div>
 
           <div class="helper-tabs" role="tablist" aria-label="Helper tools">
             <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="bulb">Light tone &amp; wattage</button>
             <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="fan">Fan size</button>
             <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="bldc">BLDC savings</button>
-            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="decor">Decorative lights</button>
           </div>
 
           <div class="helper-panel is-active" data-helper-panel="bulb">
@@ -929,28 +928,6 @@
               </div>
             </div>
             <p class="bldc-disclaimer">Note: Figures such as hours used per day (~8 hrs), electricity rate (~₹8/unit), and fan wattage (75W regular vs 28W BLDC) are taken as averages; actual savings may vary.</p>
-          </div>
-
-          <div class="helper-panel" data-helper-panel="decor" hidden>
-            <div class="helper-grid">
-              <div class="choice-group" role="group" aria-label="Where you want decorative lighting">
-                <button type="button" class="choice-card is-active" data-decor-spot="dining"><strong>Dining table</strong><span>Warm focal lighting</span></button>
-                <button type="button" class="choice-card" data-decor-spot="foyer"><strong>Living room / Staircase</strong><span>Entry &amp; tall ceilings</span></button>
-                <button type="button" class="choice-card" data-decor-spot="wall"><strong>Bedroom / Hall wall</strong><span>Accent &amp; soft glow</span></button>
-                <button type="button" class="choice-card" data-decor-spot="ceiling"><strong>TV / False ceiling</strong><span>Hidden cove glow</span></button>
-              </div>
-              <div class="helper-result decor-result" id="decorResult">
-                <span class="decor-icon" id="decorIcon" aria-hidden="true">
-                  <svg viewBox="0 0 64 64"><path d="M32 4v18M20 34c0-7 5-12 12-12s12 5 12 12zM18 34h28M27 38a5 5 0 0 0 10 0M20 48l-2 4M32 49v5M44 48l2 4"/></svg>
-                </span>
-                <strong>Recommended: Hanging lights</strong>
-                <span>Hang pendants in Warm White (3000K) about 28–34" above the table for a cozy, inviting dining mood.</span>
-                <div class="decor-actions">
-                  <a class="btn wa sm" id="decorWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20suggest%20hanging%20lights%20for%20a%20dining%20table." target="_blank" rel="noopener">Ask on WhatsApp</a>
-                  <a class="btn ghost sm" href="#products/decorative-lights">Browse all →</a>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 

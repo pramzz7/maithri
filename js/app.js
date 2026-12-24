@@ -1366,50 +1366,6 @@
   updateBldcSavings();
   updateBulbHelper();
 
-  // Decorative Light Picker
-  const DECOR_DATA = {
-    dining: {
-      title: "Recommended: Hanging lights",
-      desc: 'Hang pendants in Warm White (3000K) about 28–34" above the table for a cozy, inviting dining mood.',
-      wa: "Hello, please suggest hanging lights for a dining table.",
-      svg: '<svg viewBox="0 0 64 64"><path d="M32 4v18M20 34c0-7 5-12 12-12s12 5 12 12zM18 34h28M27 38a5 5 0 0 0 10 0M20 48l-2 4M32 49v5M44 48l2 4"/></svg>',
-    },
-    foyer: {
-      title: "Recommended: Chandeliers",
-      desc: "Multi-tier chandeliers create a welcoming focal point in living rooms, tall staircases & grand halls.",
-      wa: "Hello, please suggest chandeliers for a living room or staircase.",
-      svg: '<svg viewBox="0 0 64 64"><path d="M32 4v16M14 24c0 16 36 16 36 0M32 20v16M14 24v-6M50 24v-6M22 34v8M42 34v8M32 36v10"/><circle cx="22" cy="47" r="3"/><circle cx="42" cy="47" r="3"/><circle cx="32" cy="52" r="4"/></svg>',
-    },
-    wall: {
-      title: "Recommended: Wall lights",
-      desc: "Pair matching warm sconces beside beds, mirrors, pooja rooms, or corridors for soft layered lighting.",
-      wa: "Hello, please suggest decorative wall lights for a bedroom or hall.",
-      svg: '<svg viewBox="0 0 64 64"><rect x="10" y="16" width="10" height="32" rx="3"/><path d="M20 32h10M30 22h18l6 18H24zM35 46l-2 5M43 46l2 5"/></svg>',
-    },
-    ceiling: {
-      title: "Recommended: Strip lights",
-      desc: "Tuck flexible LED strip lights into false-ceiling coves, shelves, or behind TV units for a clean ambient glow.",
-      wa: "Hello, please suggest LED strip lights for a false ceiling or TV unit.",
-      svg: '<svg viewBox="0 0 64 64"><path d="M8 22h48v10H8zM16 27h2M26 27h2M36 27h2M46 27h2M14 40l-4 8M26 40l-2 9M38 40l2 9M50 40l4 8"/></svg>',
-    },
-  };
-
-  const decorResult = document.getElementById("decorResult");
-  const decorIcon = document.getElementById("decorIcon");
-  const decorWaLink = document.getElementById("decorWaLink");
-  document.querySelectorAll("[data-decor-spot]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-decor-spot") || "dining";
-      const data = DECOR_DATA[key];
-      if (!data || !decorResult) return;
-      document.querySelectorAll("[data-decor-spot]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (decorIcon) decorIcon.innerHTML = data.svg;
-      decorResult.querySelector("strong").textContent = data.title;
-      decorResult.querySelector("span:not(.decor-icon)").textContent = data.desc;
-      if (decorWaLink) decorWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
-    });
-  });
-
   // --------------------------------------------------------------------------
   // Native Share Button (Web Share API on mobile + Copy fallback on desktop)
   // --------------------------------------------------------------------------
