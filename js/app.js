@@ -1211,9 +1211,9 @@
   // Room Fan Size Recommender
   const FAN_DATA = {
     small: {
-      title: 'Recommended: 900–1050 mm (36"–42")',
+      title: 'Recommended: 900 mm (36")',
       desc: "Ideal for kitchens, study rooms, and compact bedrooms. Ask about energy-saving BLDC options.",
-      wa: "Hello, please suggest a 900-1050mm ceiling fan for a small room.",
+      wa: "Hello, please suggest a 900mm ceiling fan for a small room.",
     },
     medium: {
       title: 'Recommended: 1200 mm (48")',
