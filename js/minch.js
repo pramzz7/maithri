@@ -70,6 +70,49 @@
   let heroAnimDur = 1280;
   let heroAnimRaf = null;
 
+  let buttonsShown = false;
+  function showHeroButtons() {
+    if (buttonsShown) return;
+    buttonsShown = true;
+    heroActionBtns.forEach((btn, i) => {
+      if (!canAnimate) {
+        btn.style.opacity = "1";
+        return;
+      }
+      btn.style.transition = "none";
+      const a = btn.animate(
+        [
+          { opacity: 0, transform: "translateY(14px) scale(0.92)", filter: "blur(6px)" },
+          { opacity: 1, transform: "translateY(0px) scale(1)", filter: "blur(0px)" },
+        ],
+        {
+          duration: 540,
+          delay: i * 95,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "both",
+        }
+      );
+      a.onfinish = () => {
+        btn.style.opacity = "1";
+        btn.style.transition = "";
+        a.cancel();
+      };
+    });
+  }
+
+  function hideHeroButtons() {
+    if (!buttonsShown) return;
+    buttonsShown = false;
+    heroActionBtns.forEach((btn) => {
+      btn.style.opacity = "0";
+      btn.style.transform = "";
+      btn.style.filter = "";
+    });
+  }
+
+  // Initialize hidden before first scroll reveal
+  heroActionBtns.forEach((btn) => { btn.style.opacity = "0"; });
+
   function renderHeroProgress(p) {
     if (!heroLogo) return;
 
@@ -159,16 +202,15 @@
       stageItems[2].style.filter = p2 >= 0.995 ? "" : `blur(${((1 - p2) * 8).toFixed(1)}px)`;
       stageItems[2].style.transform = p2 >= 0.995 ? "" : `translateY(${((1 - p2) * 24).toFixed(1)}px)`;
     }
-    const p3 = rangeP(p, 0.60, 0.96);
+    const p3 = rangeP(p, 0.54, 0.90);
     if (stageItems[3]) {
-      stageItems[3].style.opacity = p3.toFixed(3);
-      stageItems[3].style.transform = p3 >= 0.995 ? "" : `translateY(${((1 - p3) * 18).toFixed(1)}px)`;
+      stageItems[3].style.opacity = p3 > 0.01 ? "1" : "0";
+      stageItems[3].style.transform = "";
     }
-    if (heroActionBtns[0]) {
-      heroActionBtns[0].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * -38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
-    }
-    if (heroActionBtns[1]) {
-      heroActionBtns[1].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * 38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
+    if (targetP === 1 && p >= 0.56) {
+      showHeroButtons();
+    } else if (targetP === 0 && p <= 0.45) {
+      hideHeroButtons();
     }
 
     heroStack?.classList.toggle("is-interactive", p > 0.64);
