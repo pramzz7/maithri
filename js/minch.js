@@ -530,23 +530,66 @@
         { duration: 900, delay: 560 }
       );
     } else if (id === "gallery") {
+      // Grand finale: Showroom double-doors opening + golden rim sheen sweep
       const card = section.querySelector(".m-cta-card");
       runAnim(
         card,
         [
-          { opacity: 0, transform: "scale(0.9) perspective(900px) rotateX(10deg)", filter: "blur(10px)" },
-          { opacity: 1, transform: "scale(1) perspective(900px) rotateX(0deg)", filter: "blur(0px)" },
+          { opacity: 0.25, clipPath: "inset(0% 48% 0% 48% round 28px)", transform: "scale(0.95)", boxShadow: "0 0 0px rgba(255, 204, 0, 0)" },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 28px)", transform: "scale(1)", boxShadow: "0 30px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 204, 0, 0.12)" },
         ],
-        { duration: 820, delay: 60 }
+        { duration: 860, delay: 40 }
       );
+      const sheen = section.querySelector(".m-cta-sheen");
+      runAnim(
+        sheen,
+        [
+          { transform: "translateX(-125%)" },
+          { transform: "translateX(125%)" },
+        ],
+        { duration: 1050, delay: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      const status = section.querySelector(".m-cta-status:not([hidden])");
+      if (status) {
+        runAnim(
+          status,
+          [
+            { opacity: 0, transform: "scale(0.8)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 480, delay: 380 }
+        );
+      }
+      const meta = section.querySelector(".m-cta-meta");
+      if (meta) {
+        runAnim(
+          meta,
+          [
+            { opacity: 0, filter: "blur(5px)", transform: "translateY(10px)" },
+            { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" },
+          ],
+          { duration: 560, delay: 420 }
+        );
+      }
+      section.querySelectorAll(".m-cta-card .m-btn").forEach((btn, i) => {
+        runAnim(
+          btn,
+          [
+            { opacity: 0, transform: "scale(0.82) translateY(12px)" },
+            { opacity: 1, transform: "scale(1.04) translateY(-2px)", offset: 0.7 },
+            { opacity: 1, transform: "scale(1) translateY(0px)" },
+          ],
+          { duration: 560, delay: 500 + i * 95 }
+        );
+      });
       const foot = section.querySelector(".m-footer");
       runAnim(
         foot,
         [
-          { opacity: 0, filter: "blur(4px)" },
-          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, transform: "translateY(14px)", letterSpacing: "0.06em" },
+          { opacity: 1, transform: "translateY(0px)", letterSpacing: "normal" },
         ],
-        { duration: 700, delay: 340 }
+        { duration: 680, delay: 520 }
       );
     }
   }
