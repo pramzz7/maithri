@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=3">
-  <script src="js/minch.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/minch.css?v=4">
+  <script src="js/minch.js?v=5" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -51,9 +51,22 @@
     </div>
   </header>
 
+  <!-- Right-edge Slide Navigation Dots (desktop/tablet) -->
+  <nav class="m-slide-rail" id="mSlideRail" aria-label="Slide navigation">
+    <button type="button" class="m-rail-dot is-active" data-slide-target="0" aria-label="Minch Logo"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="1" aria-label="Overview"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="2" aria-label="Room Studio"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="3" aria-label="Pick Your Fixture"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="4" aria-label="Before and After"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="5" aria-label="Spaces"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="6" aria-label="Visit Showroom"></button>
+  </nav>
+
   <main id="top">
-    <!-- ===================== 1. SCROLL-REVEAL HERO (KEPT!) ===================== -->
+    <!-- ===================== 1 & 2. SCROLL-REVEAL HERO (2 snap stops) ===================== -->
     <section class="m-hero-scroll" id="mHeroScroll">
+      <div class="m-snap-anchor m-hero-snap-start" id="slide-logo" data-slide="0" aria-hidden="true"></div>
+      <div class="m-snap-anchor m-hero-snap-end" id="slide-intro" data-slide="1" aria-hidden="true"></div>
       <div class="m-hero" id="mHero">
         <div class="m-hero-rays" id="mHeroRays" aria-hidden="true"></div>
         <div class="m-hero-glow" aria-hidden="true"></div>
@@ -93,28 +106,26 @@
       </div>
     </section>
 
-    <!-- ===================== KINETIC MARQUEE RIBBON ===================== -->
-    <div class="m-marquee" aria-hidden="true">
-      <div class="m-marquee-track" id="mMarqueeTrack">
-        <span>Chandeliers</span><i>✦</i>
-        <span>Pendant Drops</span><i>✦</i>
-        <span>Wall Sconces</span><i>✦</i>
-        <span>Cove Profiles</span><i>✦</i>
-        <span>Staircase Features</span><i>✦</i>
-        <span>Pooja Accents</span><i>✦</i>
-        <span>Every Budget</span><i>✦</i>
-        <span>Chandeliers</span><i>✦</i>
-        <span>Pendant Drops</span><i>✦</i>
-        <span>Wall Sconces</span><i>✦</i>
-        <span>Cove Profiles</span><i>✦</i>
-        <span>Staircase Features</span><i>✦</i>
-        <span>Pooja Accents</span><i>✦</i>
-        <span>Every Budget</span><i>✦</i>
+    <!-- ===================== 3. INTERACTIVE ROOM STUDIO ===================== -->
+    <section class="m-section m-slide" id="room-studio" data-slide="2">
+      <div class="m-marquee" aria-hidden="true">
+        <div class="m-marquee-track" id="mMarqueeTrack">
+          <span>Chandeliers</span><i>✦</i>
+          <span>Pendant Drops</span><i>✦</i>
+          <span>Wall Sconces</span><i>✦</i>
+          <span>Cove Profiles</span><i>✦</i>
+          <span>Staircase Features</span><i>✦</i>
+          <span>Pooja Accents</span><i>✦</i>
+          <span>Every Budget</span><i>✦</i>
+          <span>Chandeliers</span><i>✦</i>
+          <span>Pendant Drops</span><i>✦</i>
+          <span>Wall Sconces</span><i>✦</i>
+          <span>Cove Profiles</span><i>✦</i>
+          <span>Staircase Features</span><i>✦</i>
+          <span>Pooja Accents</span><i>✦</i>
+          <span>Every Budget</span><i>✦</i>
+        </div>
       </div>
-    </div>
-
-    <!-- ===================== 2. INTERACTIVE ROOM STUDIO ===================== -->
-    <section class="m-section" id="room-studio">
       <div class="m-container">
         <div class="m-section-head m-reveal">
           <span class="m-kicker">Interactive · Tap the Lights</span>
@@ -299,8 +310,8 @@
       </div>
     </section>
 
-    <!-- ===================== 3. INTERACTIVE FIXTURE SHOWCASE ===================== -->
-    <section class="m-section" id="collections">
+    <!-- ===================== 4. INTERACTIVE FIXTURE SHOWCASE ===================== -->
+    <section class="m-section m-slide" id="collections" data-slide="3">
       <div class="m-container">
         <div class="m-section-head m-reveal">
           <span class="m-kicker">Interactive Showcase</span>
@@ -354,8 +365,8 @@
       </div>
     </section>
 
-    <!-- ===================== 4. DRAGGABLE BEFORE / AFTER CURTAIN ===================== -->
-    <section class="m-section" id="transform">
+    <!-- ===================== 5. DRAGGABLE BEFORE / AFTER CURTAIN ===================== -->
+    <section class="m-section m-slide" id="transform" data-slide="4">
       <div class="m-container">
         <div class="m-section-head m-reveal">
           <span class="m-kicker">Drag to Compare</span>
@@ -443,8 +454,8 @@
       </div>
     </section>
 
-    <!-- ===================== 5. INTERACTIVE SPACE RECIPE PICKER ===================== -->
-    <section class="m-section" id="spaces">
+    <!-- ===================== 6. INTERACTIVE SPACE RECIPE PICKER ===================== -->
+    <section class="m-section m-slide" id="spaces" data-slide="5">
       <div class="m-container">
         <div class="m-section-head m-reveal">
           <span class="m-kicker">Quick Recipe</span>
@@ -469,21 +480,17 @@
           <p class="m-recipe-tip" id="mRecipeTip">Leave 7 ft clearance under the lowest crystal drop — warm 3000K turns double-height entries into an unforgettable welcome.</p>
           <a class="m-btn m-btn-outline m-btn-sm" id="mRecipeWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20suggest%20decorative%20lighting%20for%20a%20Foyer%20(Tiered%20Chandelier%20%2B%20Wall%20Washers)." target="_blank" rel="noopener">Ask About This Space →</a>
         </div>
-      </div>
-    </section>
 
-    <!-- ===================== 6. PUNCHY MEANING SPARK + SHOWROOM CTA ===================== -->
-    <section class="m-section m-spark-band">
-      <div class="m-container">
-        <div class="m-spark-quote m-reveal">
-          <img src="assets/img/minch/mark.png" alt="" width="56" height="56" aria-hidden="true">
+        <div class="m-spark-inline m-reveal">
+          <img src="assets/img/minch/mark.png" alt="" width="34" height="34" aria-hidden="true">
           <p><strong class="m-gold" lang="kn">ಮಿಂಚು</strong> — the spark that wakes a room.</p>
         </div>
       </div>
     </section>
 
-    <section class="m-section m-gallery" id="gallery">
-      <div class="m-container">
+    <!-- ===================== 7. SHOWROOM CTA + FOOTER ===================== -->
+    <section class="m-section m-slide m-gallery-slide" id="gallery" data-slide="6">
+      <div class="m-container m-gallery-inner">
         <div class="m-cta-card m-reveal">
           <span class="m-kicker">Inside Maithri Electric Co., Puttur</span>
           <h2 class="m-heading">See <em>Minch</em> lit up in person.</h2>
@@ -501,23 +508,22 @@
           </div>
         </div>
       </div>
+
+      <footer class="m-footer">
+        <div class="m-container m-footer-inner">
+          <img class="m-footer-logo" src="assets/img/minch/logo-side-dark.png" alt="Minch — The Luminaries">
+          <p class="m-footer-line">A decorative lighting sub-brand of <strong>Maithri Electric Co.</strong>, Puttur · Since 1997</p>
+          <div class="m-footer-links">
+            <a href="index.html">← Back to Maithri Electric Co.</a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:+919449324436">94493 24436</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.instagram.com/maithrielectric/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+          <p class="m-footer-copy">© 2026 Minch — The Luminaries · Puttur</p>
+        </div>
+      </footer>
     </section>
   </main>
-
-  <!-- Footer -->
-  <footer class="m-footer">
-    <div class="m-container m-footer-inner">
-      <img class="m-footer-logo" src="assets/img/minch/logo-side-dark.png" alt="Minch — The Luminaries">
-      <p class="m-footer-line">A decorative lighting sub-brand of <strong>Maithri Electric Co.</strong>, Puttur · Since 1997</p>
-      <div class="m-footer-links">
-        <a href="index.html">← Back to Maithri Electric Co.</a>
-        <span aria-hidden="true">·</span>
-        <a href="tel:+919449324436">94493 24436</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://www.instagram.com/maithrielectric/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <p class="m-footer-copy">© 2026 Minch — The Luminaries · Puttur</p>
-    </div>
-  </footer>
 </body>
 </html>

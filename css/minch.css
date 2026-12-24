@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
   background: var(--m-bg);
 }
 
@@ -219,13 +220,139 @@ a {
 }
 
 /* ==========================================================================
-   1. Scroll-Choreographed Hero (Solo Logo → Shrinks Up → Text Illuminates)
+   1. Scroll-Choreographed Hero (2 Snap Stops: Solo Logo → Shrunken Logo + Text)
    ========================================================================== */
 
 .m-hero-scroll {
   position: relative;
-  height: 185vh;
-  height: 185svh;
+  height: 200vh;
+  height: 200svh;
+}
+
+.m-snap-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
+.m-hero-snap-start {
+  top: 0;
+}
+
+.m-hero-snap-end {
+  top: 100vh;
+  top: 100svh;
+}
+
+/* Full-screen Slide Deck Sections */
+.m-slide {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 78px 0 36px;
+}
+
+#room-studio {
+  padding-top: 56px;
+  justify-content: space-between;
+}
+
+#room-studio > .m-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.m-gallery-slide {
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+
+.m-gallery-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+.m-spark-inline {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.m-spark-inline img {
+  filter: drop-shadow(0 0 16px rgba(255, 204, 0, 0.42));
+}
+
+.m-spark-inline p {
+  margin: 0;
+  font-family: var(--m-font-serif);
+  font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+  font-style: italic;
+  color: var(--m-ivory);
+}
+
+/* Right-edge Vertical Slide Indicator Rail */
+.m-slide-rail {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 7px;
+  border-radius: 999px;
+  background: rgba(12, 10, 7, 0.56);
+  border: 1px solid rgba(230, 190, 88, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.m-rail-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(246, 240, 226, 0.3);
+  cursor: pointer;
+  transition: height 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.m-rail-dot:hover {
+  background: rgba(230, 190, 88, 0.72);
+}
+
+.m-rail-dot.is-active {
+  height: 22px;
+  background: linear-gradient(180deg, var(--m-gold-bright), var(--m-gold-deep));
+  box-shadow: 0 0 10px rgba(255, 211, 77, 0.65);
+}
+
+@media (min-width: 768px) {
+  .m-slide-rail {
+    display: flex;
+  }
 }
 
 .m-hero {

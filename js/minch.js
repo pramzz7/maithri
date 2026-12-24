@@ -109,6 +109,7 @@
     if (Math.abs(dist) < 4) return;
     const t0 = performance.now();
     const dur = 680;
+    document.documentElement.style.scrollSnapType = "none";
     function step(now) {
       const t = Math.min(1, (now - t0) / dur);
       const e = 1 - Math.pow(1 - t, 3);
@@ -117,7 +118,11 @@
       } catch {
         window.scrollTo(0, start + dist * e);
       }
-      if (t < 1) requestAnimationFrame(step);
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        document.documentElement.style.scrollSnapType = "";
+      }
     }
     requestAnimationFrame(step);
   });
@@ -171,6 +176,78 @@
   } else {
     finishLoader();
   }
+
+  // --------------------------------------------------------------------------
+  // 1b. Full-Screen Slide Deck Rail Sync + Click + Keyboard Arrow Navigation
+  // --------------------------------------------------------------------------
+  const slideTargets = Array.from(document.querySelectorAll("[data-slide]"));
+  const railDots = Array.from(document.querySelectorAll(".m-rail-dot"));
+  let currentSlide = 0;
+
+  function scrollToSlide(idx) {
+    const clamped = Math.max(0, Math.min(slideTargets.length - 1, idx));
+    const el = slideTargets[clamped];
+    if (!el) return;
+    const targetTop = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
+    const start = window.scrollY;
+    const dist = targetTop - start;
+    if (Math.abs(dist) < 4) return;
+    const t0 = performance.now();
+    const dur = Math.min(720, Math.max(380, Math.abs(dist) * 0.42));
+    document.documentElement.style.scrollSnapType = "none";
+    function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      try {
+        window.scrollTo({ top: start + dist * e, left: 0, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, start + dist * e);
+      }
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        document.documentElement.style.scrollSnapType = "";
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function syncActiveSlide() {
+    const mid = window.scrollY + window.innerHeight * 0.35;
+    let best = 0;
+    slideTargets.forEach((el, i) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (mid >= top) best = i;
+    });
+    if (best !== currentSlide) {
+      currentSlide = best;
+      railDots.forEach((d, i) => d.classList.toggle("is-active", i === currentSlide));
+    }
+  }
+
+  railDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.getAttribute("data-slide-target") || 0);
+      scrollToSlide(idx);
+    });
+  });
+
+  window.addEventListener("scroll", () => {
+    requestAnimationFrame(syncActiveSlide);
+  }, { passive: true });
+  syncActiveSlide();
+
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target?.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON") return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") {
+      e.preventDefault();
+      scrollToSlide(currentSlide + 1);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault();
+      scrollToSlide(currentSlide - 1);
+    }
+  });
 
   // Hero golden pointer spotlight
   const hero = document.getElementById("mHero");
