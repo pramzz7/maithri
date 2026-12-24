@@ -3908,23 +3908,14 @@ mark.hl {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.nav-minch::after {
-  content: "";
+.nav-minch-sheen {
   position: absolute;
   inset: 0;
   background: linear-gradient(110deg, transparent 22%, rgba(255, 224, 130, 0.16) 46%, rgba(255, 238, 185, 0.24) 50%, rgba(255, 224, 130, 0.12) 54%, transparent 78%);
   transform: translateX(-120%);
-  animation: minchBarShimmer 5.5s ease-in-out infinite;
   pointer-events: none;
-}
-
-@keyframes minchBarShimmer {
-  0%, 16% {
-    transform: translateX(-120%);
-  }
-  58%, 100% {
-    transform: translateX(120%);
-  }
+  z-index: 0;
+  will-change: transform;
 }
 
 .nav-minch:hover,
@@ -4280,8 +4271,7 @@ mark.hl {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-sparks span,
-  .btn-shine::after,
-  .nav-minch::after {
+  .btn-shine::after {
     animation: none !important;
   }
 }

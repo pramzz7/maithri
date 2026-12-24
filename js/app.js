@@ -1688,4 +1688,24 @@
     setProgress(0);
     requestAnimationFrame(tick);
   }
+
+  // --------------------------------------------------------------------------
+  // Minch Studio Bar — Gold Glare Sweep (runs smoothly on desktop & mobile)
+  // --------------------------------------------------------------------------
+  const minchSheen = document.querySelector(".nav-minch-sheen");
+  if (minchSheen && typeof minchSheen.animate === "function") {
+    minchSheen.animate(
+      [
+        { transform: "translateX(-120%)", offset: 0 },
+        { transform: "translateX(-120%)", offset: 0.16 },
+        { transform: "translateX(120%)", offset: 0.58 },
+        { transform: "translateX(120%)", offset: 1 },
+      ],
+      {
+        duration: 5500,
+        easing: "ease-in-out",
+        iterations: Infinity,
+      }
+    );
+  }
 })();
