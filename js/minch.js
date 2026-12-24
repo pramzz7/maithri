@@ -56,11 +56,13 @@
     const p = clamp01(scrolled / totalScroll);
 
     const logoP = easeOutCubic(clamp01(p / 0.68));
+    const vh = window.innerHeight;
     const isNarrow = window.innerWidth < 640;
-    const startScale = isNarrow ? 0.96 : 1.06;
-    const endScale = isNarrow ? 0.48 : 0.46;
+    const isShort = vh < 720;
+    const startScale = isShort ? 0.78 : isNarrow ? 0.92 : 1.04;
+    const endScale = isShort ? 0.36 : isNarrow ? 0.40 : 0.44;
     const scale = startScale + (endScale - startScale) * logoP;
-    const shiftUpPx = (isNarrow ? 195 : 192) * logoP;
+    const shiftUpPx = Math.min(vh * (isNarrow ? 0.255 : 0.24), isShort ? 148 : 190) * logoP;
     heroLogo.style.transform = `translate(-50%, calc(-50% - ${shiftUpPx.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
 
     if (heroRays) heroRays.style.opacity = (1 - logoP * 0.45).toFixed(3);
@@ -560,7 +562,7 @@
           }
         });
       },
-      { threshold: 0.32 }
+      { threshold: 0.22 }
     );
     document.querySelectorAll(".m-slide").forEach((el) => slideIO.observe(el));
   }

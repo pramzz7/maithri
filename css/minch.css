@@ -1519,7 +1519,7 @@ a {
 }
 
 /* ==========================================================================
-   Responsive
+   Responsive — Optimized for Phones, Short Viewports, Tablets & Desktops
    ========================================================================== */
 
 @media (min-width: 860px) {
@@ -1548,8 +1548,424 @@ a {
   }
 }
 
-@media (max-width: 520px) {
+/* Mobile & short-screen safety: never bounce/clip tall interactive slides */
+@media (max-width: 859px), (max-height: 700px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .m-snap-anchor,
+  .m-slide {
+    scroll-snap-stop: normal;
+  }
+
+  .m-slide {
+    min-height: auto;
+    padding: 72px 0 38px;
+  }
+
+  #room-studio {
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
+  #room-studio > .m-container {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .m-gallery-slide {
+    padding-bottom: 0;
+  }
+
+  .m-section-head {
+    margin-bottom: 20px;
+  }
+
+  .m-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    margin-bottom: 6px;
+  }
+
+  .m-heading {
+    font-size: clamp(1.7rem, 7vw, 2.35rem);
+    margin-bottom: 6px;
+  }
+
+  .m-sub {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .m-container {
+    padding: 0 14px;
+  }
+
+  /* Compact Hero for every phone height */
+  .m-hero-logo {
+    width: min(290px, 68vw);
+  }
+
+  .m-hero-reveal-stack {
+    padding-top: clamp(128px, 21vh, 178px);
+    padding-bottom: 10px;
+  }
+
+  .m-eyebrow {
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    font-size: 0.62rem;
+    gap: 6px;
+    letter-spacing: 0.12em;
+  }
+
+  .m-hero-title {
+    font-size: clamp(1.8rem, 7.6vw, 2.6rem);
+    margin-bottom: 10px;
+  }
+
+  .m-hero-sub {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    max-width: 340px;
+  }
+
+  .m-hero-actions {
+    margin-top: 18px;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .m-hero-actions .m-btn {
+    padding: 11px 18px;
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+  }
+
+  /* Compact Marquee */
+  .m-marquee {
+    padding: 9px 0;
+  }
+
+  .m-marquee-track {
+    font-size: 1.05rem;
+    gap: 18px;
+  }
+
+  /* Room Studio — fits cleanly on one phone screen */
+  .m-studio {
+    padding: 12px;
+    gap: 12px;
+    border-radius: 20px;
+  }
+
+  .m-room-wrap {
+    border-radius: 14px;
+  }
+
+  .m-room-hud {
+    padding: 6px 10px;
+    font-size: 0.62rem;
+    gap: 6px;
+  }
+
+  .m-studio-panel {
+    gap: 9px;
+  }
+
+  .m-switch-grid {
+    gap: 7px;
+  }
+
+  .m-switch {
+    padding: 9px 10px;
+    font-size: 0.74rem;
+    gap: 7px;
+    border-radius: 12px;
+  }
+
+  .m-master-row,
+  .m-tone-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .m-mini-btn,
+  .m-tone-pill {
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.63rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .m-btn-sm {
+    padding: 10px 16px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Fixture Showcase — compact tabs, stage & swatches */
+  .m-fixture-tabs {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .m-ftab {
+    padding: 7px 11px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+  }
+
+  .m-showcase {
+    padding: 14px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+
+  .m-showcase-stage {
+    min-height: 175px;
+    border-radius: 14px;
+  }
+
+  .m-showcase-svg {
+    width: 126px;
+    height: 126px;
+  }
+
+  .m-finish-badge {
+    font-size: 0.6rem;
+    padding: 3px 10px;
+    bottom: 8px;
+  }
+
+  .m-showcase-info {
+    gap: 10px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .m-tag-row {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .m-tag-row span {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+  }
+
+  .m-showcase-info h3 {
+    font-size: 1.65rem;
+  }
+
+  .m-showcase-info p {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .m-finish-picker {
+    width: 100%;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .m-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .m-swatch,
+  .m-light-btn {
+    justify-content: center;
+    padding: 6px 8px 6px 6px;
+    font-size: 0.68rem;
+    gap: 5px;
+  }
+
+  .m-swatch i,
+  .m-light-btn i {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+
+  .m-showcase-actions {
+    width: 100%;
+  }
+
+  .m-showcase-actions .m-btn {
+    width: 100%;
+  }
+
+  /* Before / After */
+  .m-compare {
+    border-radius: 16px;
+  }
+
+  .m-compare-label {
+    bottom: 8px;
+    padding: 3px 8px;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+  }
+
+  .m-compare-label.is-left {
+    left: 8px;
+  }
+
+  .m-compare-label.is-right {
+    right: 8px;
+  }
+
+  .m-compare-knob {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  /* Quick Recipe — keep 3 compact pills in one row on mobile! */
+  .m-space-chips {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .m-schip {
+    padding: 7px 12px;
+    font-size: 0.7rem;
+  }
+
+  .m-recipe {
+    padding: 14px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+
+  .m-recipe-visual {
+    border-radius: 14px;
+    aspect-ratio: 360 / 205;
+  }
+
+  .m-recipe-body {
+    gap: 12px;
+  }
+
   .m-recipe-pills {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .m-recipe-pills > div {
+    padding: 9px 5px;
+    border-radius: 10px;
+  }
+
+  .m-recipe-pills small {
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+
+  .m-recipe-pills strong {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .m-recipe-tip {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .m-spark-inline {
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  .m-spark-inline img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .m-spark-inline p {
+    font-size: 1.15rem;
+  }
+
+  /* Showroom CTA & Footer */
+  .m-cta-card {
+    padding: 32px 18px;
+    border-radius: 22px;
+  }
+
+  .m-cta-card .m-sub {
+    margin-bottom: 14px;
+  }
+
+  .m-cta-meta {
+    font-size: 0.74rem;
+  }
+
+  .m-footer {
+    padding: 30px 0 26px;
+  }
+
+  .m-footer-logo {
+    height: 28px;
+  }
+
+  .m-footer-line {
+    font-size: 0.76rem;
+  }
+
+  .m-footer-links {
+    font-size: 0.72rem;
+    gap: 8px;
+  }
+}
+
+/* Very small phones (<= 380px) */
+@media (max-width: 380px) {
+  .m-header-inner {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .m-brand img {
+    height: 22px;
+  }
+
+  .m-back-link {
+    padding: 5px 10px;
+    font-size: 0.62rem;
+  }
+
+  .m-hero-reveal-stack {
+    padding-top: 118px;
+  }
+
+  .m-mini-btn,
+  .m-tone-pill {
+    font-size: 0.58rem;
+  }
+
+  .m-recipe-pills strong {
+    font-size: 0.64rem;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .m-hero-scroll {
+    height: 170svh;
+  }
+
+  .m-hero-logo {
+    width: 190px;
+  }
+
+  .m-hero-reveal-stack {
+    padding-top: 98px;
   }
 }
