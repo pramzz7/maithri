@@ -703,6 +703,12 @@
       tags: ["Concealed", "Sleek Lines", "Wardrobe & Cove"],
       svg: '<svg viewBox="0 0 120 120"><path d="M16 40h88v12H16z"/><path d="M26 46h4M42 46h4M58 46h4M74 46h4M90 46h4" stroke="var(--fx-bulb)"/><path d="M24 58l-8 26M44 58l-4 30M60 58v32M76 58l4 30M96 58l8 26" stroke="var(--fx-ray)" opacity="0.62"/></svg>',
     },
+    track: {
+      title: "Track & Spot Lights",
+      line: "Adjustable directional spotlights for feature walls, framed art, kitchens, boutiques & modern living rooms.",
+      tags: ["Adjustable Aim", "Art & Wall Focus", "Modern"],
+      svg: '<svg viewBox="0 0 120 120"><path d="M14 28h92v8H14z"/><path d="M36 36v8M60 36v8M84 36v8"/><g><rect x="28" y="44" width="16" height="22" rx="4" transform="rotate(-14 36 55)"/><ellipse cx="33" cy="66" rx="6" ry="2.5" fill="var(--fx-bulb)" stroke="var(--fx-ray)" transform="rotate(-14 33 66)"/><path d="M27 70l-12 30M39 67l4 33" stroke="var(--fx-ray)" opacity="0.58"/></g><g><rect x="52" y="44" width="16" height="22" rx="4"/><ellipse cx="60" cy="67" rx="6" ry="2.5" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><path d="M54 71l-6 31M66 71l6 31" stroke="var(--fx-ray)" opacity="0.58"/></g><g><rect x="76" y="44" width="16" height="22" rx="4" transform="rotate(14 84 55)"/><ellipse cx="87" cy="66" rx="6" ry="2.5" fill="var(--fx-bulb)" stroke="var(--fx-ray)" transform="rotate(14 87 66)"/><path d="M81 67l-4 33M93 70l12 30" stroke="var(--fx-ray)" opacity="0.58"/></g></svg>',
+    },
   };
   const FINISH_NAMES = {
     gold: "Champagne Gold",
