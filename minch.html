@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=11">
-  <script src="js/minch.js?v=13" defer></script>
+  <link rel="stylesheet" href="css/minch.css?v=12">
+  <script src="js/minch.js?v=14" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -69,15 +69,23 @@
       <div class="m-snap-anchor m-hero-snap-end" id="slide-intro" data-slide="1" aria-hidden="true"></div>
       <div class="m-hero" id="mHero">
         <div class="m-hero-rays" id="mHeroRays" aria-hidden="true"></div>
+        <div class="m-hero-burst" id="mHeroBurst" aria-hidden="true"></div>
+        <div class="m-hero-rings" aria-hidden="true">
+          <span class="m-hero-ring" id="mRing1"></span>
+          <span class="m-hero-ring" id="mRing2"></span>
+        </div>
         <div class="m-hero-glow" aria-hidden="true"></div>
-        <div class="m-hero-motes" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
+        <div class="m-hero-motes" id="mHeroMotes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
         <div class="m-container m-hero-stage">
           <div class="m-hero-logo-anchor" id="mHeroLogo">
             <img class="m-hero-logo" src="assets/img/minch/logo-center-dark.png" alt="Minch — The Luminaries">
+            <span class="m-logo-aura" id="mLogoAura" aria-hidden="true"></span>
           </div>
+
+          <div class="m-hero-horizon" id="mHeroHorizon" aria-hidden="true"><i></i></div>
 
           <div class="m-hero-reveal-stack" id="mHeroStack">
             <p class="m-eyebrow m-stage-item" data-stage="0">

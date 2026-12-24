@@ -398,50 +398,146 @@ a {
 
 .m-hero-rays {
   position: absolute;
-  width: min(980px, 150vw);
+  width: min(1160px, 165vw);
   aspect-ratio: 1;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  background: repeating-conic-gradient(from 0deg, rgba(255, 204, 0, 0.065) 0deg 6deg, transparent 6deg 18deg);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 38%, transparent 68%);
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 38%, transparent 68%);
+  transform: translate(-50%, -50%) rotate(var(--ray-rot, 0deg)) scale(var(--ray-scale, 1));
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 210, 72, 0.085) 0deg 5deg,
+    transparent 5deg 15deg
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 38%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 38%, transparent 68%);
   pointer-events: none;
   z-index: 0;
-  animation: mRaysSpin 65s linear infinite;
+  will-change: transform, opacity;
 }
 
-@keyframes mRaysSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+/* Central ignition flash burst (scroll-driven) */
+.m-hero-burst {
+  position: absolute;
+  width: min(860px, 130vw);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.35);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 178, 0.52) 0%,
+    rgba(255, 200, 56, 0.24) 26%,
+    rgba(164, 118, 16, 0.08) 52%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+/* Twin expanding champagne-gold shockwave rings */
+.m-hero-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-hero-ring {
+  position: absolute;
+  width: min(360px, 78vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 218, 112, 0.72);
+  box-shadow:
+    0 0 28px rgba(255, 204, 0, 0.28),
+    inset 0 0 22px rgba(255, 204, 0, 0.16);
+  opacity: 0;
+  transform: scale(0.3);
+  will-change: transform, opacity;
+}
+
+.m-hero-ring:nth-child(2) {
+  border-width: 1px;
+  border-color: rgba(246, 240, 226, 0.45);
+}
+
+/* Golden aura directly beneath logo */
+.m-logo-aura {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 82, 0.34) 0%, transparent 66%);
+  filter: blur(22px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: -1;
+  will-change: transform, opacity;
+}
+
+/* Razor-thin horizontal gold horizon beam dividing docked logo & headline */
+.m-hero-horizon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(620px, 86vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 218, 112, 0.9), transparent);
+  box-shadow: 0 0 18px rgba(255, 204, 0, 0.55);
+  transform: translate(-50%, -88px) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.m-hero-horizon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: #fff3c4;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 14px rgba(255, 224, 120, 0.95);
+}
+
+@media (max-width: 767px) {
+  .m-hero-horizon {
+    transform: translate(-50%, -118px) scaleX(0);
+  }
 }
 
 .m-hero-motes {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .m-hero-motes span {
   position: absolute;
+  left: 50%;
+  top: 50%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.9), transparent 72%);
+  background: radial-gradient(circle, rgba(255, 232, 155, 0.95), transparent 72%);
   opacity: 0.4;
-  animation: mMote 10s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.m-hero-motes span:nth-child(1) { width: 6px; height: 6px; left: 16%; top: 26%; animation-delay: 0s; }
-.m-hero-motes span:nth-child(2) { width: 4px; height: 4px; left: 82%; top: 22%; animation-delay: -2s; }
-.m-hero-motes span:nth-child(3) { width: 8px; height: 8px; left: 24%; top: 72%; animation-delay: -4s; }
-.m-hero-motes span:nth-child(4) { width: 5px; height: 5px; left: 76%; top: 68%; animation-delay: -1.5s; }
-.m-hero-motes span:nth-child(5) { width: 4px; height: 4px; left: 52%; top: 14%; animation-delay: -3.2s; }
-.m-hero-motes span:nth-child(6) { width: 6px; height: 6px; left: 88%; top: 48%; animation-delay: -5s; }
-
-@keyframes mMote {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.22; }
-  50% { transform: translate3d(8px, -18px, 0); opacity: 0.65; }
-}
+.m-hero-motes span:nth-child(1) { width: 7px; height: 7px; --dx: -38vw; --dy: -24vh; }
+.m-hero-motes span:nth-child(2) { width: 5px; height: 5px; --dx: 36vw; --dy: -28vh; }
+.m-hero-motes span:nth-child(3) { width: 8px; height: 8px; --dx: -30vw; --dy: 26vh; }
+.m-hero-motes span:nth-child(4) { width: 6px; height: 6px; --dx: 32vw; --dy: 22vh; }
+.m-hero-motes span:nth-child(5) { width: 5px; height: 5px; --dx: -14vw; --dy: -34vh; }
+.m-hero-motes span:nth-child(6) { width: 6px; height: 6px; --dx: 42vw; --dy: 2vh; }
+.m-hero-motes span:nth-child(7) { width: 4px; height: 4px; --dx: -42vw; --dy: -2vh; }
+.m-hero-motes span:nth-child(8) { width: 7px; height: 7px; --dx: 12vw; --dy: 32vh; }
 
 .m-hero-stage {
   position: relative;
