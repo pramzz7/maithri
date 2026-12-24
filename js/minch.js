@@ -686,7 +686,7 @@
       svg: '<svg viewBox="0 0 120 120"><path d="M60 8v22M24 44c0 24 72 24 72 0M60 30v26M24 44v-8M96 44v-8M42 54v16M78 54v16M60 58v22"/><circle cx="42" cy="74" r="5" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><circle cx="78" cy="74" r="5" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><circle cx="60" cy="86" r="7" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><path d="M36 96l-4 8M60 98v9M84 96l4 8" stroke="var(--fx-ray)" opacity="0.6"/></svg>',
     },
     pendant: {
-      title: "Pendants & Hanging",
+      title: "Hanging Lights",
       line: "Linear dining pendants, alabaster drops & clusters that frame dining tables and kitchen islands.",
       tags: ["Dining Focal", "Clusters", "Every Budget"],
       svg: '<svg viewBox="0 0 120 120"><path d="M32 8v34M60 8v54M88 8v28"/><path d="M20 52c0-8 5-12 12-12s12 4 12 12zM46 72c0-9 6-13 14-13s14 4 14 13zM76 46c0-8 5-12 12-12s12 4 12 12z"/><circle cx="32" cy="54" r="3" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><circle cx="60" cy="74" r="4" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><circle cx="88" cy="48" r="3" fill="var(--fx-bulb)" stroke="var(--fx-ray)"/><path d="M24 62l-5 14M40 62l5 14M50 84l-6 14M70 84l6 14M80 56l-4 12M96 56l4 12" stroke="var(--fx-ray)" opacity="0.45"/></svg>',
@@ -698,7 +698,7 @@
       svg: '<svg viewBox="0 0 120 120"><rect x="28" y="34" width="12" height="52" rx="4"/><path d="M40 60h18M58 40h28l10 38H52z"/><path d="M62 28l-4-10M72 26v-12M82 28l4-10M62 90l-4 12M72 92v12M82 90l4 12" stroke="var(--fx-ray)" opacity="0.72"/></svg>',
     },
     profile: {
-      title: "Cove & Profiles",
+      title: "Profiles & Strips",
       line: "Seamless aluminum profiles, flexible strips & recessed lines for false ceilings, wardrobes, TV walls & stairs.",
       tags: ["Concealed", "Sleek Lines", "Wardrobe & Cove"],
       svg: '<svg viewBox="0 0 120 120"><path d="M16 40h88v12H16z"/><path d="M26 46h4M42 46h4M58 46h4M74 46h4M90 46h4" stroke="var(--fx-bulb)"/><path d="M24 58l-8 26M44 58l-4 30M60 58v32M76 58l4 30M96 58l8 26" stroke="var(--fx-ray)" opacity="0.62"/></svg>',
