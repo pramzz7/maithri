@@ -16,8 +16,8 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/img/logo.jpg">
   <link rel="icon" href="assets/img/logo.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=15">
-  <script src="js/app.js?v=10" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <script src="js/app.js?v=11" defer></script>
 </head>
 <body>
   <!-- Branded Opening Loader -->
@@ -822,12 +822,13 @@
           <div class="helper-head">
             <span class="shop-eyebrow">Interactive Guide</span>
             <h2>Not sure what to pick?</h2>
-            <p class="section-sub">Pick the right fan size or estimate BLDC energy savings in seconds.</p>
+            <p class="section-sub">Pick the right fan size, check BLDC savings, or look up standard wire gauge in seconds.</p>
           </div>
 
           <div class="helper-tabs" role="tablist" aria-label="Helper tools">
             <button type="button" class="pill is-active" role="tab" aria-selected="true" data-helper-tab="fan">Fan size</button>
             <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="bldc">BLDC savings</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-helper-tab="wire">Wire gauge</button>
           </div>
 
           <div class="helper-panel is-active" data-helper-panel="fan">
@@ -892,6 +893,24 @@
               </div>
             </div>
             <p class="bldc-disclaimer">Note: Figures such as hours used per day (~8 hrs), electricity rate (~₹8/unit), and fan wattage (75W regular vs 28W BLDC) are taken as averages; actual savings may vary.</p>
+          </div>
+
+          <div class="helper-panel" data-helper-panel="wire" hidden>
+            <div class="helper-grid">
+              <div class="choice-group" role="group" aria-label="Circuit or appliance load">
+                <button type="button" class="choice-card is-active" data-wire-load="lights"><strong>Lights &amp; fans</strong><span>Everyday ceiling points</span></button>
+                <button type="button" class="choice-card" data-wire-load="sockets"><strong>Regular sockets</strong><span>TV, chargers &amp; 6A points</span></button>
+                <button type="button" class="choice-card" data-wire-load="heavy"><strong>Geyser / AC / Mixer</strong><span>16A heavy power points</span></button>
+                <button type="button" class="choice-card" data-wire-load="main"><strong>Main line / DB feeder</strong><span>Meter to main board</span></button>
+              </div>
+              <div class="helper-result wire-result" id="wireResult">
+                <span class="wire-mcb" id="wireMcb">Typical MCB: 6A</span>
+                <strong>Recommended: 1.0 sq mm copper wire</strong>
+                <span>Standard for lighting and ceiling fan circuits. Ask about Finolex &amp; KEI FR / FRLSH coils.</span>
+                <a class="btn wa sm" id="wireWaLink" href="https://wa.me/919449324436?text=Hello%2C%20please%20share%20price%20and%20availability%20of%201.0%20sq%20mm%20copper%20wire%20(Finolex%20%2F%20KEI)." target="_blank" rel="noopener">Ask on WhatsApp</a>
+              </div>
+            </div>
+            <p class="bldc-disclaimer">Note: General thumb-rule guide only. Always confirm final wire gauge and MCB rating with your electrician based on load and cable length.</p>
           </div>
         </section>
 

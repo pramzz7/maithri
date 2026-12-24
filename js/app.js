@@ -1283,6 +1283,50 @@
   bldcFansInput?.addEventListener("input", updateBldcSavings);
   updateBldcSavings();
 
+  // Wire Gauge Cheat-Sheet
+  const WIRE_DATA = {
+    lights: {
+      title: "Recommended: 1.0 sq mm copper wire",
+      mcb: "Typical MCB: 6A",
+      desc: "Standard for lighting and ceiling fan circuits. Ask about Finolex & KEI FR / FRLSH coils.",
+      wa: "Hello, please share price and availability of 1.0 sq mm copper wire (Finolex / KEI).",
+    },
+    sockets: {
+      title: "Recommended: 1.5 sq mm copper wire",
+      mcb: "Typical MCB: 10A",
+      desc: "Great for regular 6A sockets powering TVs, phone chargers, routers, and table fans.",
+      wa: "Hello, please share price and availability of 1.5 sq mm copper wire (Finolex / KEI).",
+    },
+    heavy: {
+      title: "Recommended: 2.5 sq mm copper wire",
+      mcb: "Typical MCB: 16A–20A",
+      desc: "Built for heavy 16A power points like geysers, split ACs, microwaves, induction cooktops & mixers.",
+      wa: "Hello, please share price and availability of 2.5 sq mm copper wire (Finolex / KEI).",
+    },
+    main: {
+      title: "Recommended: 4.0–6.0+ sq mm copper wire",
+      mcb: "Typical MCB: 25A–32A+",
+      desc: "Used for main feeder lines from the meter to the distribution board (depends on total home load).",
+      wa: "Hello, please share price and availability of 4.0 / 6.0 sq mm copper wire (Finolex / KEI).",
+    },
+  };
+
+  const wireResult = document.getElementById("wireResult");
+  const wireMcb = document.getElementById("wireMcb");
+  const wireWaLink = document.getElementById("wireWaLink");
+  document.querySelectorAll("[data-wire-load]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-wire-load") || "lights";
+      const data = WIRE_DATA[key];
+      if (!data || !wireResult) return;
+      document.querySelectorAll("[data-wire-load]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (wireMcb) wireMcb.textContent = data.mcb;
+      wireResult.querySelector("strong").textContent = data.title;
+      wireResult.querySelector("span:not(.wire-mcb)").textContent = data.desc;
+      if (wireWaLink) wireWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.wa)}`;
+    });
+  });
+
   // --------------------------------------------------------------------------
   // Native Share Button (Web Share API on mobile + Copy fallback on desktop)
   // --------------------------------------------------------------------------

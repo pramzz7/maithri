@@ -3336,6 +3336,19 @@ mark.hl {
   color: var(--text-subtle);
 }
 
+.wire-mcb {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border: 1px solid rgba(207, 17, 24, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+}
+
 .helper-grid {
   display: grid;
   gap: 16px;
