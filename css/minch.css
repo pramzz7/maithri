@@ -953,7 +953,9 @@ a {
 
 .m-showcase {
   --fx-metal: #e6be58;
-  --fx-glow: rgba(255, 204, 0, 0.28);
+  --fx-glow: rgba(255, 204, 0, 0.3);
+  --fx-bulb: #fff0b8;
+  --fx-ray: #ffd260;
   display: grid;
   gap: 24px;
   padding: 22px;
@@ -965,12 +967,28 @@ a {
 
 .m-showcase[data-finish="brass"] {
   --fx-metal: #c28a38;
-  --fx-glow: rgba(209, 154, 71, 0.26);
 }
 
 .m-showcase[data-finish="black"] {
   --fx-metal: #605b54;
-  --fx-glow: rgba(255, 224, 150, 0.2);
+}
+
+.m-showcase[data-light="warm"] {
+  --fx-glow: rgba(255, 196, 70, 0.32);
+  --fx-bulb: #ffecb0;
+  --fx-ray: #ffcf5c;
+}
+
+.m-showcase[data-light="neutral"] {
+  --fx-glow: rgba(255, 240, 204, 0.26);
+  --fx-bulb: #fffcf0;
+  --fx-ray: #f2e4c2;
+}
+
+.m-showcase[data-light="cool"] {
+  --fx-glow: rgba(164, 218, 255, 0.3);
+  --fx-bulb: #f0f9ff;
+  --fx-ray: #a6d8ff;
 }
 
 .m-showcase-stage {
@@ -980,9 +998,44 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle 160px at 50% 42%, var(--fx-glow), transparent 70%), #080705;
+  background: radial-gradient(circle 168px at 50% 42%, var(--fx-glow), transparent 70%), #080705;
   border: 1px solid rgba(230, 190, 88, 0.14);
   overflow: hidden;
+  transition: background 0.35s ease;
+}
+
+.m-light-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 190, 88, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--m-muted);
+  font-family: var(--m-font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.m-light-btn i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.m-light-btn:hover {
+  border-color: rgba(230, 190, 88, 0.5);
+  color: var(--m-ivory);
+}
+
+.m-light-btn.is-active {
+  border-color: var(--m-gold);
+  background: rgba(230, 190, 88, 0.14);
+  color: var(--m-ivory);
 }
 
 .m-showcase-svg {

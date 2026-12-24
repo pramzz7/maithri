@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=6">
-  <script src="js/minch.js?v=6" defer></script>
+  <link rel="stylesheet" href="css/minch.css?v=7">
+  <script src="js/minch.js?v=7" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -326,11 +326,11 @@
           <button type="button" class="m-ftab" role="tab" aria-selected="false" data-fixture="profile">Cove &amp; Profiles</button>
         </div>
 
-        <div class="m-showcase m-reveal" id="mShowcase" data-finish="gold">
+        <div class="m-showcase m-reveal" id="mShowcase" data-finish="gold" data-light="warm">
           <div class="m-showcase-stage">
             <div class="m-showcase-halo" aria-hidden="true"></div>
             <div class="m-showcase-svg" id="mFixtureSvg" aria-hidden="true"></div>
-            <span class="m-finish-badge" id="mFinishBadge">Champagne Gold</span>
+            <span class="m-finish-badge" id="mFinishBadge">Champagne Gold · Warm 3000K</span>
           </div>
 
           <div class="m-showcase-info">
@@ -357,8 +357,23 @@
               </div>
             </div>
 
+            <div class="m-finish-picker">
+              <span class="m-control-label">Light colour</span>
+              <div class="m-swatches" role="group" aria-label="Light colour temperature">
+                <button type="button" class="m-light-btn is-active" data-fx-light="warm" aria-label="Warm 3000K">
+                  <i style="background:radial-gradient(circle,#fff2bd,#f5a623)"></i><span>Warm</span>
+                </button>
+                <button type="button" class="m-light-btn" data-fx-light="neutral" aria-label="Neutral 4000K">
+                  <i style="background:radial-gradient(circle,#fffdf4,#e8d9b5)"></i><span>Neutral</span>
+                </button>
+                <button type="button" class="m-light-btn" data-fx-light="cool" aria-label="Cool 6500K">
+                  <i style="background:radial-gradient(circle,#ffffff,#9cd4ff)"></i><span>Cool</span>
+                </button>
+              </div>
+            </div>
+
             <div class="m-showcase-actions">
-              <a class="m-btn m-btn-gold m-btn-sm" id="mFixtureWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20Chandeliers%20in%20Champagne%20Gold%20finish." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+              <a class="m-btn m-btn-gold m-btn-sm" id="mFixtureWa" href="https://wa.me/919449324436?text=Hello%20Minch%2C%20please%20share%20Chandeliers%20in%20Champagne%20Gold%20finish%20with%20Warm%20(3000K)%20light." target="_blank" rel="noopener">Enquire on WhatsApp</a>
             </div>
           </div>
         </div>
