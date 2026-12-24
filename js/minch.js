@@ -848,9 +848,9 @@
     cove: "Cove Strip",
   };
   const TONE_LABELS = {
-    candle: "2700K Candle",
-    warm: "3000K Warm",
-    neutral: "4000K Neutral",
+    warm: "3K (Warm)",
+    neutral: "4K (Neutral)",
+    cool: "6K (Cool)",
   };
   const lightsOn = { chandelier: true, pendant: true, sconce: true, cove: true };
   let studioTone = "warm";
@@ -927,7 +927,7 @@
     lightsOn.pendant = true;
     lightsOn.sconce = true;
     lightsOn.cove = true;
-    studioTone = "candle";
+    studioTone = "warm";
     if (dimSlider) dimSlider.value = "55";
     syncStudio();
   });

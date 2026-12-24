@@ -828,12 +828,16 @@ a {
   box-shadow: 0 28px 66px rgba(0, 0, 0, 0.65);
 }
 
-.m-studio[data-tone="candle"] {
-  --r-color: #ffb142;
+.m-studio[data-tone="warm"] {
+  --r-color: #ffca63;
 }
 
 .m-studio[data-tone="neutral"] {
-  --r-color: #f4efe4;
+  --r-color: #fff0cc;
+}
+
+.m-studio[data-tone="cool"] {
+  --r-color: #b7dcff;
 }
 
 .m-room-wrap {
