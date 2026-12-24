@@ -80,20 +80,38 @@
         return;
       }
       btn.style.transition = "none";
+      const isPrimary = i === 0;
       const a = btn.animate(
         [
-          { opacity: 0, transform: "translateY(14px) scale(0.92)", filter: "blur(6px)" },
-          { opacity: 1, transform: "translateY(0px) scale(1)", filter: "blur(0px)" },
+          {
+            opacity: 0.2,
+            clipPath: "inset(0% 50% 0% 50% round 999px)",
+            boxShadow: isPrimary ? "0 0 0px rgba(255, 211, 77, 0)" : "0 0 0px rgba(255, 211, 77, 0)",
+          },
+          {
+            opacity: 1,
+            clipPath: "inset(0% 0% 0% 0% round 999px)",
+            boxShadow: isPrimary
+              ? "0 12px 34px rgba(255, 204, 0, 0.42)"
+              : "0 0 24px rgba(230, 190, 88, 0.22)",
+            offset: 0.72,
+          },
+          {
+            opacity: 1,
+            clipPath: "inset(0% 0% 0% 0% round 999px)",
+            boxShadow: isPrimary ? "0 12px 28px rgba(230, 190, 88, 0.22)" : "none",
+          },
         ],
         {
-          duration: 540,
-          delay: i * 95,
+          duration: 720,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "both",
         }
       );
       a.onfinish = () => {
         btn.style.opacity = "1";
+        btn.style.clipPath = "";
+        btn.style.boxShadow = "";
         btn.style.transition = "";
         a.cancel();
       };
@@ -105,6 +123,8 @@
     buttonsShown = false;
     heroActionBtns.forEach((btn) => {
       btn.style.opacity = "0";
+      btn.style.clipPath = "";
+      btn.style.boxShadow = "";
       btn.style.transform = "";
       btn.style.filter = "";
     });
