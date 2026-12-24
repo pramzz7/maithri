@@ -60,20 +60,157 @@
     [-0.14, -0.34], [0.42, 0.02], [-0.42, -0.02], [0.12, 0.32],
   ];
 
-  // Continuous slow ray rotation blended with dramatic scroll twist
+  // Continuous slow ray rotation blended with dramatic ignition twist
   let ambientDeg = 0;
   let lastRayT = null;
-  let currentScrollP = 0;
+  let animP = 0;       // currently rendered progress (0 = solo logo, 1 = full hero)
+  let targetP = 0;     // desired state (0 or 1)
+  let heroAnimStart = null;
+  let heroAnimFrom = 0;
+  let heroAnimDur = 1280;
+  let heroAnimRaf = null;
+
+  function renderHeroProgress(p) {
+    if (!heroLogo) return;
+
+    // 1. Giant Logo: 3D depth tilt + surge aura + soaring shrink-and-dock
+    const logoP = easeInOutCubic(clamp01(p / 0.68));
+    const isPhone = window.innerWidth < 768;
+    const vh = window.innerHeight;
+    const startScale = isPhone ? (vh < 720 ? 0.78 : 0.92) : 1.06;
+    const endScale = isPhone ? (vh < 720 ? 0.36 : 0.40) : 0.46;
+    const dip = -bell(p, 0.16, 0.13) * 0.05; // theatrical pull-back before ascending
+    const scale = startScale + (endScale - startScale) * logoP + dip;
+    const shiftUpPx = (isPhone ? Math.min(vh * 0.255, vh < 720 ? 148 : 190) : 192) * logoP;
+    const tiltX = bell(p, 0.26, 0.2) * 20;
+    heroLogo.style.transform =
+      `translate(-50%, calc(-50% - ${shiftUpPx.toFixed(1)}px)) perspective(900px) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+    if (logoAura) {
+      const auraPeak = 0.4 + bell(p, 0.22, 0.2) * 0.6 - logoP * 0.18;
+      logoAura.style.opacity = clamp01(auraPeak).toFixed(3);
+      logoAura.style.transform = `scale(${(0.92 + bell(p, 0.22, 0.2) * 0.62).toFixed(3)})`;
+    }
+
+    // 2. Central golden ignition burst
+    if (heroBurst) {
+      const bPeak = bell(p, 0.26, 0.22);
+      heroBurst.style.opacity = (bPeak * 0.95).toFixed(3);
+      heroBurst.style.transform = `translate(-50%, -50%) scale(${(0.35 + p * 1.18).toFixed(3)})`;
+    }
+
+    // 3. Twin champagne-gold shockwave rings exploding outward
+    if (ring1) {
+      const rp1 = clamp01((p - 0.02) / 0.56);
+      const r1Op = Math.sin(rp1 * Math.PI) * 0.95;
+      ring1.style.opacity = (rp1 > 0 && rp1 < 1 ? r1Op : 0).toFixed(3);
+      ring1.style.transform = `scale(${(0.34 + easeOutCubic(rp1) * 2.65).toFixed(3)})`;
+    }
+    if (ring2) {
+      const rp2 = clamp01((p - 0.14) / 0.56);
+      const r2Op = Math.sin(rp2 * Math.PI) * 0.78;
+      ring2.style.opacity = (rp2 > 0 && rp2 < 1 ? r2Op : 0).toFixed(3);
+      ring2.style.transform = `scale(${(0.28 + easeOutCubic(rp2) * 3.05).toFixed(3)})`;
+    }
+
+    // 4. Radial starburst golden mote explosion
+    const vw = window.innerWidth;
+    heroMotes.forEach((mote, i) => {
+      const [vx, vy] = moteVectors[i] || [0.3, -0.2];
+      const baseSpread = 0.42 + easeOutCubic(p) * 1.18;
+      const mx = vx * vw * baseSpread;
+      const my = vy * vh * baseSpread;
+      const mScale = 0.75 + bell(p, 0.32, 0.28) * 1.2;
+      mote.style.transform = `translate(${mx.toFixed(1)}px, ${my.toFixed(1)}px) scale(${mScale.toFixed(2)})`;
+      mote.style.opacity = (0.28 + bell(p, 0.28, 0.28) * 0.72).toFixed(3);
+    });
+
+    // 5. Razor-thin golden horizon beam slicing outward under docked logo
+    if (heroHorizon) {
+      const hp = rangeP(p, 0.32, 0.74);
+      const hY = isPhone ? -118 : -88;
+      heroHorizon.style.transform = `translate(-50%, ${hY}px) scaleX(${hp.toFixed(3)})`;
+      heroHorizon.style.opacity = (hp * 0.94).toFixed(3);
+    }
+
+    // Fade scroll cue right as ignition starts
+    if (scrollCue) {
+      const cueOpacity = 1 - clamp01(p / 0.16);
+      scrollCue.style.opacity = cueOpacity.toFixed(3);
+      scrollCue.style.pointerEvents = cueOpacity > 0.2 ? "auto" : "none";
+    }
+
+    // 6. Choreographed reveal of hero copy (blur-to-sharp + scale + magnetic buttons!)
+    const p0 = rangeP(p, 0.30, 0.62);
+    if (stageItems[0]) {
+      stageItems[0].style.opacity = p0.toFixed(3);
+      stageItems[0].style.filter = p0 >= 0.995 ? "" : `blur(${((1 - p0) * 8).toFixed(1)}px)`;
+      stageItems[0].style.transform = p0 >= 0.995 ? "" : `translateY(${((1 - p0) * 26).toFixed(1)}px) scale(${(0.9 + p0 * 0.1).toFixed(3)})`;
+    }
+    const p1 = rangeP(p, 0.38, 0.76);
+    if (stageItems[1]) {
+      stageItems[1].style.opacity = p1.toFixed(3);
+      stageItems[1].style.filter = p1 >= 0.995 ? "" : `blur(${((1 - p1) * 14).toFixed(1)}px)`;
+      stageItems[1].style.transform = p1 >= 0.995 ? "" : `translateY(${((1 - p1) * 28).toFixed(1)}px) scale(${(1.12 - p1 * 0.12).toFixed(3)})`;
+    }
+    const p2 = rangeP(p, 0.50, 0.86);
+    if (stageItems[2]) {
+      stageItems[2].style.opacity = p2.toFixed(3);
+      stageItems[2].style.filter = p2 >= 0.995 ? "" : `blur(${((1 - p2) * 8).toFixed(1)}px)`;
+      stageItems[2].style.transform = p2 >= 0.995 ? "" : `translateY(${((1 - p2) * 24).toFixed(1)}px)`;
+    }
+    const p3 = rangeP(p, 0.60, 0.96);
+    if (stageItems[3]) {
+      stageItems[3].style.opacity = p3.toFixed(3);
+      stageItems[3].style.transform = p3 >= 0.995 ? "" : `translateY(${((1 - p3) * 18).toFixed(1)}px)`;
+    }
+    if (heroActionBtns[0]) {
+      heroActionBtns[0].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * -38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
+    }
+    if (heroActionBtns[1]) {
+      heroActionBtns[1].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * 38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
+    }
+
+    heroStack?.classList.toggle("is-interactive", p > 0.64);
+  }
+
+  function stepHeroAnim(now) {
+    if (heroAnimStart === null) heroAnimStart = now;
+    const t = clamp01((now - heroAnimStart) / heroAnimDur);
+    // Slight smooth glide so every single shockwave & flare reads clearly
+    const eased = easeInOutCubic(t);
+    animP = heroAnimFrom + (targetP - heroAnimFrom) * eased;
+    renderHeroProgress(animP);
+    if (t < 1) {
+      heroAnimRaf = requestAnimationFrame(stepHeroAnim);
+    } else {
+      animP = targetP;
+      renderHeroProgress(animP);
+      heroAnimRaf = null;
+    }
+  }
+
+  function playHeroTo(goal) {
+    if (goal === targetP) return;
+    targetP = goal;
+    heroAnimFrom = animP;
+    heroAnimStart = null;
+    heroAnimDur = goal === 1 ? 1320 : 760; // majestic 1.32s ignite forward, brisk 0.76s rewind
+    if (heroAnimRaf === null) {
+      heroAnimRaf = requestAnimationFrame(stepHeroAnim);
+    }
+  }
+
   function tickHeroRays(now) {
     if (lastRayT !== null) {
       ambientDeg = (ambientDeg + Math.min(now - lastRayT, 40) * 0.006) % 360;
     }
     lastRayT = now;
     if (heroRays) {
-      const twist = easeInOutCubic(currentScrollP) * 52;
-      const rScale = 1 + bell(currentScrollP, 0.32, 0.28) * 0.36;
+      const twist = easeInOutCubic(animP) * 52;
+      const rScale = 1 + bell(animP, 0.3, 0.28) * 0.38;
       heroRays.style.transform = `translate(-50%, -50%) rotate(${(ambientDeg + twist).toFixed(2)}deg) scale(${rScale.toFixed(3)})`;
-      const rayOp = 0.62 + bell(currentScrollP, 0.28, 0.26) * 0.38 - currentScrollP * 0.28;
+      const rayOp = 0.62 + bell(animP, 0.26, 0.26) * 0.38 - animP * 0.28;
       heroRays.style.opacity = clamp01(rayOp).toFixed(3);
     }
     requestAnimationFrame(tickHeroRays);
@@ -87,118 +224,25 @@
     if (scrollBar) scrollBar.style.transform = `scaleX(${sp.toFixed(4)})`;
     mHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
 
-    // Hero cinematic scroll choreography (0 -> 1)
-    if (!heroScroll || !heroLogo) return;
+    if (!heroScroll) return;
+    const isPhone = window.innerWidth < 768;
     const totalScroll = Math.max(1, heroScroll.offsetHeight - window.innerHeight);
     const rect = heroScroll.getBoundingClientRect();
     const scrolled = Math.max(0, -rect.top);
-    const p = clamp01(scrolled / totalScroll);
-    currentScrollP = p;
+    const rawP = clamp01(scrolled / totalScroll);
 
-    // 1. Giant Logo: 3D depth tilt + surge aura + soaring shrink-and-dock
-    const logoP = easeInOutCubic(clamp01(p / 0.68));
-    const isPhone = window.innerWidth < 768;
-    const vh = window.innerHeight;
-    const startScale = isPhone ? (vh < 720 ? 0.78 : 0.92) : 1.06;
-    const endScale = isPhone ? (vh < 720 ? 0.36 : 0.40) : 0.46;
-    const dip = -bell(p, 0.18, 0.14) * 0.04; // brief theatrical pull-back before ascending
-    const scale = startScale + (endScale - startScale) * logoP + dip;
-    const shiftUpPx = (isPhone ? Math.min(vh * 0.255, vh < 720 ? 148 : 190) : 192) * logoP;
-    const tiltX = bell(p, 0.28, 0.2) * 18;
-    heroLogo.style.transform =
-      `translate(-50%, calc(-50% - ${shiftUpPx.toFixed(1)}px)) perspective(900px) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-
-    if (logoAura) {
-      const auraPeak = 0.4 + bell(p, 0.24, 0.2) * 0.6 - logoP * 0.18;
-      logoAura.style.opacity = clamp01(auraPeak).toFixed(3);
-      logoAura.style.transform = `scale(${(0.92 + bell(p, 0.24, 0.2) * 0.58).toFixed(3)})`;
+    if (isPhone) {
+      // On phones, touch-dragging scrubs smoothly (or triggers cleanly once past 22%)
+      if (rawP >= 0.22) playHeroTo(1);
+      else if (rawP <= 0.12) playHeroTo(0);
+    } else {
+      // On mouse wheel, trigger the FULL 0 -> 1 cinema reel the instant you scroll down!
+      if (rawP >= 0.15) playHeroTo(1);
+      else if (rawP <= 0.08) playHeroTo(0);
     }
-
-    // 2. Central golden ignition burst
-    if (heroBurst) {
-      const bPeak = bell(p, 0.28, 0.22);
-      heroBurst.style.opacity = (bPeak * 0.92).toFixed(3);
-      heroBurst.style.transform = `translate(-50%, -50%) scale(${(0.35 + p * 1.15).toFixed(3)})`;
-    }
-
-    // 3. Twin champagne-gold shockwave rings exploding outward
-    if (ring1) {
-      const rp1 = clamp01((p - 0.04) / 0.58);
-      const r1Op = Math.sin(rp1 * Math.PI) * 0.92;
-      ring1.style.opacity = (rp1 > 0 && rp1 < 1 ? r1Op : 0).toFixed(3);
-      ring1.style.transform = `scale(${(0.38 + easeOutCubic(rp1) * 2.55).toFixed(3)})`;
-    }
-    if (ring2) {
-      const rp2 = clamp01((p - 0.16) / 0.58);
-      const r2Op = Math.sin(rp2 * Math.PI) * 0.72;
-      ring2.style.opacity = (rp2 > 0 && rp2 < 1 ? r2Op : 0).toFixed(3);
-      ring2.style.transform = `scale(${(0.32 + easeOutCubic(rp2) * 2.95).toFixed(3)})`;
-    }
-
-    // 4. Radial starburst golden mote explosion
-    const vw = window.innerWidth;
-    heroMotes.forEach((mote, i) => {
-      const [vx, vy] = moteVectors[i] || [0.3, -0.2];
-      const baseSpread = 0.42 + easeOutCubic(p) * 1.15;
-      const mx = vx * vw * baseSpread;
-      const my = vy * vh * baseSpread;
-      const mScale = 0.75 + bell(p, 0.34, 0.28) * 1.15;
-      mote.style.transform = `translate(${mx.toFixed(1)}px, ${my.toFixed(1)}px) scale(${mScale.toFixed(2)})`;
-      mote.style.opacity = (0.28 + bell(p, 0.3, 0.28) * 0.72).toFixed(3);
-    });
-
-    // 5. Razor-thin golden horizon beam slicing outward under docked logo
-    if (heroHorizon) {
-      const hp = rangeP(p, 0.30, 0.72);
-      const hY = isPhone ? -118 : -88;
-      heroHorizon.style.transform = `translate(-50%, ${hY}px) scaleX(${hp.toFixed(3)})`;
-      heroHorizon.style.opacity = (hp * 0.92).toFixed(3);
-    }
-
-    // Fade scroll cue right as scrolling begins
-    if (scrollCue) {
-      const cueOpacity = 1 - clamp01(p / 0.14);
-      scrollCue.style.opacity = cueOpacity.toFixed(3);
-      scrollCue.style.pointerEvents = cueOpacity > 0.2 ? "auto" : "none";
-    }
-
-    // 6. Choreographed reveal of hero copy (blur-to-sharp + scale + magnetic buttons!)
-    // [0] eyebrow
-    const p0 = rangeP(p, 0.28, 0.60);
-    if (stageItems[0]) {
-      stageItems[0].style.opacity = p0.toFixed(3);
-      stageItems[0].style.filter = `blur(${((1 - p0) * 8).toFixed(1)}px)`;
-      stageItems[0].style.transform = `translateY(${((1 - p0) * 26).toFixed(1)}px) scale(${(0.9 + p0 * 0.1).toFixed(3)})`;
-    }
-    // [1] headline — dramatic zoom-in + golden focus resolve
-    const p1 = rangeP(p, 0.36, 0.74);
-    if (stageItems[1]) {
-      stageItems[1].style.opacity = p1.toFixed(3);
-      stageItems[1].style.filter = `blur(${((1 - p1) * 14).toFixed(1)}px)`;
-      stageItems[1].style.transform = `translateY(${((1 - p1) * 28).toFixed(1)}px) scale(${(1.12 - p1 * 0.12).toFixed(3)})`;
-    }
-    // [2] subtitle — gentle drift + unblur
-    const p2 = rangeP(p, 0.48, 0.84);
-    if (stageItems[2]) {
-      stageItems[2].style.opacity = p2.toFixed(3);
-      stageItems[2].style.filter = `blur(${((1 - p2) * 8).toFixed(1)}px)`;
-      stageItems[2].style.transform = `translateY(${((1 - p2) * 24).toFixed(1)}px)`;
-    }
-    // [3] actions wrapper + magnetic split-in buttons!
-    const p3 = rangeP(p, 0.58, 0.94);
-    if (stageItems[3]) {
-      stageItems[3].style.opacity = p3.toFixed(3);
-      stageItems[3].style.transform = `translateY(${((1 - p3) * 18).toFixed(1)}px)`;
-    }
-    if (heroActionBtns[0]) {
-      heroActionBtns[0].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * -38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
-    }
-    if (heroActionBtns[1]) {
-      heroActionBtns[1].style.transform = p3 >= 0.995 ? "" : `translateX(${((1 - p3) * 38).toFixed(1)}px) scale(${(0.9 + p3 * 0.1).toFixed(3)})`;
-    }
-
-    heroStack?.classList.toggle("is-interactive", p > 0.62);
   }
+
+  renderHeroProgress(0);
 
   let rafPending = false;
   function scheduleScroll() {
@@ -211,7 +255,10 @@
   }
 
   window.addEventListener("scroll", scheduleScroll, { passive: true });
-  window.addEventListener("resize", scheduleScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    renderHeroProgress(animP);
+    scheduleScroll();
+  }, { passive: true });
   updateOnScroll();
 
   scrollCue?.addEventListener("click", () => {
