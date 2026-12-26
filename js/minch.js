@@ -10,7 +10,7 @@
   // Paste your deployed Google Apps Script Web App URL (ending in /exec) below.
   // Setup guide: docs/minch-coupon-apps-script.gs
   // Leave blank ("") to run in clearly-labeled Preview / Demo mode.
-  const COUPON_API_URL = "";
+  const COUPON_API_URL = "https://script.google.com/macros/s/AKfycbx6UyQUYY_9IYM881h30pIaT1RSiuj8QmFi9Tdd2CgSQNpl1H5kh32LMDefkJmJSkB-Bw/exec";
   const canAnimate = typeof Element.prototype.animate === "function";
 
   function animateIn(el, { y = 24, scale = 1, duration = 600, delay = 0 } = {}) {
