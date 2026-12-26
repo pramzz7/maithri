@@ -7,6 +7,10 @@
   "use strict";
 
   const WA_NUMBER = "919449324436";
+  // Paste your deployed Google Apps Script Web App URL (ending in /exec) below.
+  // Setup guide: docs/minch-coupon-apps-script.gs
+  // Leave blank ("") to run in clearly-labeled Preview / Demo mode.
+  const COUPON_API_URL = "";
   const canAnimate = typeof Element.prototype.animate === "function";
 
   function animateIn(el, { y = 24, scale = 1, duration = 600, delay = 0 } = {}) {
@@ -751,6 +755,37 @@
         ],
         { duration: 900, delay: 560 }
       );
+    } else if (id === "scratch-offer") {
+      const card = section.querySelector(".m-scratch-card");
+      runAnim(
+        card,
+        [
+          { opacity: 0, transform: "perspective(1000px) rotateX(14deg) scale(0.92)", filter: "blur(6px)" },
+          { opacity: 1, transform: "perspective(1000px) rotateX(0deg) scale(1)", filter: "blur(0px)" },
+        ],
+        { duration: 760, delay: 120 }
+      );
+      const stage = section.querySelector("#mScratchStage");
+      if (stage && !stage.closest("[hidden]")) {
+        runAnim(
+          stage,
+          [
+            { opacity: 0, transform: "scale(0.9) rotate(-1.5deg)" },
+            { opacity: 1, transform: "scale(1) rotate(0deg)" },
+          ],
+          { duration: 640, delay: 260 }
+        );
+      }
+      section.querySelectorAll(".m-odds-strip span").forEach((sp, i) => {
+        runAnim(
+          sp,
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          { duration: 420, delay: 320 + i * 65 }
+        );
+      });
     } else if (id === "gallery") {
       // Grand finale: Showroom double-doors opening + golden rim sheen sweep
       const card = section.querySelector(".m-cta-card");
@@ -1309,7 +1344,628 @@
   renderSpace("foyer", { animate: false });
 
   // --------------------------------------------------------------------------
-  // 6. Live Showroom Open/Closed Dot (IST)
+  // 6. Gold Foil Scratch Card Game (Google Sheets + Apps Script Ready)
+  // --------------------------------------------------------------------------
+  const CLAIM_STORAGE_KEY = "minch_coupon_claim_v1";
+  const IS_LIVE_COUPON_API = Boolean(COUPON_API_URL && COUPON_API_URL.trim());
+
+  const scratchGate = document.getElementById("mScratchGate");
+  const scratchArena = document.getElementById("mScratchArena");
+  const couponNameInput = document.getElementById("mCouponName");
+  const couponPhoneInput = document.getElementById("mCouponPhone");
+  const couponError = document.getElementById("mCouponError");
+  const unlockBtn = document.getElementById("mUnlockCardBtn");
+  const demoNotice = document.getElementById("mDemoNotice");
+
+  const prizeLayer = document.getElementById("mPrizeLayer");
+  const prizeRarity = document.getElementById("mPrizeRarity");
+  const prizeStatus = document.getElementById("mPrizeStatus");
+  const prizeDiscount = document.getElementById("mPrizeDiscount");
+  const prizeCode = document.getElementById("mPrizeCode");
+  const prizeExpiry = document.getElementById("mPrizeExpiry");
+  const copyCodeBtn = document.getElementById("mCopyCodeBtn");
+  const scratchCanvas = document.getElementById("mScratchCanvas");
+  const scratchSparks = document.getElementById("mScratchSparks");
+  const scratchHint = document.getElementById("mScratchHint");
+  const revealNowBtn = document.getElementById("mRevealNowBtn");
+  const claimWaBtn = document.getElementById("mClaimWaBtn");
+  const resetDemoBtn = document.getElementById("mResetDemoBtn");
+  const claimedMeta = document.getElementById("mClaimedMeta");
+
+  const RARITY_LABELS = {
+    COMMON: "COMMON",
+    UNCOMMON: "UNCOMMON",
+    LUCKY: "LUCKY ✦",
+    RARE: "RARE ✦",
+    ULTRA_RARE: "ULTRA RARE ✦✦",
+  };
+
+  let activeClaim = null;
+  let foilCtx = null;
+  let isScratching = false;
+  let lastPoint = null;
+  let moveCounter = 0;
+  let isRevealed = false;
+  let foilMarkImg = null;
+
+  function normalizeIndianPhone(value) {
+    let digits = String(value || "").replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits) ? digits : "";
+  }
+
+  function formatPhoneDisplay(digits) {
+    const clean = normalizeIndianPhone(digits);
+    return clean ? `+91 ${clean.slice(0, 5)} ${clean.slice(5)}` : String(digits || "");
+  }
+
+  function formatExpiryDisplay(dateStr) {
+    if (!dateStr) return "Valid for 30 days in-store";
+    const m = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return `Valid until ${dateStr}`;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthName = months[Number(m[2]) - 1] || m[2];
+    return `Valid until ${Number(m[3])} ${monthName} ${m[1]}`;
+  }
+
+  function getRarityForDiscount(d) {
+    if (d >= 8) return "ULTRA_RARE";
+    if (d === 7) return "RARE";
+    if (d === 6) return "LUCKY";
+    if (d === 5) return "UNCOMMON";
+    return "COMMON";
+  }
+
+  function drawDemoCoupon(name, phone) {
+    const table = [
+      { discount: 4, weight: 40, rarity: "COMMON" },
+      { discount: 5, weight: 32, rarity: "UNCOMMON" },
+      { discount: 6, weight: 18, rarity: "LUCKY" },
+      { discount: 7, weight: 7, rarity: "RARE" },
+      { discount: 8, weight: 3, rarity: "ULTRA_RARE" },
+    ];
+    let r = Math.random() * 100;
+    let pick = table[0];
+    for (const item of table) {
+      if (r < item.weight) {
+        pick = item;
+        break;
+      }
+      r -= item.weight;
+    }
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let suffix = "";
+    for (let i = 0; i < 4; i++) {
+      suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    const expDate = new Date(Date.now() + 30 * 86400000);
+    const yyyy = expDate.getFullYear();
+    const mm = String(expDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(expDate.getDate()).padStart(2, "0");
+    return {
+      mode: "demo",
+      alreadyClaimed: false,
+      name,
+      phone,
+      discount: pick.discount,
+      rarity: pick.rarity,
+      code: `DEMO-${suffix}`,
+      expires: `${yyyy}-${mm}-${dd}`,
+      status: "PREVIEW",
+      scratched: false,
+    };
+  }
+
+  function loadStoredClaim() {
+    try {
+      const raw = localStorage.getItem(CLAIM_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.code || !parsed.phone) return null;
+      // Ignore old demo preview entries once live Google Sheets URL is configured
+      if (IS_LIVE_COUPON_API && parsed.mode !== "live") return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveClaim(claim) {
+    try {
+      localStorage.setItem(CLAIM_STORAGE_KEY, JSON.stringify(claim));
+    } catch {
+      // ignore quota/private-mode errors
+    }
+  }
+
+  function clearStoredClaim() {
+    try {
+      localStorage.removeItem(CLAIM_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  function showScratchError(msg) {
+    if (!couponError) return;
+    couponError.textContent = msg;
+    couponError.hidden = !msg;
+  }
+
+  function populatePrizeUI(claim) {
+    const discount = Number(claim.discount) || 4;
+    const rarity = claim.rarity || getRarityForDiscount(discount);
+    if (prizeDiscount) prizeDiscount.textContent = `${discount}%`;
+    if (prizeCode) prizeCode.textContent = claim.code;
+    if (prizeRarity) prizeRarity.textContent = RARITY_LABELS[rarity] || "COMMON";
+    if (prizeLayer) {
+      prizeLayer.classList.toggle("is-rare", rarity === "RARE");
+      prizeLayer.classList.toggle("is-ultra", rarity === "ULTRA_RARE");
+    }
+    if (prizeStatus) {
+      const st = String(claim.status || "UNUSED").toUpperCase();
+      prizeStatus.textContent = claim.mode === "demo" ? "PREVIEW" : st;
+      prizeStatus.classList.toggle("is-redeemed", st === "REDEEMED");
+      prizeStatus.classList.toggle("is-demo", claim.mode === "demo");
+    }
+    if (prizeExpiry) {
+      prizeExpiry.textContent = claim.mode === "demo"
+        ? "Demo code — connect Google Sheets for real coupons"
+        : formatExpiryDisplay(claim.expires);
+    }
+    if (claimWaBtn) {
+      const namePart = claim.name ? ` (${claim.name})` : "";
+      const waText = claim.mode === "demo"
+        ? `Hello Minch, I tried the Gold Scratch Card preview (${discount}% off) and would like to know more about decorative lighting.`
+        : `Hello Minch, I won ${discount}% OFF on my Gold Scratch Card! Code: ${claim.code} | Mobile: ${formatPhoneDisplay(claim.phone)}${namePart}. Please share decorative lighting options.`;
+      claimWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+    }
+    if (claimedMeta) {
+      claimedMeta.textContent = `Registered to ${formatPhoneDisplay(claim.phone)}${claim.name ? ` · ${claim.name}` : ""}`;
+      claimedMeta.hidden = false;
+    }
+  }
+
+  function paintGoldFoil() {
+    if (!scratchCanvas) return;
+    const w = scratchCanvas.width;
+    const h = scratchCanvas.height;
+    const ctx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+    foilCtx = ctx;
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, w, h);
+
+    // Rich diagonal brushed gold foil base
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0.0, "#7c560d");
+    grad.addColorStop(0.18, "#d4a63d");
+    grad.addColorStop(0.36, "#fff0b5");
+    grad.addColorStop(0.52, "#c89424");
+    grad.addColorStop(0.74, "#f4d170");
+    grad.addColorStop(0.9, "#a57718");
+    grad.addColorStop(1.0, "#704c09");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft satin sheen band
+    const sheen = ctx.createLinearGradient(w * 0.1, h, w * 0.75, 0);
+    sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
+    sheen.addColorStop(0.45, "rgba(255, 248, 220, 0.24)");
+    sheen.addColorStop(0.52, "rgba(255, 255, 255, 0.36)");
+    sheen.addColorStop(0.6, "rgba(255, 248, 220, 0.08)");
+    sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, w, h);
+
+    // Brushed metallic hairline grain
+    for (let y = 0; y < h; y += 2) {
+      const alpha = 0.025 + Math.random() * 0.045;
+      ctx.fillStyle = Math.random() > 0.5
+        ? `rgba(255, 248, 214, ${alpha.toFixed(3)})`
+        : `rgba(82, 52, 4, ${alpha.toFixed(3)})`;
+      ctx.fillRect(0, y, w, 1);
+    }
+
+    // Subtle engraved inner double frame
+    ctx.strokeStyle = "rgba(62, 40, 4, 0.42)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, w - 40, h - 40);
+    ctx.strokeStyle = "rgba(255, 244, 198, 0.48)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(26, 26, w - 52, h - 52);
+
+    // Embossed diamond corner accents
+    const corners = [[20, 20], [w - 20, 20], [20, h - 20], [w - 20, h - 20]];
+    ctx.fillStyle = "rgba(62, 40, 4, 0.55)";
+    corners.forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 6);
+      ctx.lineTo(cx + 6, cy);
+      ctx.lineTo(cx, cy + 6);
+      ctx.lineTo(cx - 6, cy);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Embossed Minch sunburst logo
+    if (foilMarkImg && foilMarkImg.complete && foilMarkImg.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = 0.34;
+      const size = 128;
+      ctx.drawImage(foilMarkImg, (w - size) / 2, h * 0.14, size, size);
+      ctx.restore();
+    }
+
+    // Crisp foil typography
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(46, 30, 3, 0.86)";
+    ctx.font = "700 38px Montserrat, sans-serif";
+    ctx.fillText("SCRATCH HERE", w / 2, h * 0.56);
+
+    ctx.fillStyle = "rgba(66, 42, 4, 0.82)";
+    ctx.font = "600 20px Montserrat, sans-serif";
+    ctx.fillText("✦  4% – 8% OFF  ·  MINCH  ✦", w / 2, h * 0.69);
+
+    ctx.fillStyle = "rgba(46, 30, 3, 0.58)";
+    ctx.font = "500 15px Montserrat, sans-serif";
+    ctx.fillText("Drag your finger or mouse to uncover", w / 2, h * 0.80);
+
+    scratchCanvas.classList.remove("is-revealed");
+    scratchCanvas.style.opacity = "1";
+    scratchCanvas.style.transform = "scale(1)";
+  }
+
+  function ensureFoilMarkLoaded() {
+    if (foilMarkImg) return;
+    foilMarkImg = new Image();
+    foilMarkImg.onload = () => {
+      if (!isRevealed && activeClaim && !scratchArena?.hidden) {
+        paintGoldFoil();
+      }
+    };
+    foilMarkImg.src = "assets/img/minch/mark.png";
+  }
+
+  function fireSparkBurst(rarity) {
+    if (!scratchSparks || !canAnimate) return;
+    scratchSparks.innerHTML = "";
+    const count = rarity === "ULTRA_RARE" ? 50 : rarity === "RARE" ? 34 : 20;
+    const palette = rarity === "ULTRA_RARE"
+      ? ["#fff8d6", "#ffd34d", "#e6be58", "#ffffff"]
+      : rarity === "RARE"
+        ? ["#fff0b5", "#ffd34d", "#e6be58"]
+        : ["#f6e095", "#e6be58", "#c99728"];
+
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement("span");
+      dot.className = "m-spark-dot";
+      const size = rarity === "ULTRA_RARE" ? 4 + Math.random() * 6 : 3 + Math.random() * 5;
+      dot.style.width = `${size.toFixed(1)}px`;
+      dot.style.height = `${size.toFixed(1)}px`;
+      const color = palette[i % palette.length];
+      dot.style.background = color;
+      dot.style.boxShadow = `0 0 ${Math.round(size * 2.5)}px ${color}`;
+      scratchSparks.appendChild(dot);
+
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 75 + Math.random() * (rarity === "ULTRA_RARE" ? 190 : 140);
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist * 0.72 - 18;
+      const anim = dot.animate(
+        [
+          { opacity: 1, transform: "translate(-50%, -50%) scale(0.4)" },
+          { opacity: 1, transform: `translate(calc(-50% + ${(dx * 0.65).toFixed(1)}px), calc(-50% + ${(dy * 0.65).toFixed(1)}px)) scale(1.2)`, offset: 0.45 },
+          { opacity: 0, transform: `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${(dy + 26).toFixed(1)}px)) scale(0.2)` },
+        ],
+        {
+          duration: 680 + Math.random() * 540,
+          delay: Math.random() * 90,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+      anim.onfinish = () => dot.remove();
+    }
+  }
+
+  function revealPrize({ skipAnimation = false, alreadyClaimed = false } = {}) {
+    if (!activeClaim || isRevealed) return;
+    isRevealed = true;
+    isScratching = false;
+    activeClaim.scratched = true;
+    saveClaim(activeClaim);
+
+    const rarity = activeClaim.rarity || getRarityForDiscount(activeClaim.discount);
+
+    if (scratchCanvas) {
+      if (skipAnimation || !canAnimate) {
+        scratchCanvas.classList.add("is-revealed");
+        scratchCanvas.style.opacity = "0";
+      } else {
+        const fade = scratchCanvas.animate(
+          [
+            { opacity: 1, transform: "scale(1)" },
+            { opacity: 0, transform: "scale(1.06)" },
+          ],
+          { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        );
+        fade.onfinish = () => {
+          scratchCanvas.classList.add("is-revealed");
+          scratchCanvas.style.opacity = "0";
+          fade.cancel();
+        };
+      }
+    }
+
+    if (!skipAnimation) {
+      fireSparkBurst(rarity);
+      if (prizeLayer && canAnimate) {
+        runAnim(
+          prizeLayer,
+          [
+            { transform: "scale(0.95)" },
+            { transform: "scale(1.03)", offset: 0.55 },
+            { transform: "scale(1)" },
+          ],
+          { duration: 560 }
+        );
+      }
+    }
+
+    if (revealNowBtn) revealNowBtn.hidden = true;
+    if (claimWaBtn) claimWaBtn.hidden = false;
+    if (resetDemoBtn) resetDemoBtn.hidden = activeClaim.mode !== "demo";
+
+    if (scratchHint) {
+      if (alreadyClaimed) {
+        scratchHint.textContent = "This mobile number has already claimed its card — here is your saved coupon.";
+      } else if (rarity === "ULTRA_RARE") {
+        scratchHint.textContent = "Ultra Rare pull! Screenshot or copy your code to redeem in-store.";
+      } else if (rarity === "RARE") {
+        scratchHint.textContent = "Rare 7% pull! Show this code at Maithri Electric Co. for flat off.";
+      } else if (activeClaim.mode === "demo") {
+        scratchHint.textContent = "Preview revealed! Connect Google Sheets to turn on real one-per-number coupons.";
+      } else {
+        scratchHint.textContent = "Unlocked! Show this code at Maithri Electric Co., Puttur when billing.";
+      }
+    }
+  }
+
+  function getCanvasCoords(e) {
+    const rect = scratchCanvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * scratchCanvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * scratchCanvas.height,
+    };
+  }
+
+  function scratchLine(from, to) {
+    if (!foilCtx || isRevealed) return;
+    foilCtx.globalCompositeOperation = "destination-out";
+    foilCtx.lineCap = "round";
+    foilCtx.lineJoin = "round";
+    foilCtx.lineWidth = 64;
+    foilCtx.beginPath();
+    foilCtx.moveTo(from.x, from.y);
+    foilCtx.lineTo(to.x, to.y);
+    foilCtx.stroke();
+
+    foilCtx.beginPath();
+    foilCtx.arc(to.x, to.y, 32, 0, Math.PI * 2);
+    foilCtx.fill();
+  }
+
+  function checkClearedRatio() {
+    if (!foilCtx || !scratchCanvas || isRevealed) return;
+    const w = scratchCanvas.width;
+    const h = scratchCanvas.height;
+    const imgData = foilCtx.getImageData(0, 0, w, h).data;
+    const step = 12; // fast sample across canvas
+    let total = 0;
+    let cleared = 0;
+    for (let y = 0; y < h; y += step) {
+      for (let x = 0; x < w; x += step) {
+        const idx = (y * w + x) * 4 + 3;
+        total++;
+        if (imgData[idx] < 120) cleared++;
+      }
+    }
+    if (total > 0 && cleared / total >= 0.46) {
+      revealPrize({ skipAnimation: false, alreadyClaimed: false });
+    }
+  }
+
+  function openArenaWithClaim(claim, { skipFoil = false } = {}) {
+    activeClaim = claim;
+    isRevealed = false;
+    moveCounter = 0;
+    populatePrizeUI(claim);
+
+    if (scratchGate) scratchGate.hidden = true;
+    if (scratchArena) scratchArena.hidden = false;
+
+    ensureFoilMarkLoaded();
+
+    if (skipFoil || claim.scratched || claim.alreadyClaimed) {
+      if (scratchCanvas) {
+        scratchCanvas.classList.add("is-revealed");
+        scratchCanvas.style.opacity = "0";
+      }
+      revealPrize({ skipAnimation: true, alreadyClaimed: Boolean(claim.alreadyClaimed) });
+    } else {
+      paintGoldFoil();
+      if (revealNowBtn) revealNowBtn.hidden = false;
+      if (claimWaBtn) claimWaBtn.hidden = true;
+      if (resetDemoBtn) resetDemoBtn.hidden = true;
+      if (scratchHint) {
+        scratchHint.textContent = "Swipe or drag across the gold foil to reveal your discount";
+      }
+      if (scratchArena && canAnimate) {
+        runAnim(
+          scratchArena,
+          [
+            { opacity: 0, transform: "scale(0.94)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 480 }
+        );
+      }
+    }
+  }
+
+  if (scratchCanvas) {
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      if (isRevealed || !foilCtx) return;
+      e.preventDefault();
+      isScratching = true;
+      lastPoint = getCanvasCoords(e);
+      scratchLine(lastPoint, lastPoint);
+      try {
+        scratchCanvas.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    });
+
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!isScratching || isRevealed || !foilCtx) return;
+      e.preventDefault();
+      const pt = getCanvasCoords(e);
+      if (lastPoint) scratchLine(lastPoint, pt);
+      lastPoint = pt;
+      moveCounter++;
+      if (moveCounter % 8 === 0) checkClearedRatio();
+    });
+
+    const stopScratch = () => {
+      if (!isScratching) return;
+      isScratching = false;
+      lastPoint = null;
+      checkClearedRatio();
+    };
+    scratchCanvas.addEventListener("pointerup", stopScratch);
+    scratchCanvas.addEventListener("pointercancel", stopScratch);
+    scratchCanvas.addEventListener("pointerleave", stopScratch);
+  }
+
+  revealNowBtn?.addEventListener("click", () => {
+    revealPrize({ skipAnimation: false, alreadyClaimed: false });
+  });
+
+  copyCodeBtn?.addEventListener("click", async () => {
+    const code = prizeCode?.textContent?.trim();
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    copyCodeBtn.textContent = "Copied ✓";
+    setTimeout(() => { copyCodeBtn.textContent = "Copy"; }, 1800);
+  });
+
+  resetDemoBtn?.addEventListener("click", () => {
+    if (IS_LIVE_COUPON_API) return;
+    clearStoredClaim();
+    activeClaim = null;
+    isRevealed = false;
+    if (scratchArena) scratchArena.hidden = true;
+    if (scratchGate) scratchGate.hidden = false;
+    if (claimedMeta) claimedMeta.hidden = true;
+    showScratchError("");
+    if (couponPhoneInput) couponPhoneInput.focus();
+  });
+
+  if (demoNotice) demoNotice.hidden = IS_LIVE_COUPON_API;
+
+  if (couponPhoneInput) {
+    couponPhoneInput.addEventListener("input", () => {
+      const digits = couponPhoneInput.value.replace(/\D/g, "").slice(0, 10);
+      if (couponPhoneInput.value !== digits) couponPhoneInput.value = digits;
+      showScratchError("");
+    });
+  }
+
+  scratchGate?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showScratchError("");
+    const name = (couponNameInput?.value || "").trim().slice(0, 60);
+    const phone = normalizeIndianPhone(couponPhoneInput?.value || "");
+
+    if (!phone) {
+      showScratchError("Please enter a valid 10-digit mobile number.");
+      couponPhoneInput?.focus();
+      return;
+    }
+
+    if (!IS_LIVE_COUPON_API) {
+      const demoClaim = drawDemoCoupon(name, phone);
+      saveClaim(demoClaim);
+      openArenaWithClaim(demoClaim, { skipFoil: false });
+      return;
+    }
+
+    if (unlockBtn) {
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "Checking your card…";
+    }
+
+    try {
+      const res = await fetch(COUPON_API_URL.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "claim", name, phone }),
+      });
+      const data = await res.json();
+      if (!data || !data.ok) {
+        showScratchError(data?.error || "Could not unlock your card. Please try again.");
+        return;
+      }
+      const claim = {
+        mode: "live",
+        alreadyClaimed: Boolean(data.alreadyClaimed),
+        name: data.name || name,
+        phone: data.phone || phone,
+        discount: Number(data.discount) || 4,
+        rarity: data.rarity || getRarityForDiscount(Number(data.discount) || 4),
+        code: data.code,
+        expires: data.expires || "",
+        status: data.status || "UNUSED",
+        claimedAt: data.claimedAt || "",
+        scratched: Boolean(data.alreadyClaimed),
+      };
+      saveClaim(claim);
+      openArenaWithClaim(claim, { skipFoil: claim.alreadyClaimed });
+    } catch {
+      showScratchError("Network error — please check your internet and try again.");
+    } finally {
+      if (unlockBtn) {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = "Unlock My Gold Card";
+      }
+    }
+  });
+
+  // Restore saved card on return visits
+  const savedClaim = loadStoredClaim();
+  if (savedClaim && scratchGate && scratchArena) {
+    openArenaWithClaim(savedClaim, { skipFoil: Boolean(savedClaim.scratched || savedClaim.alreadyClaimed) });
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. Live Showroom Open/Closed Dot (IST)
   // --------------------------------------------------------------------------
   const statusEl = document.getElementById("mStoreStatus");
   if (statusEl) {

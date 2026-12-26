@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Minch — The Luminaries
    Black & Gold Interactive Decorative Lighting Stylesheet
    ========================================================================== */
@@ -1580,6 +1580,457 @@ a {
   border-bottom: 1px solid rgba(230, 190, 88, 0.45);
 }
 
+/* ==========================================================================
+   Gold Foil Scratch Card Offer (#scratch-offer)
+   ========================================================================== */
+
+.m-scratch-card {
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(230, 190, 88, 0.14), transparent 62%),
+    linear-gradient(165deg, #16120c, #0a0806 68%);
+  border: 1px solid var(--m-gold-line);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
+}
+
+.m-scratch-gate {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+}
+
+.m-scratch-gate[hidden],
+.m-scratch-arena[hidden],
+.m-scratch-demo-pill[hidden],
+.m-scratch-error[hidden],
+.m-scratch-claimed-meta[hidden],
+.m-instant-btn[hidden],
+.m-scratch-actions [hidden] {
+  display: none !important;
+}
+
+.m-scratch-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(230, 190, 88, 0.1);
+  border: 1px dashed rgba(230, 190, 88, 0.45);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--m-gold);
+  letter-spacing: 0.03em;
+}
+
+.m-scratch-demo-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m-gold-bright);
+  box-shadow: 0 0 8px rgba(255, 211, 77, 0.85);
+}
+
+.m-scratch-fields {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.m-field {
+  display: grid;
+  gap: 6px;
+}
+
+.m-field > span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-gold);
+}
+
+.m-field > span small {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--m-subtle);
+}
+
+.m-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 190, 88, 0.28);
+  background: rgba(7, 6, 5, 0.85);
+  color: var(--m-ivory);
+  font-family: var(--m-font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m-field input::placeholder {
+  color: var(--m-subtle);
+}
+
+.m-field input:focus {
+  border-color: var(--m-gold-bright);
+  box-shadow: 0 0 0 3px rgba(230, 190, 88, 0.18);
+}
+
+.m-phone-input {
+  display: flex;
+  align-items: stretch;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 190, 88, 0.28);
+  background: rgba(7, 6, 5, 0.85);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m-phone-input:focus-within {
+  border-color: var(--m-gold-bright);
+  box-shadow: 0 0 0 3px rgba(230, 190, 88, 0.18);
+}
+
+.m-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--m-gold);
+  background: rgba(230, 190, 88, 0.08);
+  border-right: 1px solid rgba(230, 190, 88, 0.2);
+}
+
+.m-phone-input input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  letter-spacing: 0.06em;
+}
+
+.m-phone-input input:focus {
+  box-shadow: none;
+}
+
+.m-scratch-error {
+  margin: -4px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #f8a5a5;
+}
+
+.m-scratch-submit {
+  width: 100%;
+  max-width: 320px;
+  justify-content: center;
+}
+
+.m-scratch-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.m-odds-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--m-muted);
+}
+
+.m-odds-strip strong {
+  color: var(--m-ivory);
+  font-weight: 600;
+}
+
+.m-odds-strip .is-rare strong {
+  color: var(--m-gold);
+}
+
+.m-odds-strip .is-ultra strong {
+  color: var(--m-gold-bright);
+  text-shadow: 0 0 12px rgba(255, 211, 77, 0.55);
+}
+
+.m-odds-strip i {
+  font-style: normal;
+  color: var(--m-subtle);
+}
+
+.m-scratch-terms {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--m-subtle);
+}
+
+/* Scratch Arena */
+.m-scratch-arena {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+
+.m-scratch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 17 / 10;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 190, 88, 0.48);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 238, 178, 0.14);
+  background: #0a0806;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.m-prize-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(230, 190, 88, 0.2), transparent 68%),
+    linear-gradient(145deg, #17120a, #090705 62%, #130f09);
+}
+
+.m-prize-layer.is-rare {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 211, 77, 0.3), transparent 65%),
+    linear-gradient(145deg, #21190b, #0a0805 62%, #1a1409);
+  box-shadow: inset 0 0 42px rgba(255, 211, 77, 0.2);
+}
+
+.m-prize-layer.is-ultra {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 224, 102, 0.42), transparent 62%),
+    linear-gradient(145deg, #2d220c, #0d0904 60%, #241a08);
+  box-shadow: inset 0 0 60px rgba(255, 220, 90, 0.32);
+}
+
+.m-prize-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-rarity-badge {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--m-gold);
+  background: rgba(230, 190, 88, 0.12);
+  border: 1px solid rgba(230, 190, 88, 0.34);
+}
+
+.m-prize-layer.is-rare .m-rarity-badge {
+  color: #120d05;
+  background: linear-gradient(120deg, #e6be58, #ffe588);
+  border-color: #ffe588;
+}
+
+.m-prize-layer.is-ultra .m-rarity-badge {
+  color: #120d05;
+  background: linear-gradient(120deg, #ffd34d, #fff5c4, #e6be58);
+  border-color: #fff5c4;
+  box-shadow: 0 0 18px rgba(255, 216, 89, 0.55);
+}
+
+.m-status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.m-status-pill.is-redeemed {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.m-status-pill.is-demo {
+  color: var(--m-gold);
+  background: rgba(230, 190, 88, 0.12);
+  border-color: rgba(230, 190, 88, 0.35);
+}
+
+.m-prize-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--m-font-serif);
+  line-height: 0.92;
+  color: var(--m-ivory);
+}
+
+.m-prize-value > span {
+  font-size: clamp(3.3rem, 9vw, 4.8rem);
+  font-weight: 600;
+  background: linear-gradient(180deg, #fff5ce 0%, #ffd34d 55%, #b88719 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 20px rgba(230, 190, 88, 0.28));
+}
+
+.m-prize-value small {
+  font-family: var(--m-font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--m-gold);
+}
+
+.m-prize-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--m-muted);
+}
+
+.m-code-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.m-code-pill {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(230, 190, 88, 0.55);
+  font-family: var(--m-font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--m-ivory);
+}
+
+.m-copy-btn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 190, 88, 0.4);
+  background: rgba(230, 190, 88, 0.12);
+  color: var(--m-gold);
+  font-family: var(--m-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.m-copy-btn:hover {
+  background: rgba(230, 190, 88, 0.24);
+  color: var(--m-ivory);
+}
+
+.m-prize-expiry {
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--m-subtle);
+}
+
+.m-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 2;
+}
+
+.m-scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m-scratch-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.m-spark-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.m-scratch-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--m-muted);
+}
+
+.m-scratch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.m-instant-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  font-family: var(--m-font-sans);
+  font-size: 0.72rem;
+  color: var(--m-gold);
+  border-bottom: 1px dashed rgba(230, 190, 88, 0.45);
+  cursor: pointer;
+}
+
+.m-instant-btn:hover {
+  color: var(--m-ivory);
+  border-bottom-color: var(--m-ivory);
+}
+
+.m-scratch-claimed-meta {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--m-subtle);
+}
+
 .m-footer {
   border-top: 1px solid rgba(230, 190, 88, 0.16);
   background: #050403;
@@ -2015,6 +2466,96 @@ a {
 
   .m-spark-inline p {
     font-size: 1.15rem;
+  }
+
+  /* Gold Foil Scratch Card — compact phone fit inside 100svh */
+  .m-scratch-card {
+    padding: 16px 14px;
+    border-radius: 20px;
+  }
+
+  .m-scratch-gate {
+    gap: 12px;
+  }
+
+  .m-scratch-fields {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .m-field input {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+
+  .m-scratch-demo-pill {
+    font-size: 0.6rem;
+    padding: 4px 10px;
+  }
+
+  .m-odds-strip {
+    gap: 5px;
+    font-size: 0.62rem;
+  }
+
+  .m-scratch-terms {
+    font-size: 0.62rem;
+    line-height: 1.4;
+  }
+
+  .m-scratch-arena {
+    gap: 10px;
+  }
+
+  .m-scratch-stage {
+    border-radius: 16px;
+    aspect-ratio: 16 / 10.5;
+  }
+
+  .m-prize-layer {
+    padding: 14px 12px;
+    gap: 5px;
+  }
+
+  .m-prize-value > span {
+    font-size: 3.1rem;
+  }
+
+  .m-prize-value small {
+    font-size: 0.84rem;
+  }
+
+  .m-prize-note {
+    font-size: 0.68rem;
+  }
+
+  .m-code-pill {
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .m-copy-btn {
+    padding: 6px 10px;
+    font-size: 0.64rem;
+  }
+
+  .m-prize-expiry {
+    font-size: 0.6rem;
+  }
+
+  .m-scratch-hint {
+    font-size: 0.7rem;
+  }
+
+  .m-scratch-actions {
+    width: 100%;
+  }
+
+  .m-scratch-actions .m-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* Showroom CTA & Footer */

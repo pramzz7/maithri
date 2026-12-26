@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/minch.css?v=15">
-  <script src="js/minch.js?v=18" defer></script>
+  <link rel="stylesheet" href="css/minch.css?v=16">
+  <script src="js/minch.js?v=19" defer></script>
 </head>
 <body>
   <!-- Opening Luminaire Loader -->
@@ -41,6 +41,7 @@
         <a href="#collections">Fixtures</a>
         <a href="#transform">Before / After</a>
         <a href="#spaces">Spaces</a>
+        <a href="#scratch-offer">Offer</a>
         <a href="#gallery">Visit</a>
       </nav>
 
@@ -59,7 +60,8 @@
     <button type="button" class="m-rail-dot" data-slide-target="3" aria-label="Pick Your Fixture"></button>
     <button type="button" class="m-rail-dot" data-slide-target="4" aria-label="Before and After"></button>
     <button type="button" class="m-rail-dot" data-slide-target="5" aria-label="Spaces"></button>
-    <button type="button" class="m-rail-dot" data-slide-target="6" aria-label="Visit Showroom"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="6" aria-label="Scratch Card Offer"></button>
+    <button type="button" class="m-rail-dot" data-slide-target="7" aria-label="Visit Showroom"></button>
   </nav>
 
   <main id="top">
@@ -515,8 +517,111 @@
       </div>
     </section>
 
-    <!-- ===================== 7. SHOWROOM CTA + FOOTER ===================== -->
-    <section class="m-section m-slide m-gallery-slide" id="gallery" data-slide="6">
+    <!-- ===================== 7. GOLD FOIL SCRATCH CARD OFFER ===================== -->
+    <section class="m-section m-slide m-scratch-slide" id="scratch-offer" data-slide="6">
+      <div class="m-container">
+        <div class="m-section-head">
+          <span class="m-kicker">Minch Privilege Card</span>
+          <h2 class="m-heading">Scratch for <em>4–8% Off</em>.</h2>
+          <p class="m-sub">One gold foil card per mobile number — flat discount on all Minch decorative lighting.</p>
+        </div>
+
+        <div class="m-scratch-card m-reveal" id="mScratchCard">
+          <!-- Phase 1: Mobile number gate -->
+          <form class="m-scratch-gate" id="mScratchGate" novalidate>
+            <div class="m-scratch-demo-pill" id="mDemoNotice" hidden>
+              <i></i>
+              <span>Preview Mode · Connect Google Sheets to lock once per number</span>
+            </div>
+
+            <div class="m-scratch-fields">
+              <label class="m-field">
+                <span>Your Name <small>(optional)</small></span>
+                <input type="text" id="mCouponName" maxlength="60" autocomplete="name" placeholder="e.g. Rajesh Shetty">
+              </label>
+
+              <label class="m-field">
+                <span>Mobile Number <small>*</small></span>
+                <div class="m-phone-input">
+                  <span class="m-phone-prefix" aria-hidden="true">+91</span>
+                  <input type="tel" id="mCouponPhone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" required>
+                </div>
+              </label>
+            </div>
+
+            <p class="m-scratch-error" id="mCouponError" role="alert" hidden></p>
+
+            <button type="submit" class="m-btn m-btn-gold m-scratch-submit" id="mUnlockCardBtn">
+              Unlock My Gold Card
+            </button>
+
+            <div class="m-odds-strip" aria-label="Discount tiers">
+              <span><strong>4–5%</strong> Everyday</span>
+              <i aria-hidden="true">·</i>
+              <span><strong>6%</strong> Lucky</span>
+              <i aria-hidden="true">·</i>
+              <span class="is-rare"><strong>7%</strong> Rare</span>
+              <i aria-hidden="true">·</i>
+              <span class="is-ultra"><strong>8%</strong> Ultra Rare</span>
+            </div>
+
+            <p class="m-scratch-terms">
+              One scratch card per mobile number. Valid for 30 days on all Minch decorative items at Maithri Electric Co., Puttur.
+            </p>
+          </form>
+
+          <!-- Phase 2: Scratch Foil Canvas + Prize Reveal -->
+          <div class="m-scratch-arena" id="mScratchArena" hidden>
+            <div class="m-scratch-stage" id="mScratchStage">
+              <!-- Revealed Prize Underneath -->
+              <div class="m-prize-layer" id="mPrizeLayer">
+                <div class="m-prize-top">
+                  <span class="m-rarity-badge" id="mPrizeRarity">COMMON</span>
+                  <span class="m-status-pill" id="mPrizeStatus">UNUSED</span>
+                </div>
+
+                <div class="m-prize-value">
+                  <span id="mPrizeDiscount">5%</span>
+                  <small>OFF</small>
+                </div>
+
+                <p class="m-prize-note">Flat off on all Minch decorative lighting</p>
+
+                <div class="m-code-row">
+                  <span class="m-code-pill" id="mPrizeCode">MNC-XXXX</span>
+                  <button type="button" class="m-copy-btn" id="mCopyCodeBtn">Copy</button>
+                </div>
+
+                <p class="m-prize-expiry" id="mPrizeExpiry">Valid for 30 days in-store</p>
+              </div>
+
+              <!-- Brushed Metallic Gold Foil Overlay -->
+              <canvas class="m-scratch-canvas" id="mScratchCanvas" width="680" height="400" aria-label="Scratch across the gold foil to reveal your Minch discount coupon"></canvas>
+
+              <!-- Sparkle Burst Layer -->
+              <div class="m-scratch-sparks" id="mScratchSparks" aria-hidden="true"></div>
+            </div>
+
+            <p class="m-scratch-hint" id="mScratchHint">Swipe or drag across the gold foil to reveal your discount</p>
+
+            <div class="m-scratch-actions">
+              <button type="button" class="m-instant-btn" id="mRevealNowBtn">Tap to reveal instantly</button>
+              <a class="m-btn m-btn-gold m-btn-sm" id="mClaimWaBtn" href="https://wa.me/919449324436" target="_blank" rel="noopener" hidden>
+                Claim on WhatsApp
+              </a>
+              <button type="button" class="m-btn m-btn-outline m-btn-sm" id="mResetDemoBtn" hidden>
+                Reset Demo Preview
+              </button>
+            </div>
+
+            <p class="m-scratch-claimed-meta" id="mClaimedMeta" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. SHOWROOM CTA + FOOTER ===================== -->
+    <section class="m-section m-slide m-gallery-slide" id="gallery" data-slide="7">
       <div class="m-container m-gallery-inner">
         <div class="m-cta-card m-reveal">
           <span class="m-cta-sheen" aria-hidden="true"></span>
